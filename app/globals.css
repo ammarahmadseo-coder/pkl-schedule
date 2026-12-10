@@ -50,6 +50,7 @@
   .data-table td { @apply border-t border-slate-100 px-3 py-2.5 align-middle; }
   .data-table tbody tr:hover { @apply bg-brand-50/40; }
   .table-scroll { @apply -mx-4 overflow-x-auto sm:mx-0; }
+  .card > .table-scroll { @apply mx-0; }
 
   .prose-pkl h2 { @apply mt-12 scroll-mt-24 text-2xl; }
   .prose-pkl h3 { @apply mt-8 scroll-mt-24 text-xl; }

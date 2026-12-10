@@ -49,10 +49,14 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
   if (tackle) summary.push(`He finished ${ordinal(tackle.rank)} in tackle points with ${fmtVal(tackle.value)}.`);
   if (total && !raid && !tackle) summary.push(`He ranked ${ordinal(total.rank)} for total points with ${fmtVal(total.value)}.`);
   const seasons = p.seasonStats.filter((s) => s.matches > 0);
+  // The league stamps profiles as "M/D/YYYY h:mm:ss AM"; show an unambiguous date.
+  const asOfParts = p.profileAsOf?.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  const asOf = asOfParts ? fmtDate(new Date(Date.UTC(+asOfParts[3], +asOfParts[1] - 1, +asOfParts[2], 12)), { day: "numeric", month: "long", year: "numeric" }) : null;
+  const n = (v: number | null | undefined) => (v ?? 0).toLocaleString("en-IN");
   const careerTeams = [...new Set(seasons.flatMap((s) => s.teams.split(", ").filter(Boolean)))];
   if (seasons.length && p.careerMatches != null) {
     const span = seasons.length === 1 ? `Season ${seasons[0].seasonId}` : `Seasons ${seasons[0].seasonId} to ${seasons[seasons.length - 1].seasonId}`;
-    summary.push(`His official league profile records ${plural(p.careerMatches, "PKL match", "PKL matches")} across ${plural(seasons.length, "season")} (${span}), with ${p.careerPoints} points: ${p.careerRaidPoints} from raids and ${p.careerTacklePoints} from tackles${careerTeams.length ? `, playing for ${careerTeams.join(", ").replace(/, ([^,]*)$/, " and $1")}` : ""}.`);
+    summary.push(`His official league profile records ${plural(p.careerMatches, "PKL match", "PKL matches")} across ${plural(seasons.length, "season")} (${span}), with ${n(p.careerPoints)} points: ${n(p.careerRaidPoints)} from raids and ${n(p.careerTacklePoints)} from tackles${careerTeams.length ? `, playing for ${careerTeams.join(", ").replace(/, ([^,]*)$/, " and $1")}` : ""}.`);
   }
   if (best) summary.push(`His best match listed in the official match centre was ${best.points} points against ${best.match.homeTeam.slug === best.teamSlug ? best.match.awayTeam.name : best.match.homeTeam.name} (${best.match.name}).`);
   if (!summary.length) summary.push(`${p.name} appears in official Pro Kabaddi League records.`);
@@ -93,7 +97,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
           {seasons.length > 0 && (
             <section className="mt-10" aria-labelledby="by-season">
               <h2 id="by-season" className="section-title">PKL career by season</h2>
-              <p className="mt-1 text-sm text-slate-600">Official totals from {p.name}&apos;s league profile{p.profileAsOf ? `, last updated by the league on ${p.profileAsOf.split(" ")[0]}` : ""}.</p>
+              <p className="mt-1 text-sm text-slate-600">Official totals from {p.name}&apos;s league profile{asOf ? `, last updated by the league on ${asOf}` : ""}.</p>
               <div className="card mt-4 overflow-hidden"><div className="table-scroll">
                 <table className="data-table min-w-[640px]">
                   <caption className="sr-only">{p.name} statistics by PKL season</caption>
@@ -104,7 +108,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                     ))}
                   </tbody>
                   {p.careerMatches != null && (
-                    <tfoot><tr className="font-bold"><th scope="row">Career</th><td>{plural(careerTeams.length, "team")}</td><td className="text-right tabular">{p.careerMatches}</td><td className="text-right tabular">{p.careerPoints}</td><td className="text-right tabular">{p.careerRaidPoints}</td><td className="text-right tabular">{p.careerTacklePoints}</td><td className="text-right tabular">{p.careerSuper10s ?? "—"}</td><td className="text-right tabular">{p.careerHigh5s ?? "—"}</td></tr></tfoot>
+                    <tfoot><tr className="font-bold"><th scope="row">Career</th><td>{plural(careerTeams.length, "team")}</td><td className="text-right tabular">{n(p.careerMatches)}</td><td className="text-right tabular">{n(p.careerPoints)}</td><td className="text-right tabular">{n(p.careerRaidPoints)}</td><td className="text-right tabular">{n(p.careerTacklePoints)}</td><td className="text-right tabular">{p.careerSuper10s ?? "—"}</td><td className="text-right tabular">{p.careerHigh5s ?? "—"}</td></tr></tfoot>
                   )}
                 </table>
               </div></div>
