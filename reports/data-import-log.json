@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-10T14:55:09.669Z",
+  "ranAt": "2026-12-10T16:06:53.095Z",
   "verifiedOn": "2026-12-10T00:00:00.000Z",
   "imported": {
     "sources": 27,
@@ -17,11 +17,12 @@
     "teamAllTime": 12,
     "teamSeasons": 128,
     "statLeaders": 608,
+    "playerSeasonStats": 1193,
     "allTimeLeaders": 400,
     "announcements": 10,
     "seasonFacts": 12,
     "categories": 15,
-    "articles": 15,
+    "articles": 21,
     "pages": 22,
     "adminUsers": 1
   },

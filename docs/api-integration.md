@@ -18,6 +18,7 @@ The league's public pages render their data into the HTML as JSON (`window.<name
 | Season 12 player and team stat tables | https://www.prokabaddi.com/stats | `statsListingData` |
 | Team details, squads, staff and season-by-season record | https://www.prokabaddi.com/teams/{team-profile} (12 pages) | `teamDetailsWidgetData`, `squadDetailsWidgetData` |
 | All-time leaders, Seasons 1–12 (8 categories) | https://www.prokabaddi.com/stats/0-{statId}-{category}-statistics | `statsWidgetData` |
+| Player career records, season by season (316 players) | https://www.prokabaddi.com/players/{name}-profile-{id} | `playerStatsWidgetData` |
 | Season 12 auction figures | Official auction articles on prokabaddi.com (linked from the auction pages) | Article text |
 
 The 12 team profile URLs are listed in `data/sources.json`.
@@ -54,6 +55,18 @@ npm run data:normalize -- raw data
 npm run data:alltime -- raw/alltime data/records-alltime.json
 ```
 
+   Player careers: save each player profile page as `raw/players/{officialId}.html` (the `id` at the end of the profile address; the name part of the address can be any text), extract the JSON, then normalise:
+
+```bash
+npm run data:extract -- raw/players/*.html
+```
+
+```bash
+python3 scripts/data/normalize_players.py raw/players data/player-careers.json
+```
+
+   The script keeps only PKL records, removes season rows the source repeats word for word, and prints every player whose season rows do not add up to the career totals. Read that list before loading.
+
 5. Review the diff of `data/*.json` in git, then load it:
 
 ```bash
@@ -85,7 +98,7 @@ Season 13 changes (dates, auction, squads, venues) are entered in the admin pane
 - `/admin/announcements/` for tracker updates. Each needs a source link to be published.
 - `/admin/facts/` for the facts table (admin only), where each fact carries a CONFIRMED, REPORTED or EXPECTED label.
 
-When the league publishes the Season 13 fixtures, save the fixtures page and run steps 2–5. The match import is currently written for Season 12 (`data/matches-s12.json`, loaded as `seasonId = 12`), so a developer needs to add a Season 13 output file and point the seed at it. This is about an hour of work and is the first job once fixtures exist.
+When the league publishes the Season 13 fixtures, save the fixtures page and run steps 2, 3 and 5. The normaliser reads each match's season from the league's series name and writes one file per season (`data/matches-s13.json`). Matches not yet played load as SCHEDULED with no scores or winner, and abandoned matches as ABANDONED. The seed loads every `data/matches-s{N}.json` file. Once Season 13 matches exist, `/schedule/` shows a Season 13 fixtures section automatically. Only fixtures the league has published are shown; nothing is added by hand or guessed.
 
 ## Live scores
 

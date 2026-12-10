@@ -57,8 +57,8 @@ Publish a "Planned" topic only when the facts exist. Topics marked *Wait* depend
 | 33 | PKL history: Season 1 to Season 12 in one page | Historical Kabaddi | Planned |
 | 34 | Every PKL final: scores, venues and turning points | Historical Kabaddi | Planned |
 | 35 | Most successful PKL teams of all time | PKL Records | Published (`/blog/most-successful-pkl-teams/`) |
-| 36 | Top 10 raiders in PKL history | PKL Records | Planned |
-| 37 | Top 10 defenders in PKL history | PKL Records | Planned |
+| 36 | Top 10 raiders in PKL history | PKL Records | Published |
+| 37 | Top 10 defenders in PKL history | PKL Records | Published |
 | 38 | Most expensive players in PKL auction history | Auction News | Planned |
 
 ## Blog: rules and explainers

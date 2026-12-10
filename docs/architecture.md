@@ -65,7 +65,7 @@ Scheduled articles are stored as `PUBLISHED` with a future `publishedAt`. Public
 ## Performance
 
 - Fonts are self-hosted variable fonts (Inter and Manrope, Latin subset) in `app/fonts/`, loaded with `next/font/local`. They are preloaded and get size-matched fallbacks, with no third-party font request. This brought the home page's mobile LCP from 3.1 s to 2.6 s.
-- Recharts is loaded only on pages with charts and only on the client (`components/LazyCharts.tsx`). This cut team pages from 247 kB to 110 kB first-load JavaScript.
+- Recharts is loaded only on pages with charts and only on the client (`components/LazyCharts.tsx`). This cut team pages from 247 kB to 110 kB first-load JavaScript. Charts below the fold also wait until they scroll near the screen (an `IntersectionObserver` with a 200 px margin), so the chart library is not downloaded on page load.
 - Team marks are original inline SVG monograms, so there are no image downloads for logos.
 - Shared first-load JavaScript is 103 kB.
 

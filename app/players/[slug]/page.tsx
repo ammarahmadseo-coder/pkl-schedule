@@ -100,7 +100,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                   <thead><tr><th scope="col">Season</th><th scope="col">Team</th><th scope="col" className="text-right">Matches</th><th scope="col" className="text-right">Points</th><th scope="col" className="text-right">Raid pts</th><th scope="col" className="text-right">Tackle pts</th><th scope="col" className="text-right">Super 10s</th><th scope="col" className="text-right">High 5s</th></tr></thead>
                   <tbody>
                     {seasons.map((s) => (
-                      <tr key={s.id}><th scope="row"><Link className="hover:text-brand-700" href={`/seasons/season-${s.seasonId}/`}>Season {s.seasonId}</Link></th><td>{s.teams || "—"}</td><td className="text-right tabular">{s.matches}</td><td className="text-right font-bold tabular">{s.totalPoints}</td><td className="text-right tabular">{s.raidPoints}</td><td className="text-right tabular">{s.tacklePoints}</td><td className="text-right tabular">{s.super10s ?? "—"}</td><td className="text-right tabular">{s.high5s ?? "—"}</td></tr>
+                      <tr key={s.id}><th scope="row"><Link className="hover:text-brand-700" href={`/seasons/season-${s.seasonId}/`}>Season {s.seasonId}</Link></th><td>{s.teams || "Not listed"}</td><td className="text-right tabular">{s.matches}</td><td className="text-right font-bold tabular">{s.totalPoints}</td><td className="text-right tabular">{s.raidPoints}</td><td className="text-right tabular">{s.tacklePoints}</td><td className="text-right tabular">{s.super10s ?? "—"}</td><td className="text-right tabular">{s.high5s ?? "—"}</td></tr>
                     ))}
                   </tbody>
                   {p.careerMatches != null && (
@@ -109,6 +109,9 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                 </table>
               </div></div>
               {p.careerBestMatch != null && <p className="mt-2 text-sm text-slate-600">Best single-match haul on record: <strong>{p.careerBestMatch} points</strong>.</p>}
+              {p.careerMatches != null && p.seasonStats.reduce((n, s) => n + s.matches, 0) !== p.careerMatches && (
+                <p className="mt-2 text-sm text-slate-600">The official career total lists {p.careerMatches} matches, while the season rows add up to {p.seasonStats.reduce((n, s) => n + s.matches, 0)}. Both figures are shown as published by the league.</p>
+              )}
             </section>
           )}
 

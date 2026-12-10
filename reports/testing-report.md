@@ -7,7 +7,7 @@ Date: 10 December 2026. All tests ran against a local production build (`next bu
 | Check | Result |
 |---|---|
 | `tsc --noEmit` | Pass, 0 errors |
-| `next build` | Pass. About 470 pages pre-rendered |
+| `next build` | Pass. About 550 pages pre-rendered |
 | Shared first-load JavaScript | 103 kB |
 | Heaviest routes | `/stats/compare/` 111 kB, team pages 110 kB, home 108 kB |
 | Seed / import | 0 errors, 0 warnings (see `data-import-report.md`) |
@@ -16,7 +16,7 @@ Date: 10 December 2026. All tests ran against a local production build (`next bu
 
 | Check | Result |
 |---|---|
-| Full internal link crawl from the home page | 471 pages, all HTTP 200, 0 broken links |
+| Full internal link crawl from the home page | 551 pages, all HTTP 200, 0 broken links |
 | Internal links without the trailing slash | 0 |
 | Unknown URL | Custom 404 page, HTTP 404 |
 | `/admin/` without a session | Redirects to `/admin/login/` |
@@ -34,6 +34,7 @@ Each run checked horizontal overflow, browser console errors and the number of H
 | First run | Overflow on `/schedule/` at 360 px and on team pages at 360 and 390 px (match card header and tab panel) |
 | After fix | 0 overflow, 0 console errors, exactly one H1 on all 90 combinations |
 | After the final font change | Same: 0 issues |
+| After the career import and new articles | Same: 0 issues |
 
 ## Accessibility
 
@@ -67,11 +68,20 @@ Lighthouse simulates a mid-range phone on a slow 4G connection for "mobile". Sco
 | `/stats/compare/` | mobile | 87 | 100 | 100 | 100 | 2.6 s | 0 | 410 ms |
 | `/stats/compare/` | desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 | 10 ms |
 
+Re-run after charts were changed to load only when scrolled near (two mobile runs each, 10 December 2026):
+
+| Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT |
+|---|---|---|---|---|---|---|---|
+| `/teams/dabang-delhi/` | mobile | 90, 95 | 100 | 100 | 100 | 2.5–2.6 s | 150–320 ms |
+| `/stats/compare/` | mobile | 87, 89 | 100 | 100 | 100 | 2.6 s | 340–400 ms |
+| `/players/pardeep-narwal/` (with career table) | mobile | 97, 97 | 100 | 100 | 100 | 2.3–2.4 s | 100–130 ms |
+| `/blog/top-10-raiders-pkl-history/` | mobile | 96, 96 | 100 | 100 | 100 | 2.5–2.6 s | 130 ms |
+
 Changes that produced these numbers:
 - Charts load only on the client and only where used. Team pages went from 247 kB to 110 kB of first-load JavaScript.
 - Fonts switched to `next/font/local` with preloading. The home page's mobile LCP went from 3.1 s to 2.6 s and its score from 88 to 96.
 
-Remaining: the team and comparison pages have 380–410 ms of simulated blocking time from chart and tab scripts on mobile. It is acceptable, but it is the next thing to improve (for example, rendering the season table on the server and loading the chart only when it scrolls into view).
+Charts now load only when they scroll near the screen. Team pages improved (blocking time down from 380 ms to 150–320 ms). The comparison page did not change much, because its chart sits near the top of the page and has to load straight away; its remaining blocking time comes from the chart library itself.
 
 For comparison, the existing pklschedule.com home page scored 92 (mobile) and 93 (desktop) on performance in the same Lighthouse version, with a 2.9 s mobile LCP.
 

@@ -69,7 +69,17 @@ for f in sorted(glob.glob(os.path.join(raw, "*__playerStatsWidgetData.json"))):
     pkl = [s for s in d.get("stats") or [] if s.get("comp_type_name") == "PKL-M"]
     seasons, overall = [], None
     if pkl:
-        seasons = [x for x in (season_stats(s) for s in pkl[0].get("series_stats") or []) if x]
+        seasons = []
+        for x in (season_stats(s) for s in pkl[0].get("series_stats") or []):
+            if not x:
+                continue
+            same = [s for s in seasons if s["season"] == x["season"]]
+            if same:
+                # The source sometimes repeats a season row word for word; keep one copy.
+                if same[0] != x:
+                    issues.append(f"{oid} {bio.get('full_name')}: conflicting rows for season {x['season']} (kept the first)")
+                continue
+            seasons.append(x)
         o = (pkl[0].get("overall_stats") or [None])[0]
         if o:
             overall = {"matches": num(o.get("match_played")) or 0, "totalPoints": num(o.get("point")) or 0,
