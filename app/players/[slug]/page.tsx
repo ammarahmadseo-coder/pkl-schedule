@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = await getPlayer((await params).slug);
   if (!p) return {};
   const e = p.squadEntries[0];
-  const thin = !p.statLeaders.length && !p.performances.length && !p.allTime.length;
+  const thin = !p.statLeaders.length && !p.performances.length && !p.allTime.length && !p.seasonStats.length;
   return pageMeta({
     title: `${p.name}${e ? ` (${e.team.name})` : ""}: PKL Stats & Profile`,
     description: `${p.name}${e ? `, ${ROLE[e.group].toLowerCase()} (${e.position}) for ${e.team.name} in PKL Season ${e.seasonId}` : ""}. Official Season 12 stats, leaderboard ranks and top-scoring matches.`,
@@ -48,12 +48,19 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
   if (raid) summary.push(`He finished ${ordinal(raid.rank)} in the Season 12 raid points list with ${fmtVal(raid.value)} in ${raid.matches} matches.`);
   if (tackle) summary.push(`He finished ${ordinal(tackle.rank)} in tackle points with ${fmtVal(tackle.value)}.`);
   if (total && !raid && !tackle) summary.push(`He ranked ${ordinal(total.rank)} for total points with ${fmtVal(total.value)}.`);
+  const seasons = p.seasonStats.filter((s) => s.matches > 0);
+  const careerTeams = [...new Set(seasons.flatMap((s) => s.teams.split(", ").filter(Boolean)))];
+  if (seasons.length && p.careerMatches != null) {
+    const span = seasons.length === 1 ? `Season ${seasons[0].seasonId}` : `Seasons ${seasons[0].seasonId} to ${seasons[seasons.length - 1].seasonId}`;
+    summary.push(`His official league profile records ${plural(p.careerMatches, "PKL match", "PKL matches")} across ${plural(seasons.length, "season")} (${span}), with ${p.careerPoints} points: ${p.careerRaidPoints} from raids and ${p.careerTacklePoints} from tackles${careerTeams.length ? `, playing for ${careerTeams.join(", ").replace(/, ([^,]*)$/, " and $1")}` : ""}.`);
+  }
   if (best) summary.push(`His best match listed in the official match centre was ${best.points} points against ${best.match.homeTeam.slug === best.teamSlug ? best.match.awayTeam.name : best.match.homeTeam.name} (${best.match.name}).`);
   if (!summary.length) summary.push(`${p.name} appears in official Pro Kabaddi League records.`);
 
   const person = {
     "@type": "Person", "@id": `${abs(`/players/${p.slug}/`)}#person`, name: p.name,
     ...(p.nationality ? { nationality: p.nationality } : {}),
+    ...(p.dateOfBirth ? { birthDate: p.dateOfBirth.toISOString().slice(0, 10) } : {}),
     ...(e ? { memberOf: { "@type": "SportsTeam", name: e.team.name, url: abs(`/teams/${e.team.slug}/`) } } : {}),
   };
 
@@ -80,6 +87,28 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                 ))}
               </div>
               <p className="mt-2 text-xs text-slate-500">Shown only where the player is in the official top 20 for that statistic.</p>
+            </section>
+          )}
+
+          {seasons.length > 0 && (
+            <section className="mt-10" aria-labelledby="by-season">
+              <h2 id="by-season" className="section-title">PKL career by season</h2>
+              <p className="mt-1 text-sm text-slate-600">Official totals from {p.name}&apos;s league profile{p.profileAsOf ? `, last updated by the league on ${p.profileAsOf.split(" ")[0]}` : ""}.</p>
+              <div className="card mt-4 overflow-hidden"><div className="table-scroll">
+                <table className="data-table min-w-[640px]">
+                  <caption className="sr-only">{p.name} statistics by PKL season</caption>
+                  <thead><tr><th scope="col">Season</th><th scope="col">Team</th><th scope="col" className="text-right">Matches</th><th scope="col" className="text-right">Points</th><th scope="col" className="text-right">Raid pts</th><th scope="col" className="text-right">Tackle pts</th><th scope="col" className="text-right">Super 10s</th><th scope="col" className="text-right">High 5s</th></tr></thead>
+                  <tbody>
+                    {seasons.map((s) => (
+                      <tr key={s.id}><th scope="row"><Link className="hover:text-brand-700" href={`/seasons/season-${s.seasonId}/`}>Season {s.seasonId}</Link></th><td>{s.teams || "—"}</td><td className="text-right tabular">{s.matches}</td><td className="text-right font-bold tabular">{s.totalPoints}</td><td className="text-right tabular">{s.raidPoints}</td><td className="text-right tabular">{s.tacklePoints}</td><td className="text-right tabular">{s.super10s ?? "—"}</td><td className="text-right tabular">{s.high5s ?? "—"}</td></tr>
+                    ))}
+                  </tbody>
+                  {p.careerMatches != null && (
+                    <tfoot><tr className="font-bold"><th scope="row">Career</th><td>{plural(careerTeams.length, "team")}</td><td className="text-right tabular">{p.careerMatches}</td><td className="text-right tabular">{p.careerPoints}</td><td className="text-right tabular">{p.careerRaidPoints}</td><td className="text-right tabular">{p.careerTacklePoints}</td><td className="text-right tabular">{p.careerSuper10s ?? "—"}</td><td className="text-right tabular">{p.careerHigh5s ?? "—"}</td></tr></tfoot>
+                  )}
+                </table>
+              </div></div>
+              {p.careerBestMatch != null && <p className="mt-2 text-sm text-slate-600">Best single-match haul on record: <strong>{p.careerBestMatch} points</strong>.</p>}
             </section>
           )}
 
@@ -115,9 +144,9 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
 
           <section className="mt-10 card border-dashed p-5">
             <h2 className="font-extrabold">Season 13 status</h2>
-            <p className="mt-1 text-sm text-slate-600">Not confirmed. Season 13 retentions and the player auction have not been announced, so we do not list {p.name} with any Season 13 team yet.</p>
+            <p className="mt-1 text-sm text-slate-600">Not confirmed. Season 13 retentions and the player auction have not been announced, so we do not list {p.name} with any Season 13 team yet.{!e && seasons.length > 0 && seasons[seasons.length - 1].seasonId < 12 ? ` His most recent PKL season on record is Season ${seasons[seasons.length - 1].seasonId}.` : ""}</p>
           </section>
-          <SourceNote sources={[...(e ? [{ name: e.source.name, url: e.source.url }] : []), { name: "PKL official statistics", url: "https://www.prokabaddi.com/stats" }]} />
+          <SourceNote sources={[...(e ? [{ name: e.source.name, url: e.source.url }] : []), ...(p.profileSourceUrl ? [{ name: `PKL official player profile: ${p.name}`, url: p.profileSourceUrl }] : []), { name: "PKL official statistics", url: "https://www.prokabaddi.com/stats" }]} />
         </article>
         <aside className="space-y-4">
           <div className="card overflow-hidden">
@@ -128,6 +157,9 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                 {e && <><tr><th scope="row">Team (S{e.seasonId})</th><td><Link className="hover:text-brand-700" href={`/teams/${e.team.slug}/`}>{e.team.name}</Link></td></tr>
                 <tr><th scope="row">Role</th><td>{ROLE[e.group]}</td></tr><tr><th scope="row">Position</th><td>{e.position}</td></tr>
                 {e.jersey && <tr><th scope="row">Jersey</th><td>{e.jersey}</td></tr>}</>}
+                {!e && p.position && <tr><th scope="row">Position</th><td>{p.position}</td></tr>}
+                {careerTeams.length > 0 && <tr><th scope="row">PKL teams</th><td>{careerTeams.join(", ")}</td></tr>}
+                {p.careerMatches != null && <tr><th scope="row">PKL matches</th><td>{p.careerMatches}</td></tr>}
                 {p.nationality && <tr><th scope="row">Nationality</th><td>{p.nationality}</td></tr>}
                 {p.dateOfBirth && <tr><th scope="row">Date of birth</th><td>{fmtDate(p.dateOfBirth, { day: "numeric", month: "long", year: "numeric" })}</td></tr>}
                 <tr><th scope="row">Leaderboards</th><td>{plural(uniq.length, "Season 12 top-20 list")}</td></tr>

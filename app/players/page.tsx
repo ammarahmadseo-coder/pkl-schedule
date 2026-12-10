@@ -18,6 +18,9 @@ const ROLE = { RAIDER: "Raider", DEFENDER: "Defender", ALL_ROUNDER: "All-rounder
 
 export default async function PlayersPage() {
   const [players, teams, raiders, defenders] = await Promise.all([getPlayers(), getTeams(), getLeaders(12, "player-raid-points", 5), getLeaders(12, "player-tackle-points", 5)]);
+  const former = players
+    .filter((p) => !p.squadEntries.some((s) => s.seasonId === 12) && (p.careerPoints ?? 0) > 0)
+    .sort((a, b) => (b.careerPoints ?? 0) - (a.careerPoints ?? 0));
   const rows: DirPlayer[] = players.flatMap((p) => {
     const e = p.squadEntries.find((s) => s.seasonId === 12);
     return e ? [{ slug: p.slug, name: p.name, team: e.team.name, teamSlug: e.team.slug, role: ROLE[e.group], position: e.position, nationality: p.nationality, captain: e.isCaptain }] : [];
@@ -37,7 +40,19 @@ export default async function PlayersPage() {
         <h2 className="mb-4 text-2xl font-extrabold">Find a player</h2>
         <PlayerDirectory players={rows} teams={teams.map((t) => ({ slug: t.slug, name: t.name }))} />
         <SourceNote sources={[{ name: "PKL official team squads", url: "https://www.prokabaddi.com/teams" }]} />
-        <p className="mt-6 text-sm text-slate-600">Looking for retired greats? See the <Link className="link" href="/records/">all-time records</Link>.</p>
+        {former.length > 0 && (
+          <section className="mt-12" aria-labelledby="former">
+            <h2 id="former" className="mb-2 text-2xl font-extrabold">Former PKL players</h2>
+            <p className="mb-4 text-slate-600">{former.length} players who were not in a Season 12 squad but appear in the official all-time records, sorted by career points. Each profile has season-by-season official figures.</p>
+            <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {former.map((p) => (
+                <li key={p.slug}><Link href={`/players/${p.slug}/`} className="card card-hover flex items-center justify-between gap-3 px-4 py-2.5 text-sm"><span className="font-semibold">{p.name}</span><span className="tabular text-slate-600">{p.careerPoints} pts · {p.careerMatches} matches</span></Link></li>
+              ))}
+            </ul>
+            <SourceNote sources={[{ name: "PKL official player profiles", url: "https://www.prokabaddi.com/players" }]} />
+          </section>
+        )}
+        <p className="mt-6 text-sm text-slate-600">See also the <Link className="link" href="/records/">all-time records</Link>.</p>
       </div>
       <JsonLd data={graph(webPageLd({ path: "/players/", title: "PKL players directory", description: "Season 12 player directory." }))} />
     </>

@@ -24,7 +24,7 @@ The site is technically sound at the basics: every sitemap URL returns 200, each
 
 ## Critical
 
-### C1. Broken internal links (at least 14 targets return 404)
+### C1. Broken internal links (20 targets return 404)
 
 Internal links point to pages that do not exist. Confirmed 404 targets, with the number of pages linking to each:
 
@@ -43,8 +43,9 @@ Internal links point to pages that do not exist. Confirmed 404 targets, with the
 | `/pkl-schedule-nepal-time/` | 1 page |
 | `/pro-kabaddi-league-pkl-kya-hai-guide/` | 1 page |
 | `/cwkc-men-final/`, `/cwkc-women-final/` | 1 page each |
+| `/cwkc-day-3-results/` to `/cwkc-day-7-results/` (5 URLs), `/cwkc-semifinal-results/` | 1 page each (`/commonwealth-kabaddi-championship/`) |
 
-Six more targets linked from the Commonwealth Kabaddi Championship page (`/cwkc-day-3-results/` to `/cwkc-day-7-results/`, `/cwkc-semifinal-results/`) are not in the sitemap; their status was not recorded and should be checked.
+The last six were re-checked on 10 December 2026 and also return 404.
 
 Impact: wasted crawl paths, lost link equity, and dead ends for readers on the site's most-linked topics (Season 13 dates, coaches, retentions).
 
@@ -175,7 +176,7 @@ Several "PKL schedule in {country} time" pages exist, some linked under URLs tha
 
 | Issue | pklschedule.org |
 |---|---|
-| C1 broken links | Link check: 471 of 471 internal pages return 200 |
+| C1 broken links | Link check: every internal page returns 200 |
 | C2 duplicate squads | One page per team, with the squad on it |
 | H1 invalid JSON-LD | All JSON-LD generated from the database; 0 parse errors on 421 sitemap URLs |
 | H2 year framing | "Season 13" wording, with the 2027 window labelled REPORTED |

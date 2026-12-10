@@ -143,10 +143,12 @@ async function main() {
   }
 
   // ---------- matches (Season 12) ----------
-  const matches = read<any[]>("data/matches-s12.json");
+  // Every data/matches-s{N}.json file is imported, so a new season only needs its file.
+  const matchFiles = fs.readdirSync(path.join(root, "data")).filter((f) => /^matches-s\d+\.json$/.test(f)).sort();
+  const matches = matchFiles.flatMap((f) => read<any[]>(`data/${f}`));
   const venueId: Record<string, number> = {};
   for (const m of matches) {
-    if (!venueId[m.venue]) {
+    if (m.venue && !venueId[m.venue]) {
       const city = m.venue.split(",").pop()?.trim() ?? null;
       const v = await prisma.venue.upsert({ where: { name: m.venue }, update: { city }, create: { name: m.venue, city } });
       venueId[m.venue] = v.id;
@@ -154,10 +156,10 @@ async function main() {
     }
     const tb = /Five Raids/.test(m.summary) ? "Five-raid tie-breaker" : /Golden Raid/.test(m.summary) ? "Golden Raid" : null;
     const data = {
-      seasonId: 12, order: m.order, name: m.name, stage: m.stage, startsAt: new Date(m.start), venueId: venueId[m.venue],
+      seasonId: Number(m.season ?? 12), order: m.order, name: m.name, stage: m.stage, startsAt: new Date(m.start), venueId: m.venue ? venueId[m.venue] : null,
       homeTeamId: teamId[m.home.team], awayTeamId: teamId[m.away.team], homeScore: m.home.score, awayScore: m.away.score,
       winnerId: m.winner ? teamId[m.winner] : null, tieBreaker: tb, summary: m.summary, margin: m.margin,
-      status: "COMPLETED" as const, sourceId: m.source,
+      status: (m.status ?? "COMPLETED") as "COMPLETED" | "SCHEDULED" | "LIVE" | "ABANDONED", sourceId: m.source,
     };
     if (data.homeScore != null && data.awayScore != null && data.homeScore === data.awayScore && !data.winnerId)
       log.warnings.push(`Tied match ${m.name} without a recorded winner`);
@@ -236,6 +238,59 @@ async function main() {
   }
   await prisma.statLeader.createMany({ data: rows });
   count("statLeaders", rows.length);
+
+  // ---------- player careers (official player profiles) ----------
+  // Fills date of birth, nationality and position where missing, adds per-season PKL totals,
+  // and creates profiles for retired players who appear in the all-time leaderboards.
+  const careersFile = path.join(root, "data/player-careers.json");
+  if (fs.existsSync(careersFile)) {
+    if (!(await prisma.source.findUnique({ where: { id: "pkl-player-profiles" } }))) {
+      await prisma.source.create({ data: { id: "pkl-player-profiles", name: "Pro Kabaddi League – official player profiles", url: "https://www.prokabaddi.com/players", type: SourceType.OFFICIAL_LEAGUE, verifiedOn: new Date() } });
+    }
+    const usedSlugs = new Set((await prisma.player.findMany({ select: { slug: true } })).map((r) => r.slug));
+    for (const c of read<any[]>("data/player-careers.json")) {
+      if (!c.name) { log.warnings.push(`player profile ${c.officialId} has no name`); continue; }
+      let pid = playerId[c.officialId];
+      const existing = pid ? null : await prisma.player.findUnique({ where: { officialId: c.officialId } });
+      if (existing) pid = playerId[c.officialId] = existing.id;
+      const career = c.career ?? {};
+      const fields = {
+        position: c.position, careerMatches: career.matches ?? null, careerPoints: career.totalPoints ?? null,
+        careerRaidPoints: career.raidPoints ?? null, careerTacklePoints: career.tacklePoints ?? null,
+        careerSuper10s: career.super10s ?? null, careerHigh5s: career.high5s ?? null, careerBestMatch: career.bestMatchPoints ?? null,
+        profileAsOf: c.lastUpdated ?? null, profileSourceUrl: c.sourceUrl,
+      };
+      if (pid) {
+        const cur = await prisma.player.findUniqueOrThrow({ where: { id: pid } });
+        await prisma.player.update({ where: { id: pid }, data: {
+          ...fields,
+          dateOfBirth: cur.dateOfBirth ?? (c.dob ? new Date(c.dob) : null),
+          nationality: cur.nationality ?? c.nationality,
+        } });
+      } else {
+        if (!c.seasons?.length) continue; // only create profiles for players with PKL records
+        const base = c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const slug = usedSlugs.has(base) ? `${base}-${c.officialId}` : base;
+        usedSlugs.add(slug);
+        const row = await prisma.player.create({ data: {
+          officialId: c.officialId, slug, name: c.name.replace(/\s+/g, " ").trim(), fullName: c.name.replace(/\s+/g, " ").trim(),
+          nationality: c.nationality, dateOfBirth: c.dob ? new Date(c.dob) : null, ...fields,
+        } });
+        pid = playerId[c.officialId] = row.id;
+        count("playersFromProfiles");
+      }
+      await prisma.playerSeasonStat.deleteMany({ where: { playerId: pid } });
+      const rows = (c.seasons ?? []).filter((s: any) => s.season >= 1 && s.season <= 13).map((s: any) => ({
+        playerId: pid!, seasonId: s.season, teams: (s.teams ?? []).join(", "), matches: s.matches, totalPoints: s.totalPoints,
+        raidPoints: s.raidPoints, tacklePoints: s.tacklePoints, raids: s.raids, successfulRaids: s.successfulRaids,
+        emptyRaids: s.emptyRaids, raidSuccessPct: s.raidSuccessPct, superRaids: s.superRaids, super10s: s.super10s,
+        raidBonusPoints: s.raidBonusPoints, tackles: s.tackles, successfulTackles: s.successfulTackles,
+        tackleSuccessPct: s.tackleSuccessPct, superTackles: s.superTackles, high5s: s.high5s, bestMatchPoints: s.bestMatchPoints,
+      }));
+      if (rows.length) await prisma.playerSeasonStat.createMany({ data: rows });
+      count("playerSeasonStats", rows.length);
+    }
+  }
 
   // ---------- all-time leaderboards (official, Seasons 1–12) ----------
   await prisma.allTimeLeader.deleteMany({});

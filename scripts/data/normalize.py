@@ -78,15 +78,24 @@ for day in fx["fixtureByDate"].values():
                         pass
                     nm = mm.group(1).strip()
                     winner = A["team"] if nm.lower().startswith(a["name"].lower()[:6]) else B["team"]
+        state = (m.get("event_state") or "").upper()
+        status = "COMPLETED" if state == "R" else "LIVE" if state == "L" else "SCHEDULED"
+        if "abandon" in (m.get("event_status") or "").lower():
+            status = "ABANDONED"
+        if status != "COMPLETED":
+            winner = None  # never record a result for a match that has not finished
         matches.append({
-            "officialId": int(m["game_id"]), "season": 12, "name": m["event_name"], "stage": m["event_stage"],
-            "start": m["start_date"], "venue": m["venue_name"], "status": "COMPLETED",
+            "officialId": int(m["game_id"]), "season": season_from_series_name(m.get("series_name", "")) or 12,
+            "name": m["event_name"], "stage": m["event_stage"],
+            "start": m["start_date"], "venue": m["venue_name"] or None, "status": status,
             "home": A, "away": B, "winner": winner, "summary": m["event_sub_status"],
             "margin": m.get("winning_margin") or None, "source": "pkl-fixtures",
         })
-matches.sort(key=lambda x: (x["start"], x["officialId"]))
-for i, m in enumerate(matches, 1):
-    m["order"] = i
+matches.sort(key=lambda x: (x["season"], x["start"], x["officialId"]))
+_order = {}
+for m in matches:
+    _order[m["season"]] = _order.get(m["season"], 0) + 1
+    m["order"] = _order[m["season"]]
 
 # ---------- stats leaders ----------
 sd = json.load(open(f"{RAW}/stats__statsListingData.json"))
@@ -179,7 +188,8 @@ write("sources", list(SRC.values()))
 write("teams", teams)
 write("team-seasons", sorted(team_seasons, key=lambda x: (x["team"], x["season"])))
 write("standings-s12", standings)
-write("matches-s12", matches)
+for _s in sorted({m["season"] for m in matches}):
+    write(f"matches-s{_s}", [m for m in matches if m["season"] == _s])
 write("stat-leaders-s12", leaders)
 write("players", sorted(players.values(), key=lambda x: x["name"]))
 write("squads-s12", squads)

@@ -17,7 +17,8 @@ export const metadata = pageMeta({
 });
 
 export default async function SchedulePage() {
-  const [matches, teams, facts] = await Promise.all([getMatches(12), getTeams(), getSeasonFacts()]);
+  const [matches, s13, teams, facts] = await Promise.all([getMatches(12), getMatches(13), getTeams(), getSeasonFacts()]);
+  const teamOpts = teams.map((t) => ({ id: t.id, slug: t.slug, name: t.name }));
   const venues = [...new Set(matches.map((m) => m.venue?.name).filter(Boolean))];
   const faq = [
     { q: "When does PKL Season 13 start?", a: "No official start date has been announced. Media reports point to a June–July 2027 window, which is reported, not confirmed." },
@@ -50,9 +51,18 @@ export default async function SchedulePage() {
           </div>
         </section>
 
+        {s13.length > 0 && (
+          <section aria-labelledby="s13-fixtures" className="mt-12">
+            <h2 id="s13-fixtures" className="section-title">PKL Season 13 fixtures</h2>
+            <p className="mt-2 text-slate-600">{s13.length} matches published by the league so far. All times are IST.</p>
+            <div className="mt-5"><MatchList matches={s13} teams={teamOpts} /></div>
+            <SourceNote sources={[{ name: "PKL official schedule, fixtures and results", url: "https://www.prokabaddi.com/schedule-fixtures-results" }]} />
+          </section>
+        )}
+
         <h2 className="section-title mt-12">PKL Season 12 schedule and results (2025)</h2>
         <p className="mt-2 text-slate-600">{matches.length} matches from 29 August to 31 October 2025. All times are IST. Select a match for its scorecard.</p>
-        <div className="mt-5"><MatchList matches={matches} teams={teams.map((t) => ({ id: t.id, slug: t.slug, name: t.name }))} /></div>
+        <div className="mt-5"><MatchList matches={matches} teams={teamOpts} /></div>
         <SourceNote sources={[{ name: "PKL official schedule, fixtures and results", url: "https://www.prokabaddi.com/schedule-fixtures-results" }]} />
 
         <section className="mt-12" aria-labelledby="faq"><h2 id="faq" className="section-title">Schedule FAQ</h2><div className="mt-4"><Faq items={faq} /></div></section>

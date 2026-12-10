@@ -40,9 +40,9 @@ Publish a "Planned" topic only when the facts exist. Topics marked *Wait* depend
 | 21 | How the PKL Season 12 playoff format works | Kabaddi Rules | Published |
 | 22 | PKL winners list: every champion | Historical Kabaddi | Published |
 | 23 | Pardeep Narwal's PKL records | PKL Records | Published |
-| 24 | PKL Season 12 best raiders: beyond raid points | Player Statistics | Planned |
+| 24 | PKL Season 12 best raiders: beyond raid points | Player Statistics | Published (`/blog/pkl-season-12-best-raiders/`) |
 | 25 | PKL Season 12 best all-rounders | Player Statistics | Planned |
-| 26 | Dabang Delhi K.C. Season 12 analysis: how the champions were built | Team Analysis | Planned |
+| 26 | Dabang Delhi K.C. Season 12 analysis: how the champions were built | Team Analysis | Published (`/blog/dabang-delhi-season-12-analysis/`) |
 | 27 | Season 12 review for each of the other 10 teams (one article per team, or one roundup) | Team Analysis | Planned |
 | 28 | Super 10s and High 5s: who does it most often | PKL Records | Planned |
 | 29 | Biggest wins and closest finishes in Season 12 | Match Analysis | Planned |
@@ -56,7 +56,7 @@ Publish a "Planned" topic only when the facts exist. Topics marked *Wait* depend
 |---|---|---|---|
 | 33 | PKL history: Season 1 to Season 12 in one page | Historical Kabaddi | Planned |
 | 34 | Every PKL final: scores, venues and turning points | Historical Kabaddi | Planned |
-| 35 | Most successful PKL teams of all time | PKL Records | Planned |
+| 35 | Most successful PKL teams of all time | PKL Records | Published (`/blog/most-successful-pkl-teams/`) |
 | 36 | Top 10 raiders in PKL history | PKL Records | Planned |
 | 37 | Top 10 defenders in PKL history | PKL Records | Planned |
 | 38 | Most expensive players in PKL auction history | Auction News | Planned |
@@ -65,7 +65,7 @@ Publish a "Planned" topic only when the facts exist. Topics marked *Wait* depend
 
 | # | Topic | Category | Status |
 |---|---|---|---|
-| 39 | Do-or-die raid explained | Kabaddi Explained | Planned |
+| 39 | Do-or-die raid explained | Kabaddi Explained | Published (`/blog/do-or-die-raid-explained/`) |
 | 40 | Super tackle and super raid explained | Kabaddi Explained | Planned |
 | 41 | All out and lona: how the bonus works | Kabaddi Explained | Planned |
 | 42 | Bonus line and bonus points explained | Kabaddi Rules | Planned |

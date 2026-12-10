@@ -107,6 +107,7 @@ export const getPlayer = cache((slug: string) =>
       statLeaders: { include: { team: true }, orderBy: [{ seasonId: "desc" }, { rank: "asc" }] },
       performances: { include: { match: { include: { homeTeam: true, awayTeam: true, winner: true } } }, orderBy: { match: { startsAt: "asc" } } },
       allTime: { orderBy: { rank: "asc" } },
+      seasonStats: { orderBy: { seasonId: "asc" } },
     },
   }),
 );

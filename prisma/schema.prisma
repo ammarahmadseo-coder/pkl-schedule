@@ -151,6 +151,7 @@ model Season {
   squadEntries    SquadEntry[]
   staff           StaffAssignment[]
   awards          Award[]
+  playerStats     PlayerSeasonStat[]
 }
 
 model Venue {
@@ -168,12 +169,24 @@ model Player {
   fullName    String?
   dateOfBirth DateTime?
   nationality String?
+  position    String?
+  /// Official career totals (all PKL seasons) from the player's league profile
+  careerMatches      Int?
+  careerPoints       Int?
+  careerRaidPoints   Int?
+  careerTacklePoints Int?
+  careerSuper10s     Int?
+  careerHigh5s       Int?
+  careerBestMatch    Int?
+  profileAsOf        String?
+  profileSourceUrl   String?
   updatedAt   DateTime @updatedAt
 
   squadEntries SquadEntry[]
   statLeaders  StatLeader[]
   performances MatchPerformance[]
   allTime      AllTimeLeader[]
+  seasonStats  PlayerSeasonStat[]
 
   @@index([name])
 }
@@ -522,4 +535,34 @@ model AllTimeLeader {
 
   @@unique([category, rank])
   @@index([category])
+}
+
+/// One player's official totals for one PKL season (from the player's league profile).
+model PlayerSeasonStat {
+  id                Int     @id @default(autoincrement())
+  playerId          Int
+  player            Player  @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  seasonId          Int
+  season            Season  @relation(fields: [seasonId], references: [id])
+  teams             String
+  matches           Int
+  totalPoints       Int
+  raidPoints        Int
+  tacklePoints      Int
+  raids             Int?
+  successfulRaids   Int?
+  emptyRaids        Int?
+  raidSuccessPct    Float?
+  superRaids        Int?
+  super10s          Int?
+  raidBonusPoints   Int?
+  tackles           Int?
+  successfulTackles Int?
+  tackleSuccessPct  Float?
+  superTackles      Int?
+  high5s            Int?
+  bestMatchPoints   Int?
+
+  @@unique([playerId, seasonId])
+  @@index([seasonId])
 }

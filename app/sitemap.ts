@@ -8,7 +8,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [teams, players, seasons, matches, articles, pages, cats] = await Promise.all([
     prisma.team.findMany({ select: { slug: true, updatedAt: true } }),
-    prisma.player.findMany({ select: { slug: true, updatedAt: true, _count: { select: { statLeaders: true, performances: true, allTime: true } } } }),
+    prisma.player.findMany({ select: { slug: true, updatedAt: true, _count: { select: { statLeaders: true, performances: true, allTime: true, seasonStats: true } } } }),
     prisma.season.findMany({ select: { slug: true, updatedAt: true } }),
     prisma.match.findMany({ select: { id: true, updatedAt: true } }),
     prisma.article.findMany({ where: { status: "PUBLISHED", publishedAt: { lte: new Date() } }, select: { slug: true, section: true, updatedAt: true } }),
@@ -24,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...STAT_PAGES.map((c) => u(`/stats/${c}/`)),
     ...Object.keys(RECORDS).map((r) => u(`/records/${r}/`, now, 0.7)), u("/records/most-titles/", now, 0.7), u("/records/best-team-performance/", now, 0.7),
     ...teams.map((t) => u(`/teams/${t.slug}/`, t.updatedAt, 0.8)),
-    ...players.filter((p) => p._count.statLeaders + p._count.performances + p._count.allTime > 0).map((p) => u(`/players/${p.slug}/`, p.updatedAt, 0.5)),
+    ...players.filter((p) => p._count.statLeaders + p._count.performances + p._count.allTime + p._count.seasonStats > 0).map((p) => u(`/players/${p.slug}/`, p.updatedAt, 0.5)),
     ...seasons.map((s) => u(`/seasons/${s.slug}/`, s.updatedAt, s.slug === "season-13" ? 0.9 : 0.6)),
     ...matches.map((m) => u(`/matches/${m.id}/`, m.updatedAt, 0.4)),
     ...articles.map((a) => u(`/${a.section === "NEWS" ? "news" : "blog"}/${a.slug}/`, a.updatedAt, 0.7)),

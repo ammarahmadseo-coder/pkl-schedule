@@ -29,7 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const t = `${m.homeTeam.name} vs ${m.awayTeam.name}, ${m.name} (PKL Season ${m.seasonId})`;
   return pageMeta({
     title: `${m.homeTeam.name} vs ${m.awayTeam.name}: PKL ${m.seasonId} ${m.name} Result`,
-    description: `${m.homeTeam.name} ${m.homeScore}–${m.awayScore} ${m.awayTeam.name} on ${fmtDate(m.startsAt)} at ${m.venue?.name}. ${m.tieBreaker ? `Decided by ${m.tieBreaker.toLowerCase()}. ` : ""}Top scorers and match details.`,
+    description: m.status === "COMPLETED"
+      ? `${m.homeTeam.name} ${m.homeScore}–${m.awayScore} ${m.awayTeam.name} on ${fmtDate(m.startsAt)} at ${m.venue?.name}. ${m.tieBreaker ? `Decided by ${m.tieBreaker.toLowerCase()}. ` : ""}Top scorers and match details.`
+      : `${m.homeTeam.name} vs ${m.awayTeam.name}, ${m.name} of PKL Season ${m.seasonId}, on ${fmtDate(m.startsAt)}${m.venue ? ` at ${m.venue.name}` : ""}. Official fixture details; the result is added after the match.`,
     path: `/matches/${m.id}/`,
   });
 }
@@ -46,11 +48,12 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
   const title = `${m.homeTeam.name} vs ${m.awayTeam.name}: ${m.name}, PKL Season ${m.seasonId}`;
   const desc = done && winner
     ? `${winner.name} beat ${loser.name} ${Math.max(m.homeScore!, m.awayScore!)}–${Math.min(m.homeScore!, m.awayScore!)}${m.tieBreaker ? ` after a ${m.tieBreaker.toLowerCase()} (scores were level at full time)` : ""}.`
-    : "Match details.";
+    : m.status === "ABANDONED" ? "This match was abandoned."
+    : `Scheduled for ${fmtDate(m.startsAt, { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" })} IST${m.venue ? ` at ${m.venue.name}` : ""}. The result will be added after the match.`;
 
   const ev = {
     "@type": "SportsEvent", "@id": `${abs(`/matches/${m.id}/`)}#event`, name: `${m.homeTeam.name} vs ${m.awayTeam.name} – ${m.name}`,
-    sport: "Kabaddi", startDate: m.startsAt.toISOString(), eventStatus: "https://schema.org/EventScheduled",
+    sport: "Kabaddi", startDate: m.startsAt.toISOString(), eventStatus: m.status === "ABANDONED" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     location: { "@type": "Place", name: m.venue?.name ?? "TBA" },
     homeTeam: { "@type": "SportsTeam", name: m.homeTeam.name, url: abs(`/teams/${m.homeTeam.slug}/`) },
     awayTeam: { "@type": "SportsTeam", name: m.awayTeam.name, url: abs(`/teams/${m.awayTeam.slug}/`) },
