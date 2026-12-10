@@ -1,0 +1,2352 @@
+[
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 5023,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 3,
+  "isCaptain": true,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 4539,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 79,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 12,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 10995,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 8,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 11185,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 77,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 10993,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 1,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 6718,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 22,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 8324,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 4350,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 6734,
+  "position": "Defender, right cover",
+  "group": "DEFENDER",
+  "jersey": 28,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 5152,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 37,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 3553,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 55,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 4859,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 10,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 5083,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 15,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 3219,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 12,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 6537,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 44,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 725,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 2,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 7132,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 11,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 4922,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 5,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 8325,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 20,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 6712,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 23,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengal-warriorz",
+  "playerOfficialId": 3895,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 33,
+  "isCaptain": false,
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 4863,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 3,
+  "isCaptain": true,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 11141,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 18,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 4831,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 33,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 11142,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 12,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 4659,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 44,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 7100,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 17,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 8193,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 88,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 11186,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 2,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 7902,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 5,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 2723,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 4833,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 55,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 3667,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 15,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 8312,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 50,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 11161,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 99,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 3496,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 6682,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 8,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 6684,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 4111,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 21,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 2084,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 1,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 7719,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 27,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 4727,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 10,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 10797,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 11,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "bengaluru-bulls",
+  "playerOfficialId": 6337,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 19,
+  "isCaptain": false,
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 3474,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 77,
+  "isCaptain": true,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 2475,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 19,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 4923,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 12,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 8296,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 14,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 2301,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 91,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 2491,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 11190,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 4591,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 2,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 5431,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 259,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 1,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 5102,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 66,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 4546,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 3,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 10743,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 99,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 8327,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 60,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 2670,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 22,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 322,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 6,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 3257,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 63,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 2297,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 33,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 202,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 10,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "dabang-delhi",
+  "playerOfficialId": 4892,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 44,
+  "isCaptain": false,
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 2375,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 8,
+  "isCaptain": true,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 6637,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 22,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 8308,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 99,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 5472,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 3536,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 3610,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 11,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 4534,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 10,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 11138,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 10930,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 3,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 8326,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 25,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 4971,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 1,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 6672,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 33,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 4914,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 17,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 4051,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 88,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 11189,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 12,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 10980,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 15,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 4597,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 2,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "gujarat-giants",
+  "playerOfficialId": 5015,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 49,
+  "isCaptain": false,
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 4828,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 5,
+  "isCaptain": true,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 7127,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 14,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 3907,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 44,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 7063,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 77,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 6150,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 1,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 8329,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 2,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 2488,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 3,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 6443,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 22,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 11020,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 55,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 3608,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 6616,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 17,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 6645,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 6,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 637,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 41,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 3790,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 5088,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 12,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 6753,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 15,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 6837,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 8,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 11147,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 18,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 2504,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "haryana-steelers",
+  "playerOfficialId": 8330,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 11,
+  "isCaptain": false,
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 791,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 14,
+  "isCaptain": true,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 11180,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 77,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 4826,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 2,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 3648,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 5447,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 17,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 1445,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 45,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 7223,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 10,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 8323,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 19,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 3935,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 6,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 3660,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 74,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 7315,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 88,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 5022,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 3577,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 22,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 6814,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 33,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 7135,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 24,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 4954,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 1,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 8224,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 8,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "jaipur-pink-panthers",
+  "playerOfficialId": 10958,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 7140,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 2,
+  "isCaptain": true,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 1530,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 3,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 8331,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 8,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 6662,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 5087,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 33,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 143,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 13,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 7065,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 17,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 6388,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 10,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 5427,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 5,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 2792,
+  "position": "Defender, right cover",
+  "group": "DEFENDER",
+  "jersey": 6,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 6668,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 44,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 3671,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 12,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 4839,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 24,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 4825,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 2379,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 20,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 8332,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 22,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 2662,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 1,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 10981,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 0,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "patna-pirates",
+  "playerOfficialId": 361,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 2788,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 3,
+  "isCaptain": true,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 7572,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 15,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 3708,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 11,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 11184,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 59,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 484,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 2,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 3902,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 8,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 2661,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 12,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 757,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 99,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 6620,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 3990,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 6377,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 5160,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 20,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 8210,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 10,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 11008,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 70,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 6296,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 6,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 5072,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 1,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 6381,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 22,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 358,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 77,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "puneri-paltan",
+  "playerOfficialId": 2041,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 25,
+  "isCaptain": false,
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 318,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 17,
+  "isCaptain": true,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 7584,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 2024,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 2,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 7410,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 99,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 3795,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 8,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 6699,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 10,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 11139,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 3,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 5480,
+  "position": "Defender, right corner",
+  "group": "DEFENDER",
+  "jersey": 44,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 4543,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 5,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 11183,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 66,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 6282,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 11,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 3473,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 4938,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 88,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 5150,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 7146,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 6,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 2659,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 41,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 11140,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 83,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 6667,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 19,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "tamil-thalaivas",
+  "playerOfficialId": 3705,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 77,
+  "isCaptain": false,
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 745,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 1,
+  "isCaptain": true,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 4390,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 81,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 5112,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 77,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 4620,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 91,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 4790,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 18,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 8328,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 55,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 6156,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 14,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 5452,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 19,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 6133,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 12,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 2501,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 11181,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 88,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 10890,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 2,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 5492,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 99,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 5491,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 10,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 10988,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 4867,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 2479,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 69,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 4821,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 11,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 8287,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 17,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "telugu-titans",
+  "playerOfficialId": 4968,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 22,
+  "isCaptain": false,
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 368,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 11,
+  "isCaptain": true,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 5157,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 6105,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 5483,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 79,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 1575,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 3,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 5558,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 10,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 8322,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 1,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 4699,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 20,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 357,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 5,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 4935,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 44,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 3849,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 12,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 5468,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 47,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 3657,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 8,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 7015,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 55,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 6675,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 21,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 6775,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 25,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 2373,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "u-mumba",
+  "playerOfficialId": 2494,
+  "position": "All Rounder",
+  "group": "ALL_ROUNDER",
+  "jersey": 99,
+  "isCaptain": false,
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 2330,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 10,
+  "isCaptain": true,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 660,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 9,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 522,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 17,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 6524,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 7,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 2497,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 15,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 11013,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 33,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 7227,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 6,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 4963,
+  "position": "Raider",
+  "group": "DEFENDER",
+  "jersey": 99,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 2286,
+  "position": "Raider",
+  "group": "RAIDER",
+  "jersey": 11,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 4819,
+  "position": "Defender, right corner",
+  "group": "DEFENDER",
+  "jersey": 22,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 2657,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 44,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 4872,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 3,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 7151,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 12,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 7498,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 2,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 769,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 4,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 4952,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 1,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 5415,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 77,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 3640,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 5,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ },
+ {
+  "season": 12,
+  "team": "up-yoddhas",
+  "playerOfficialId": 4363,
+  "position": "Defender",
+  "group": "DEFENDER",
+  "jersey": 66,
+  "isCaptain": false,
+  "source": "pkl-team-up-yoddhas"
+ }
+]

@@ -1,0 +1,29 @@
+{
+  "ranAt": "2026-12-10T13:50:54.748Z",
+  "verifiedOn": "2026-12-10T00:00:00.000Z",
+  "imported": {
+    "sources": 27,
+    "teams": 12,
+    "awards": 24,
+    "seasons": 13,
+    "players": 236,
+    "squadEntries": 235,
+    "staff": 24,
+    "venues": 4,
+    "matchPerformances": 1286,
+    "matches": 117,
+    "playersFromMatchData": 3,
+    "standings": 12,
+    "teamAllTime": 12,
+    "teamSeasons": 128,
+    "statLeaders": 608,
+    "announcements": 10,
+    "seasonFacts": 12,
+    "categories": 15,
+    "pages": 1,
+    "adminUsers": 1
+  },
+  "warnings": [],
+  "errors": [],
+  "duplicates": []
+}

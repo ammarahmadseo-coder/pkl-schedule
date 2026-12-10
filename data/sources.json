@@ -1,0 +1,121 @@
+[
+ {
+  "id": "pkl-standings",
+  "name": "Pro Kabaddi League – Standings (Season 12)",
+  "url": "https://www.prokabaddi.com/standings",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-fixtures",
+  "name": "Pro Kabaddi League – Schedule, Fixtures & Results (Season 12)",
+  "url": "https://www.prokabaddi.com/schedule-fixtures-results",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-stats",
+  "name": "Pro Kabaddi League – Stats (Season 12)",
+  "url": "https://www.prokabaddi.com/stats",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-teams",
+  "name": "Pro Kabaddi League – Teams",
+  "url": "https://www.prokabaddi.com/teams",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "wiki-pkl",
+  "name": "Wikipedia – Pro Kabaddi League (season finals table)",
+  "url": "https://en.wikipedia.org/wiki/Pro_Kabaddi_League",
+  "type": "REFERENCE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-bengal-warriorz",
+  "name": "Pro Kabaddi League – team profile (bengal-warriorz)",
+  "url": "https://www.prokabaddi.com/teams/bengal-warriors-profile-4",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-bengaluru-bulls",
+  "name": "Pro Kabaddi League – team profile (bengaluru-bulls)",
+  "url": "https://www.prokabaddi.com/teams/bengaluru-bulls-profile-1",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-dabang-delhi",
+  "name": "Pro Kabaddi League – team profile (dabang-delhi)",
+  "url": "https://www.prokabaddi.com/teams/dabang-delhi-kc-profile-2",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-gujarat-giants",
+  "name": "Pro Kabaddi League – team profile (gujarat-giants)",
+  "url": "https://www.prokabaddi.com/teams/gujarat-giants-profile-31",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-haryana-steelers",
+  "name": "Pro Kabaddi League – team profile (haryana-steelers)",
+  "url": "https://www.prokabaddi.com/teams/haryana-steelers-profile-28",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-jaipur-pink-panthers",
+  "name": "Pro Kabaddi League – team profile (jaipur-pink-panthers)",
+  "url": "https://www.prokabaddi.com/teams/jaipur-pink-panthers-profile-3",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-patna-pirates",
+  "name": "Pro Kabaddi League – team profile (patna-pirates)",
+  "url": "https://www.prokabaddi.com/teams/patna-pirates-profile-6",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-puneri-paltan",
+  "name": "Pro Kabaddi League – team profile (puneri-paltan)",
+  "url": "https://www.prokabaddi.com/teams/puneri-paltan-profile-7",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-tamil-thalaivas",
+  "name": "Pro Kabaddi League – team profile (tamil-thalaivas)",
+  "url": "https://www.prokabaddi.com/teams/tamil-thalaivas-profile-29",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-telugu-titans",
+  "name": "Pro Kabaddi League – team profile (telugu-titans)",
+  "url": "https://www.prokabaddi.com/teams/telugu-titans-profile-8",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-u-mumba",
+  "name": "Pro Kabaddi League – team profile (u-mumba)",
+  "url": "https://www.prokabaddi.com/teams/u-mumba-profile-5",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ },
+ {
+  "id": "pkl-team-up-yoddhas",
+  "name": "Pro Kabaddi League – team profile (up-yoddhas)",
+  "url": "https://www.prokabaddi.com/teams/up-yoddha-profile-30",
+  "type": "OFFICIAL_LEAGUE",
+  "verifiedOn": "2026-12-10"
+ }
+]

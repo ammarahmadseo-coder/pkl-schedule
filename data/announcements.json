@@ -1,0 +1,39 @@
+{
+ "sources": [
+  {"id": "khelnow-pkl13-2027", "name": "Khel Now – \"Exclusive: No PKL 13 in 2026; Season 13 likely in June-July 2027 window\" (Nov 1, 2026)", "url": "https://khelnow.com/kabaddi/pkl-13-not-in-2026-likely-june-july-2027", "type": "JOURNALISM"},
+  {"id": "khelnow-pkl13-delay-reasons", "name": "Khel Now – \"Why is the start of PKL 13 being delayed?\" (Sep 7, 2026)", "url": "https://khelnow.com/kabaddi/why-start-of-pkl-13-being-delayed-202609", "type": "JOURNALISM"},
+  {"id": "khelnow-pkl13-december", "name": "Khel Now – \"PKL 13 likely to start in December 2026\" (Aug 13, 2026)", "url": "https://khelnow.com/kabaddi/pkl-13-likely-start-december-202608", "type": "JOURNALISM"},
+  {"id": "khelnow-pkl13-auction-oct", "name": "Khel Now – \"PKL 13 auction likely to take place in mid-October 2026\" (Aug 6, 2026)", "url": "https://khelnow.com/kabaddi/pkl-13-auction-likely-held-mid-october-202608", "type": "JOURNALISM"},
+  {"id": "khelnow-media-rights", "name": "Khel Now – \"PKL media rights to go under the hammer after JioStar deal expires\" (Jul 14, 2026)", "url": "https://khelnow.com/kabaddi/pkl-media-rights-to-go-under-hammer-202607", "type": "JOURNALISM"},
+  {"id": "khelnow-gg-coach", "name": "Khel Now – \"Gujarat Giants appoint Randhir Singh Sehrawat as new head coach for PKL 13\" (Mar 11, 2026)", "url": "https://khelnow.com/kabaddi/randhir-singh-sehrawat-head-coach-gujarat-giants-pkl-13-202603", "type": "JOURNALISM"},
+  {"id": "khelnow-tt-nyp", "name": "Khel Now – \"Tamil Thalaivas sign new NYP for PKL 13 & 14\" (Jun 7, 2026)", "url": "https://khelnow.com/kabaddi/tamil-thalaivas-sign-nyp-for-pkl-13-14-202606", "type": "JOURNALISM"},
+  {"id": "khelnow-titans-nyp", "name": "Khel Now – \"Telugu Titans sign four New Young Players for PKL 13 & 14\" (Jun 2, 2026)", "url": "https://khelnow.com/kabaddi/telugu-titans-sign-nyp-for-pkl-13-14-202606", "type": "JOURNALISM"},
+  {"id": "khelnow-pawan-tt", "name": "Khel Now – \"Pawan Sehrawat & Tamil Thalaivas resolve hatchet ahead of PKL 13\" (Oct 31, 2026)", "url": "https://khelnow.com/kabaddi/pkl-pawan-sehrawat-tamil-thalaivas-differences-resolve-202610", "type": "JOURNALISM"}
+ ],
+ "announcements": [
+  {"date": "2026-11-01", "title": "Season 13 reportedly moved to a June–July 2027 window", "body": "Khel Now reported, citing an unnamed source, that PKL 13 will not be held in 2026 and is likely to take place in June–July 2027. The report links the delay to the absence of a new broadcast agreement after the Seasons 8–12 deal (reported at around ₹905 crore) ended. The league has not published an official schedule.", "category": "Season status", "label": "REPORTED", "source": "khelnow-pkl13-2027"},
+  {"date": "2026-11-01", "title": "Team owners reportedly sought Sports Ministry guidance", "body": "The same Khel Now report said franchise owners had approached India's Sports Ministry for guidance, on similar grounds to Indian Super League clubs earlier in 2026. No outcome has been announced.", "category": "League governance", "label": "REPORTED", "source": "khelnow-pkl13-2027"},
+  {"date": "2026-10-31", "title": "Pawan Sehrawat and Tamil Thalaivas resolve Season 12 differences", "body": "Statements shared by Tamil Thalaivas, the league and the player said their Season 12 differences had been resolved amicably. The statements do not confirm which team Pawan Sehrawat will represent in Season 13.", "category": "Player news", "label": "CONFIRMED", "source": "khelnow-pawan-tt"},
+  {"date": "2026-09-07", "title": "Season 13 start date and auction still unannounced", "body": "With the Asian Games and the Commonwealth Kabaddi Championship on the calendar, reports noted that neither the player auction nor the Season 13 start date had been announced.", "category": "Season status", "label": "REPORTED", "source": "khelnow-pkl13-delay-reasons"},
+  {"date": "2026-08-13", "title": "Earlier report pointed to a December 2026 start (window has passed)", "body": "An August 2026 report suggested the season could begin in late December 2026 after a mid-October auction. Neither happened, and the later June–July 2027 report supersedes it.", "category": "Season status", "label": "REPORTED", "source": "khelnow-pkl13-december"},
+  {"date": "2026-08-06", "title": "Reported mid-October auction window passed without an auction", "body": "A source-based report said the PKL 13 player auction was likely between October 18 and 25, 2026. No official auction was announced or held in that window.", "category": "Auction", "label": "REPORTED", "source": "khelnow-pkl13-auction-oct"},
+  {"date": "2026-07-14", "title": "PKL media rights open after the Seasons 8–12 deal expired", "body": "Reports described the league's search for a new broadcast partner after Star India's (now JioStar) five-season agreement for Seasons 8–12 ended.", "category": "Broadcast", "label": "REPORTED", "source": "khelnow-media-rights"},
+  {"date": "2026-06-07", "title": "Tamil Thalaivas name New Young Players for Seasons 13 and 14", "body": "Tamil Thalaivas announced right raider Suthil Darshan and left cover Lakshay Suhag as New Young Players for the next two seasons, according to the club announcements reported by Khel Now.", "category": "Team news", "label": "CONFIRMED", "source": "khelnow-tt-nyp"},
+  {"date": "2026-06-02", "title": "Telugu Titans sign four New Young Players for Seasons 13 and 14", "body": "Telugu Titans announced four New Young Player signings ahead of Season 13, as reported by Khel Now. Squads remain subject to the official retention and auction process.", "category": "Team news", "label": "CONFIRMED", "source": "khelnow-titans-nyp"},
+  {"date": "2026-03-11", "title": "Gujarat Giants appoint Randhir Singh Sehrawat as head coach", "body": "Gujarat Giants named Randhir Singh Sehrawat, who coached Bengaluru Bulls to the Season 6 title, as head coach for the next season.", "category": "Coaching", "label": "CONFIRMED", "source": "khelnow-gg-coach"}
+ ],
+ "facts": [
+  {"key": "season", "label": "Next season", "value": "Pro Kabaddi League Season 13", "infoLabel": "CONFIRMED", "sortOrder": 1},
+  {"key": "window", "label": "Expected window", "value": "June–July 2027", "infoLabel": "REPORTED", "note": "Media report, not an official league announcement.", "sourceUrl": "https://khelnow.com/kabaddi/pkl-13-not-in-2026-likely-june-july-2027", "sortOrder": 2},
+  {"key": "start_date", "label": "Official start date", "value": "Not announced", "infoLabel": "CONFIRMED", "sortOrder": 3},
+  {"key": "schedule", "label": "Season 13 schedule", "value": "Awaiting official announcement", "infoLabel": "CONFIRMED", "sortOrder": 4},
+  {"key": "auction", "label": "Player auction date", "value": "Not announced", "infoLabel": "CONFIRMED", "sortOrder": 5},
+  {"key": "venues", "label": "Host cities and venues", "value": "Not announced", "infoLabel": "CONFIRMED", "sortOrder": 6},
+  {"key": "broadcast", "label": "Broadcast and streaming partners", "value": "Not confirmed", "infoLabel": "CONFIRMED", "note": "The Seasons 8–12 agreement has ended; no new partner has been announced.", "sortOrder": 7},
+  {"key": "tickets", "label": "Ticket sales", "value": "Not open", "infoLabel": "CONFIRMED", "sortOrder": 8},
+  {"key": "final_date", "label": "Final date", "value": "Not announced", "infoLabel": "CONFIRMED", "sortOrder": 9},
+  {"key": "teams", "label": "Teams", "value": "12 franchises (no change announced)", "infoLabel": "EXPECTED", "sortOrder": 10},
+  {"key": "squads", "label": "Season 13 squads", "value": "Subject to official retentions and auction", "infoLabel": "CONFIRMED", "sortOrder": 11},
+  {"key": "defending", "label": "Defending champions", "value": "Dabang Delhi K.C.", "infoLabel": "CONFIRMED", "sortOrder": 12}
+ ]
+}

@@ -1,0 +1,17 @@
+[
+ {"slug": "pkl-news", "name": "PKL News", "description": "Verified news about the Pro Kabaddi League, its teams and its organisers."},
+ {"slug": "season-13-updates", "name": "Season 13 Updates", "description": "Confirmed, reported and expected developments ahead of PKL Season 13, clearly labelled."},
+ {"slug": "schedule-updates", "name": "PKL Schedule Updates", "description": "Fixture announcements, schedule changes and match-timing guides."},
+ {"slug": "team-news", "name": "Team News", "description": "Franchise announcements, coaching changes and squad news."},
+ {"slug": "player-news", "name": "Player News", "description": "Player signings, statements and milestones."},
+ {"slug": "auction-news", "name": "Auction News", "description": "Retentions, releases, New Young Players and auction results."},
+ {"slug": "match-reports", "name": "Match Reports", "description": "Reports from completed Pro Kabaddi matches based on official scorecards."},
+ {"slug": "match-analysis", "name": "Match Analysis", "description": "Tactical breakdowns of important PKL matches."},
+ {"slug": "player-statistics", "name": "Player Statistics", "description": "Data-led looks at raiders, defenders and all-rounders."},
+ {"slug": "team-analysis", "name": "Team Analysis", "description": "Season reviews and team-by-team analysis."},
+ {"slug": "kabaddi-rules", "name": "Kabaddi Rules", "description": "Plain-English explanations of kabaddi and PKL regulations."},
+ {"slug": "historical-kabaddi", "name": "Historical Kabaddi", "description": "The history of the Pro Kabaddi League and its seasons."},
+ {"slug": "pkl-records", "name": "PKL Records", "description": "Verified records from the Pro Kabaddi League."},
+ {"slug": "fantasy-kabaddi", "name": "Fantasy Kabaddi Guides", "description": "Data-based fantasy kabaddi guidance (published once a season is scheduled)."},
+ {"slug": "kabaddi-explained", "name": "Kabaddi Explained", "description": "Beginner guides to how kabaddi and the PKL work."}
+]

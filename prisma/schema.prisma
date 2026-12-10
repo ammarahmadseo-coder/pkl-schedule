@@ -1,0 +1,501 @@
+// PKL Schedule (pklschedule.org) – normalized PostgreSQL schema.
+// Every sports record links to a Source and carries a verification status.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum SourceType {
+  OFFICIAL_LEAGUE
+  OFFICIAL_FRANCHISE
+  OFFICIAL_PLAYER
+  JOURNALISM
+  REFERENCE
+  EDITORIAL
+}
+
+enum DataStatus {
+  PENDING
+  VERIFIED
+  PUBLISHED
+  REJECTED
+}
+
+enum InfoLabel {
+  CONFIRMED
+  REPORTED
+  EXPECTED
+}
+
+enum MatchStatus {
+  SCHEDULED
+  LIVE
+  COMPLETED
+  ABANDONED
+}
+
+enum PlayerGroup {
+  RAIDER
+  DEFENDER
+  ALL_ROUNDER
+}
+
+enum StatKind {
+  PLAYER
+  TEAM
+}
+
+enum ArticleSection {
+  NEWS
+  BLOG
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+model Source {
+  id         String     @id
+  name       String
+  url        String
+  type       SourceType
+  verifiedOn DateTime
+  notes      String?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  teams          Team[]
+  seasons        Season[]
+  matches        Match[]
+  standings      Standing[]
+  teamSeasons    TeamSeason[]
+  statLeaders    StatLeader[]
+  squadEntries   SquadEntry[]
+  staff          StaffAssignment[]
+  announcements  Announcement[]
+  awards         Award[]
+}
+
+model Team {
+  id              Int      @id @default(autoincrement())
+  slug            String   @unique
+  officialId      Int      @unique
+  name            String
+  shortName       String
+  city            String?
+  state           String?
+  debutSeason     Int
+  foundedYear     Int
+  homeVenue       String?
+  owner           String?
+  titles          Int      @default(0)
+  primaryColor    String
+  secondaryColor  String
+  summary         String
+  history         String   // markdown, original editorial text
+  sourceId        String
+  source          Source   @relation(fields: [sourceId], references: [id])
+  status          DataStatus @default(VERIFIED)
+  updatedAt       DateTime @updatedAt
+
+  homeMatches     Match[]  @relation("home")
+  awayMatches     Match[]  @relation("away")
+  wonMatches      Match[]  @relation("winner")
+  standings       Standing[]
+  teamSeasons     TeamSeason[]
+  squadEntries    SquadEntry[]
+  staff           StaffAssignment[]
+  statLeaders     StatLeader[]
+  championships   Season[] @relation("champion")
+  runnerUps       Season[] @relation("runnerUp")
+  articles        ArticleTeam[]
+}
+
+model Season {
+  id              Int       @id // season number (1..13)
+  slug            String    @unique
+  name            String
+  year            String
+  teamsCount      Int
+  status          String    // COMPLETED | UPCOMING
+  startDate       DateTime?
+  endDate         DateTime?
+  format          String?
+  championId      Int?
+  champion        Team?     @relation("champion", fields: [championId], references: [id])
+  runnerUpId      Int?
+  runnerUp        Team?     @relation("runnerUp", fields: [runnerUpId], references: [id])
+  finalScore      String?
+  finalVenue      String?
+  finalDate       DateTime?
+  topRaider       String?
+  topDefender     String?
+  mostTotalPoints String?
+  summary         String
+  sourceId        String
+  source          Source    @relation(fields: [sourceId], references: [id])
+  updatedAt       DateTime  @updatedAt
+
+  matches         Match[]
+  standings       Standing[]
+  teamSeasons     TeamSeason[]
+  statLeaders     StatLeader[]
+  squadEntries    SquadEntry[]
+  staff           StaffAssignment[]
+  awards          Award[]
+}
+
+model Venue {
+  id      Int     @id @default(autoincrement())
+  name    String  @unique
+  city    String?
+  matches Match[]
+}
+
+model Player {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  officialId  Int      @unique
+  name        String
+  fullName    String?
+  dateOfBirth DateTime?
+  nationality String?
+  updatedAt   DateTime @updatedAt
+
+  squadEntries SquadEntry[]
+  statLeaders  StatLeader[]
+  performances MatchPerformance[]
+
+  @@index([name])
+}
+
+model SquadEntry {
+  id         Int         @id @default(autoincrement())
+  seasonId   Int
+  season     Season      @relation(fields: [seasonId], references: [id])
+  teamId     Int
+  team       Team        @relation(fields: [teamId], references: [id])
+  playerId   Int
+  player     Player      @relation(fields: [playerId], references: [id])
+  position   String
+  group      PlayerGroup
+  jersey     Int?
+  isCaptain  Boolean     @default(false)
+  sourceId   String
+  source     Source      @relation(fields: [sourceId], references: [id])
+  status     DataStatus  @default(VERIFIED)
+
+  @@unique([seasonId, teamId, playerId])
+  @@index([teamId, seasonId])
+}
+
+model StaffAssignment {
+  id       Int    @id @default(autoincrement())
+  seasonId Int
+  season   Season @relation(fields: [seasonId], references: [id])
+  teamId   Int
+  team     Team   @relation(fields: [teamId], references: [id])
+  name     String
+  role     String
+  sourceId String
+  source   Source @relation(fields: [sourceId], references: [id])
+
+  @@unique([seasonId, teamId, name, role])
+}
+
+model Match {
+  id          Int         @id @default(autoincrement())
+  officialId  Int?        @unique
+  seasonId    Int
+  season      Season      @relation(fields: [seasonId], references: [id])
+  order       Int
+  name        String
+  stage       String
+  startsAt    DateTime
+  venueId     Int?
+  venue       Venue?      @relation(fields: [venueId], references: [id])
+  homeTeamId  Int
+  homeTeam    Team        @relation("home", fields: [homeTeamId], references: [id])
+  awayTeamId  Int
+  awayTeam    Team        @relation("away", fields: [awayTeamId], references: [id])
+  homeScore   Int?
+  awayScore   Int?
+  winnerId    Int?
+  winner      Team?       @relation("winner", fields: [winnerId], references: [id])
+  tieBreaker  String?
+  summary     String?
+  margin      String?
+  status      MatchStatus
+  sourceId    String
+  source      Source      @relation(fields: [sourceId], references: [id])
+  dataStatus  DataStatus  @default(VERIFIED)
+  updatedAt   DateTime    @updatedAt
+
+  performances MatchPerformance[]
+  events       MatchEvent[]
+
+  @@unique([seasonId, name])
+  @@index([seasonId, startsAt])
+  @@index([homeTeamId])
+  @@index([awayTeamId])
+}
+
+model MatchPerformance {
+  id       Int    @id @default(autoincrement())
+  matchId  Int
+  match    Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  playerId Int
+  player   Player @relation(fields: [playerId], references: [id])
+  teamSlug String
+  points   Int
+  role     String
+
+  @@unique([matchId, playerId])
+}
+
+model MatchEvent {
+  id        Int      @id @default(autoincrement())
+  matchId   Int
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  minute    Int?
+  type      String
+  detail    String
+  createdAt DateTime @default(now())
+}
+
+model Standing {
+  id             Int     @id @default(autoincrement())
+  seasonId       Int
+  season         Season  @relation(fields: [seasonId], references: [id])
+  teamId         Int
+  team           Team    @relation(fields: [teamId], references: [id])
+  position       Int
+  played         Int
+  won            Int
+  lost           Int
+  tied           Int
+  scoreDiff      Int
+  pointsScored   Int?
+  pointsConceded Int?
+  points         Int
+  qualification  String?
+  sourceId       String
+  source         Source  @relation(fields: [sourceId], references: [id])
+
+  @@unique([seasonId, teamId])
+  @@index([seasonId, position])
+}
+
+// Official per-team, per-season totals (all matches incl. playoffs). seasonId 0 is not used; all-time stored in TeamAllTime.
+model TeamSeason {
+  id                  Int     @id @default(autoincrement())
+  seasonId            Int
+  season              Season  @relation(fields: [seasonId], references: [id])
+  teamId              Int
+  team                Team    @relation(fields: [teamId], references: [id])
+  matches             Int
+  wins                Int
+  draws               Int
+  losses              Int
+  leaguePoints        Int
+  scoreDiff           Int
+  allOutsInflicted    Int
+  tacklePoints        Int
+  allOutPoints        Int
+  topRaider           String?
+  topRaiderPoints     Int?
+  topDefender         String?
+  topDefenderPoints   Int?
+  topAllRounder       String?
+  topAllRounderPoints Int?
+  sourceId            String
+  source              Source  @relation(fields: [sourceId], references: [id])
+
+  @@unique([seasonId, teamId])
+}
+
+model TeamAllTime {
+  teamSlug         String @id
+  matches          Int
+  wins             Int
+  draws            Int
+  losses           Int
+  scoreDiff        Int
+  allOutsInflicted Int
+  tacklePoints     Int
+  topRaider        String?
+  topRaiderPoints  Int?
+  topDefender      String?
+  topDefenderPoints Int?
+  sourceId         String
+}
+
+model StatLeader {
+  id         Int      @id @default(autoincrement())
+  seasonId   Int
+  season     Season   @relation(fields: [seasonId], references: [id])
+  category   String
+  label      String
+  kind       StatKind
+  rank       Int
+  value      Float
+  matches    Int?
+  teamId     Int?
+  team       Team?    @relation(fields: [teamId], references: [id])
+  playerId   Int?
+  player     Player?  @relation(fields: [playerId], references: [id])
+  sourceId   String
+  source     Source   @relation(fields: [sourceId], references: [id])
+
+  @@unique([seasonId, category, kind, rank, teamId, playerId])
+  @@index([seasonId, category])
+}
+
+model Award {
+  id       Int    @id @default(autoincrement())
+  seasonId Int
+  season   Season @relation(fields: [seasonId], references: [id])
+  name     String
+  winner   String
+  sourceId String
+  source   Source @relation(fields: [sourceId], references: [id])
+
+  @@unique([seasonId, name])
+}
+
+// Season 13 (and future) update tracker – editable from /admin without code changes.
+model Announcement {
+  id           Int        @id @default(autoincrement())
+  date         DateTime
+  title        String
+  body         String
+  category     String
+  label        InfoLabel
+  status       DataStatus @default(PENDING)
+  sourceId     String?
+  source       Source?    @relation(fields: [sourceId], references: [id])
+  sourceName   String?
+  sourceUrl    String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([status, date])
+}
+
+// Key/value facts for the upcoming season (start date, auction date, broadcaster…), editable in /admin.
+model SeasonFact {
+  key       String    @id
+  label     String
+  value     String
+  infoLabel InfoLabel
+  note      String?
+  sourceUrl String?
+  sortOrder Int       @default(0)
+  updatedAt DateTime  @updatedAt
+}
+
+model Author {
+  id        Int       @id @default(autoincrement())
+  slug      String    @unique
+  name      String
+  bio       String
+  interests String
+  articles  Article[]
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique
+  name        String
+  description String
+  articles    Article[]
+}
+
+model Article {
+  id              Int            @id @default(autoincrement())
+  slug            String         @unique
+  section         ArticleSection
+  title           String
+  seoTitle        String
+  metaDescription String
+  excerpt         String
+  body            String         // markdown
+  heroAlt         String
+  heroVariant     String         @default("court")
+  categoryId      Int
+  category        Category       @relation(fields: [categoryId], references: [id])
+  authorId        Int
+  author          Author         @relation(fields: [authorId], references: [id])
+  status          DataStatus     @default(PENDING)
+  publishedAt     DateTime?
+  updatedAt       DateTime       @updatedAt
+  createdAt       DateTime       @default(now())
+  scheduledFor    DateTime?
+  faq             Json?
+  sources         Json?
+  teams           ArticleTeam[]
+
+  @@index([status, publishedAt])
+}
+
+model ArticleTeam {
+  articleId Int
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  teamId    Int
+  team      Team    @relation(fields: [teamId], references: [id])
+
+  @@id([articleId, teamId])
+}
+
+// Static editorial pages (rules, about, policies) stored in the database.
+model Page {
+  slug            String   @id
+  title           String
+  seoTitle        String
+  metaDescription String
+  body            String
+  faq             Json?
+  updatedAt       DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String
+  message   String
+  ipHash    String
+  createdAt DateTime @default(now())
+  handled   Boolean  @default(false)
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(EDITOR)
+  createdAt    DateTime @default(now())
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  actor     String
+  action    String
+  entity    String
+  entityId  String
+  detail    String?
+  createdAt DateTime @default(now())
+}
+
+model RateLimit {
+  key       String   @id
+  count     Int
+  windowEnd DateTime
+}

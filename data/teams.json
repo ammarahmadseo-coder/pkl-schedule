@@ -1,0 +1,202 @@
+[
+ {
+  "officialId": 4,
+  "slug": "bengal-warriorz",
+  "name": "Bengal Warriorz",
+  "shortName": "KOL",
+  "city": "Kolkata",
+  "foundedYear": 2014,
+  "homeVenue": "Netaji Indoor Stadium, Kolkata",
+  "owner": "Birthright Games & Entertainment Private Limited",
+  "titles": 1,
+  "seasonsWon": [
+   7
+  ],
+  "officialWebsite": " ",
+  "captainS12": "Devank Dalal",
+  "source": "pkl-team-bengal-warriorz"
+ },
+ {
+  "officialId": 1,
+  "slug": "bengaluru-bulls",
+  "name": "Bengaluru Bulls",
+  "shortName": "BEN",
+  "city": "Bengaluru",
+  "foundedYear": 2014,
+  "homeVenue": "Shree Kanteerava Indoor Stadium, Bengaluru",
+  "owner": "WL LEAGUE PRIVATE LIMITED",
+  "titles": 1,
+  "seasonsWon": [
+   6
+  ],
+  "officialWebsite": "www.bengalurubulls.com",
+  "captainS12": "Ankush Rathee",
+  "source": "pkl-team-bengaluru-bulls"
+ },
+ {
+  "officialId": 2,
+  "slug": "dabang-delhi",
+  "name": "Dabang Delhi K.C.",
+  "shortName": "DEL",
+  "city": "Delhi",
+  "foundedYear": 2014,
+  "homeVenue": "Thyagaraj Indoor Stadium, Delhi",
+  "owner": "Mrs. Radha Kapoor Khanna",
+  "titles": 2,
+  "seasonsWon": [
+   8,
+   12
+  ],
+  "officialWebsite": "https://dabangdelhi.in",
+  "captainS12": "Ashu Malik",
+  "source": "pkl-team-dabang-delhi"
+ },
+ {
+  "officialId": 31,
+  "slug": "gujarat-giants",
+  "name": "Gujarat Giants",
+  "shortName": "GUJ",
+  "city": null,
+  "foundedYear": 2017,
+  "homeVenue": "The Arena by TransStadia, Ahmedabad",
+  "owner": "Adani Wilmar Ltd.",
+  "titles": 0,
+  "seasonsWon": [],
+  "officialWebsite": "www.gujaratgiants.com/pro-kabaddi",
+  "captainS12": "Mohammadreza Shadloui",
+  "source": "pkl-team-gujarat-giants"
+ },
+ {
+  "officialId": 28,
+  "slug": "haryana-steelers",
+  "name": "Haryana Steelers",
+  "shortName": "HAR",
+  "city": null,
+  "foundedYear": 2017,
+  "homeVenue": "Tau Devilal Indoor Stadium, Panchkula",
+  "owner": "JSW Sports",
+  "titles": 1,
+  "seasonsWon": [
+   11
+  ],
+  "officialWebsite": "www.haryanasteelers.com",
+  "captainS12": "Jaideep Kuldeep Dahiya",
+  "source": "pkl-team-haryana-steelers"
+ },
+ {
+  "officialId": 3,
+  "slug": "jaipur-pink-panthers",
+  "name": "Jaipur Pink Panthers",
+  "shortName": "JAI",
+  "city": "Jaipur",
+  "foundedYear": 2014,
+  "homeVenue": "SMS Indoor Stadium, Jaipur",
+  "owner": "Abhishek Bachchan",
+  "titles": 2,
+  "seasonsWon": [
+   1,
+   9
+  ],
+  "officialWebsite": "www.jaipurpinkpanthers.com",
+  "captainS12": "Nitin Rawal",
+  "source": "pkl-team-jaipur-pink-panthers"
+ },
+ {
+  "officialId": 6,
+  "slug": "patna-pirates",
+  "name": "Patna Pirates",
+  "shortName": "PAT",
+  "city": "Patna",
+  "foundedYear": 2014,
+  "homeVenue": "Indoor Stadium, Patliputra Sports Complex, Patna",
+  "owner": "Rajesh.V. Shah",
+  "titles": 3,
+  "seasonsWon": [
+   3,
+   4,
+   5
+  ],
+  "officialWebsite": "Patnapirates.net",
+  "captainS12": "Ankit Jaglan",
+  "source": "pkl-team-patna-pirates"
+ },
+ {
+  "officialId": 7,
+  "slug": "puneri-paltan",
+  "name": "Puneri Paltan",
+  "shortName": "PUN",
+  "city": "Pune",
+  "foundedYear": 2014,
+  "homeVenue": "Shree Shiv Chhatrapati Sports Complex, Balewadi, Pune",
+  "owner": "Insurekot Sports Pvt. Ltd.",
+  "titles": 1,
+  "seasonsWon": [
+   10
+  ],
+  "officialWebsite": "www.puneripaltan.com",
+  "captainS12": "Aslam Inamdar",
+  "source": "pkl-team-puneri-paltan"
+ },
+ {
+  "officialId": 29,
+  "slug": "tamil-thalaivas",
+  "name": "Tamil Thalaivas",
+  "shortName": "CHE",
+  "city": null,
+  "foundedYear": 2017,
+  "homeVenue": "SDAT Multi Purpose Indoor Stadium, Chennai",
+  "owner": "IQuest Enterprises Pvt. Ltd. & Blasters Sports Ventures Pvt. Ltd.",
+  "titles": 0,
+  "seasonsWon": [],
+  "officialWebsite": " ",
+  "captainS12": "Pawan Sehrawat",
+  "source": "pkl-team-tamil-thalaivas"
+ },
+ {
+  "officialId": 8,
+  "slug": "telugu-titans",
+  "name": "Telugu Titans",
+  "shortName": "HYD",
+  "city": "Vizag",
+  "foundedYear": 2014,
+  "homeVenue": "GMCB Indoor Stadium, Gachibowli, Hyderabad",
+  "owner": "Srinivas Sreeramaneni - Veera Sports",
+  "titles": 0,
+  "seasonsWon": [],
+  "officialWebsite": "www.telugutitans.in",
+  "captainS12": "Vijay Malik",
+  "source": "pkl-team-telugu-titans"
+ },
+ {
+  "officialId": 5,
+  "slug": "u-mumba",
+  "name": "U Mumba",
+  "shortName": "MUM",
+  "city": "Mumbai",
+  "foundedYear": 2014,
+  "homeVenue": "DOME by NSCI, Mumbai",
+  "owner": "Ronnie Screwvala",
+  "titles": 1,
+  "seasonsWon": [
+   2
+  ],
+  "officialWebsite": "www.usports.in/umumba",
+  "captainS12": "Sunil Kumar",
+  "source": "pkl-team-u-mumba"
+ },
+ {
+  "officialId": 30,
+  "slug": "up-yoddhas",
+  "name": "UP Yoddhas",
+  "shortName": "UP",
+  "city": null,
+  "foundedYear": 2017,
+  "homeVenue": "Noida Indoor Stadium, Noida",
+  "owner": "GMR League games Pvt. Ltd",
+  "titles": 0,
+  "seasonsWon": [],
+  "officialWebsite": "www.gmrsports.in/up-yoddhas",
+  "captainS12": "Sumit Sangwan",
+  "source": "pkl-team-up-yoddhas"
+ }
+]

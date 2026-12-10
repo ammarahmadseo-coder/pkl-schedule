@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import { SITE, abs } from "./site";
+
+export function pageMeta(opts: {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+}): Metadata {
+  const url = abs(opts.path);
+  const og = `${SITE.url}/og/?title=${encodeURIComponent(opts.title)}`;
+  return {
+    title: opts.title,
+    description: opts.description,
+    alternates: { canonical: url },
+    robots: opts.noindex ? { index: false, follow: true } : { index: true, follow: true, "max-image-preview": "large" },
+    openGraph: {
+      title: opts.title,
+      description: opts.description,
+      url,
+      siteName: SITE.name,
+      type: opts.type ?? "website",
+      locale: "en_IN",
+      images: [{ url: og, width: 1200, height: 630, alt: opts.title }],
+      ...(opts.publishedTime ? { publishedTime: opts.publishedTime } : {}),
+      ...(opts.modifiedTime ? { modifiedTime: opts.modifiedTime } : {}),
+    },
+    twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images: [og] },
+  };
+}
+
+export const orgLd = () => ({
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 512, height: 512 },
+  founder: { "@type": "Person", name: SITE.author, url: abs(`/author/${SITE.authorSlug}/`) },
+});
+
+export const websiteLd = () => ({
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  inLanguage: "en-IN",
+  publisher: { "@id": `${SITE.url}/#organization` },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: { "@type": "EntryPoint", urlTemplate: `${SITE.url}/search/?q={search_term_string}` },
+    "query-input": "required name=search_term_string",
+  },
+});
+
+export const breadcrumbLd = (items: { name: string; path: string }[]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: abs(it.path) })),
+});
+
+export const webPageLd = (opts: { path: string; title: string; description: string; type?: string; dateModified?: string }) => ({
+  "@type": opts.type ?? "WebPage",
+  "@id": `${abs(opts.path)}#webpage`,
+  url: abs(opts.path),
+  name: opts.title,
+  description: opts.description,
+  isPartOf: { "@id": `${SITE.url}/#website` },
+  inLanguage: "en-IN",
+  ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+});
+
+export const faqLd = (faq: { q: string; a: string }[]) => ({
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+});
+
+export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
