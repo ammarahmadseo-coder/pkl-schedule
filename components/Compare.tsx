@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { GroupedBars } from "./Charts";
+import { GroupedBars } from "./LazyCharts";
 import { Tabs } from "./Tabs";
 
 type TeamRow = { slug: string; name: string; color: string; stats: Record<string, number>; seasons: Record<number, { w: number; p: number }> };

@@ -35,7 +35,7 @@ export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lit
         <div className="container-x py-8 sm:py-12">
           <Breadcrumbs items={crumbs} dark />
           <p className="mt-6"><Link href={`/category/${a.category.slug}/`} className="rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-white hover:bg-brand-600">{a.category.name}</Link></p>
-          <h1 className="mt-4 max-w-4xl font-display text-3xl font-extrabold leading-tight sm:text-4xl">{a.title}</h1>
+          <h1 className="mt-4 max-w-4xl font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl">{a.title}</h1>
           <p className="mt-4 max-w-3xl text-lg text-slate-300">{a.excerpt}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
             <span className="flex items-center gap-1.5"><UserRound className="h-4 w-4" />Written by <Link href={`/author/${a.author.slug}/`} className="font-semibold text-white underline-offset-2 hover:underline">{a.author.name}</Link></span>

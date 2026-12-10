@@ -2,7 +2,8 @@ import { marked } from "marked";
 
 export type TocItem = { id: string; text: string; level: number };
 
-const slug = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const decode = (s: string) => s.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const slug = (s: string) => decode(s.replace(/<[^>]+>/g, "")).toLowerCase().replace(/&[a-z#0-9]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /**
  * Renders trusted markdown (written by the editorial team, stored in the database).
@@ -16,7 +17,7 @@ export function renderMarkdown(md: string, opts: { shiftHeadings?: number } = {}
     const text = this.parser.parseInline(tokens);
     const level = Math.min(6, depth + shift);
     const id = slug(text);
-    if (level <= 3) toc.push({ id, text: text.replace(/<[^>]+>/g, ""), level });
+    if (level <= 3) toc.push({ id, text: decode(text.replace(/<[^>]+>/g, "")), level });
     return `<h${level} id="${id}">${text}</h${level}>`;
   };
   renderer.html = ({ text }) => text.replace(/</g, "&lt;").replace(/>/g, "&gt;");

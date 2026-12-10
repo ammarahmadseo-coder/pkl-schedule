@@ -15,7 +15,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SourceNote } from "@/components/SourceNote";
 import { InfoBadge } from "@/components/InfoBadge";
 import { ArticleCard } from "@/components/ArticleCard";
-import { WinPctChart } from "@/components/Charts";
+import { WinPctChart } from "@/components/LazyCharts";
 import { faqLd, graph, pageMeta, webPageLd } from "@/lib/seo";
 import { abs, fmtDate, plural, signed } from "@/lib/site";
 
@@ -277,6 +277,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
               <p><strong>Key players:</strong> {s12?.topRaider} led the raiding with {s12?.topRaiderPoints} raid points and {s12?.topDefender} led the defence with {s12?.topDefenderPoints} tackle points{s12?.topAllRounder ? `, while ${s12.topAllRounder} was the leading all-rounder (${s12.topAllRounderPoints} points)` : ""}.</p>
               <p><strong>Playoffs:</strong> {playoffs.length ? playoffs.map((r) => `${r.m.name}: ${r.won ? "beat" : "lost to"} ${r.opp.name} ${r.us}–${r.them}${r.m.tieBreaker ? ` (decided by ${r.m.tieBreaker.toLowerCase()})` : ""}`).join("; ") + "." : "did not qualify (only the top eight reached the playoffs)."} Final outcome: <strong>{finalFinish}</strong>.</p>
             </div>
+            <p className="mt-3 text-xs text-slate-500">Player totals in this section come from the official team profile. The league&apos;s statistics table sometimes differs by a few points; leaderboards on this site use the statistics table.</p>
           </section>
 
           {/* H */}

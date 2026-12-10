@@ -19,8 +19,8 @@ export function MatchCard({ m, perspective }: { m: MatchLite; perspective?: numb
   );
   const res = perspective ? (m.winnerId === perspective ? "W" : "L") : null;
   return (
-    <Link href={`/matches/${m.id}/`} className="card card-hover block p-4">
-      <div className="mb-3 flex items-center justify-between text-xs text-slate-500">
+    <Link href={`/matches/${m.id}/`} className="card card-hover block min-w-0 p-4">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-slate-500">
         <span className="font-semibold text-navy-800">{m.name}{m.stage !== "League" && <span className="ml-1 rounded bg-brand-50 px-1.5 py-0.5 text-brand-700">{m.stage}</span>}</span>
         <span>{fmtDate(m.startsAt)} · {fmtTime(m.startsAt)}</span>
       </div>

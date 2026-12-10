@@ -21,7 +21,7 @@ export function Tabs({ labels, children, initial = 0 }: { labels: string[]; chil
         ))}
       </div>
       {children.map((c, i) => (
-        <div key={i} role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={active !== i} className="mt-5">{c}</div>
+        <div key={i} role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={active !== i} className="mt-5 min-w-0">{c}</div>
       ))}
     </div>
   );
