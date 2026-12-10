@@ -1,6 +1,6 @@
 ---
 title: How the PKL Playoff Format Works: Season 12's Eight-Team System Explained
-seoTitle: PKL Playoff Format Explained: Play-ins, Eliminators & Qualifiers
+seoTitle: PKL Playoff Format Explained: Play-ins and Eliminators
 metaDescription: How the PKL Season 12 eight-team playoffs worked: Play-ins, Mini-Qualifier, three Eliminators, Qualifier 1 and 2, and why finishing in the top two mattered so much.
 excerpt: Season 12 expanded the PKL playoffs to eight teams with Play-ins, a Mini-Qualifier and three Eliminators. Here is how the bracket worked, step by step, with the real results.
 category: kabaddi-rules

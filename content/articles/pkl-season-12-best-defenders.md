@@ -1,6 +1,6 @@
 ---
 title: PKL Season 12's Best Defenders: Navdeep, Jaideep Dahiya and the Numbers Behind Them
-seoTitle: PKL Season 12 Best Defenders: Tackle Points, High 5s, Super Tackles
+seoTitle: PKL Season 12 Best Defenders: Tackle Points and High 5s
 metaDescription: The best defenders of PKL Season 12 by official statistics: Navdeep's 73 tackle points, Jaideep Dahiya's 13 Super Tackles and 7 High 5s, and how Fazel Atrachali added to his all-time record.
 excerpt: Patna's Navdeep led Season 12 in tackle points, but Haryana's Jaideep Dahiya dominated Super Tackles and High 5s. A look at the defenders who stood out, using official data.
 category: player-statistics

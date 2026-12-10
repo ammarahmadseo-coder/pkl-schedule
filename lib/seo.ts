@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 import { SITE, abs } from "./site";
 
+const BRAND_SUFFIX = " | PKL Schedule";
+
+/** Keep meta descriptions within about 160 characters, ending on a full sentence where possible. */
+export function clampDescription(d: string, max = 160): string {
+  const t = d.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const sentence = cut.lastIndexOf(". ");
+  if (sentence >= 100) return cut.slice(0, sentence + 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:–-]$/, "") + "…";
+}
+
 export function pageMeta(opts: {
   title: string;
   description: string;
@@ -11,15 +23,18 @@ export function pageMeta(opts: {
   modifiedTime?: string;
 }): Metadata {
   const url = abs(opts.path);
+  const description = clampDescription(opts.description);
+  // Add the " | PKL Schedule" suffix only when the full title still fits in about 60 characters.
+  const title: Metadata["title"] = opts.title.length + BRAND_SUFFIX.length <= 60 && !opts.title.includes("PKL Schedule") ? opts.title : { absolute: opts.title };
   const og = `${SITE.url}/og/?title=${encodeURIComponent(opts.title)}`;
   return {
-    title: opts.title,
-    description: opts.description,
+    title,
+    description,
     alternates: { canonical: url },
     robots: opts.noindex ? { index: false, follow: true } : { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
       title: opts.title,
-      description: opts.description,
+      description,
       url,
       siteName: SITE.name,
       type: opts.type ?? "website",
@@ -28,7 +43,7 @@ export function pageMeta(opts: {
       ...(opts.publishedTime ? { publishedTime: opts.publishedTime } : {}),
       ...(opts.modifiedTime ? { modifiedTime: opts.modifiedTime } : {}),
     },
-    twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images: [og] },
+    twitter: { card: "summary_large_image", title: opts.title, description, images: [og] },
   };
 }
 

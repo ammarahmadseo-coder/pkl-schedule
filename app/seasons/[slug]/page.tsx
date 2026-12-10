@@ -22,9 +22,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const s = await getSeason((await params).slug);
   if (!s) return {};
-  if (s.id === 13) return pageMeta({ title: "PKL Season 13 Tracker: Start Date, Auction and Schedule Updates", description: "Pro Kabaddi Season 13 tracker: what is confirmed, what is reported and what is still unannounced. Reported June–July 2027 window, auction status, schedule, venues and squads.", path: "/seasons/season-13/" });
+  if (s.id === 13) return pageMeta({ title: "PKL Season 13 Tracker: Start Date, Auction and Updates", description: "Pro Kabaddi Season 13 tracker: what is confirmed, what is reported and what is still unannounced. Reported June–July 2027 window, auction status, schedule, venues and squads.", path: "/seasons/season-13/" });
   return pageMeta({
-    title: `PKL Season ${s.id} (${s.year}): Champion, Final, Table and Top Players`,
+    title: `PKL Season ${s.id} (${s.year}): Champion, Final and Table`,
     description: `Pro Kabaddi League Season ${s.id} (${s.year}): ${s.champion?.name} beat ${s.runnerUp?.name} ${s.finalScore} in the final. Format, team records, top raider ${s.topRaider} and top defender ${s.topDefender}.`,
     path: `/seasons/${s.slug}/`,
   });

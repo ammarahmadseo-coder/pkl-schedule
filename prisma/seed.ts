@@ -117,7 +117,7 @@ async function main() {
   for (const p of players) {
     if (seenSlugs.has(p.slug)) { log.duplicates.push(`player slug ${p.slug}`); continue; }
     seenSlugs.add(p.slug);
-    const data = { slug: p.slug, name: p.name, fullName: p.fullName, nationality: p.nationality, dateOfBirth: p.dob ? new Date(p.dob) : null };
+    const data = { slug: p.slug, name: p.name.replace(/\s+/g, " ").trim(), fullName: (p.fullName ?? p.name).replace(/\s+/g, " ").trim(), nationality: p.nationality, dateOfBirth: p.dob ? new Date(p.dob) : null };
     const row = await prisma.player.upsert({ where: { officialId: p.officialId }, update: data, create: { officialId: p.officialId, ...data } });
     playerId[p.officialId] = row.id;
     count("players");

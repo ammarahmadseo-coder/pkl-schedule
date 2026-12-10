@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = (await getCategories()).find((x) => x.slug === slug);
   if (!c) return {};
   // Empty archives are thin content: keep them out of the index until they have articles.
-  return pageMeta({ title: `${c.name}: PKL Articles`, description: c.description, path: `/category/${c.slug}/`, noindex: c._count.articles === 0 });
+  return pageMeta({ title: `${c.name}: PKL Articles`, description: `${c.description} ${c._count.articles} ${c._count.articles === 1 ? "article" : "articles"} on Pro Kabaddi League, each fact-checked and sourced.`, path: `/category/${c.slug}/`, noindex: c._count.articles === 0 });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {

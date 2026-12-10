@@ -8,7 +8,7 @@ import { graph, pageMeta, webPageLd } from "@/lib/seo";
 
 export const revalidate = 3600;
 export const metadata = pageMeta({
-  title: "PKL Seasons: Every Pro Kabaddi Season, Champion and Final (2014–2025)",
+  title: "PKL Seasons: Every Champion and Final, 2014 to 2025",
   description: "Archive of all Pro Kabaddi League seasons: champions, runners-up, final scores, venues, top raiders and defenders from Season 1 (2014) to Season 12 (2025), plus Season 13 status.",
   path: "/seasons/",
 });

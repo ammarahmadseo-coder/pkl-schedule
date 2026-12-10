@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!m) return {};
   const t = `${m.homeTeam.name} vs ${m.awayTeam.name}, ${m.name} (PKL Season ${m.seasonId})`;
   return pageMeta({
-    title: `${t}: Result & Scorecard`,
+    title: `${m.homeTeam.name} vs ${m.awayTeam.name}: PKL ${m.seasonId} ${m.name} Result`,
     description: `${m.homeTeam.name} ${m.homeScore}–${m.awayScore} ${m.awayTeam.name} on ${fmtDate(m.startsAt)} at ${m.venue?.name}. ${m.tieBreaker ? `Decided by ${m.tieBreaker.toLowerCase()}. ` : ""}Top scorers and match details.`,
     path: `/matches/${m.id}/`,
   });

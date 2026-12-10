@@ -10,8 +10,10 @@
     "typecheck": "tsc --noEmit",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "data:build": "tsx scripts/build-dataset.ts",
-    "vercel-build": "prisma generate && prisma migrate deploy && tsx prisma/seed.ts && next build"
+    "vercel-build": "prisma generate && prisma migrate deploy && tsx prisma/seed.ts && next build",
+    "data:extract": "python3 scripts/data/extract_ssr.py",
+    "data:normalize": "python3 scripts/data/normalize.py",
+    "data:alltime": "python3 scripts/data/build_alltime.py"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

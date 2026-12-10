@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params;
   const s = STAT[category];
   if (!s) return {};
-  return pageMeta({ title: `PKL Season 12 ${s.label}: Top 20 Leaderboard`, description: `${s.label} in Pro Kabaddi League Season 12: official top 20 with teams and matches played. ${s.desc}`, path: `/stats/${category}/` });
+  return pageMeta({ title: `PKL Season 12 ${s.label.replace(/\b[a-z]/g, (c) => c.toUpperCase())}: Top 20`, description: `${s.label} in Pro Kabaddi League Season 12: official top 20 with teams and matches played. ${s.desc}`, path: `/stats/${category}/` });
 }
 
 export default async function StatCategoryPage({ params }: { params: Promise<{ category: string }> }) {
