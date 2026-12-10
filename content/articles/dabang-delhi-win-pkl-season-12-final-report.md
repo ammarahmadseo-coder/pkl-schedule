@@ -18,7 +18,7 @@ It was a final between the two best teams of the league stage. Both finished on 
 
 ## The final in numbers
 
-| | Dabang Delhi K.C. | Puneri Paltan |
+| Category | Dabang Delhi K.C. | Puneri Paltan |
 |---|---|---|
 | Final score | **31** | 28 |
 | League position | 2nd | 1st |

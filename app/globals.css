@@ -3,6 +3,7 @@
 
 @theme {
   --color-navy-950: #0b1220;
+  --color-slate-500: #5a6b82;
   --color-navy-900: #10182b;
   --color-navy-800: #17233d;
   --color-navy-700: #22324f;
@@ -35,11 +36,11 @@
   .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
   .card { @apply rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(16,24,43,0.04)]; }
   .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/60 hover:shadow-[0_12px_32px_-12px_rgba(16,24,43,0.25)]; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-600; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-700; }
   .section { @apply py-12 sm:py-16; }
   .section-title { @apply text-2xl font-extrabold sm:text-3xl; }
   .lead { @apply text-base leading-7 text-slate-600 sm:text-lg; }
-  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition bg-brand-500 text-white hover:bg-brand-600; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition bg-brand-500 text-navy-950 hover:bg-brand-400; }
   .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition border border-white/25 text-white hover:bg-white/10; }
   .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition border border-slate-300 bg-white text-navy-900 hover:border-brand-500 hover:text-brand-700; }
   .link { @apply font-medium text-brand-700 underline decoration-brand-400/40 underline-offset-2 hover:decoration-brand-600; }

@@ -11,7 +11,7 @@ export function Footer() {
           <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
             Independent coverage of Pro Kabaddi League schedules, results, standings, teams, players and history. Every data record links to its source.
           </p>
-          <p className="mt-4 text-xs leading-5 text-slate-500">
+          <p className="mt-4 text-xs leading-5 text-slate-400">
             PKL Schedule is not affiliated with, endorsed by or connected to Mashal Sports, the Pro Kabaddi League or any franchise. Team names are used only to identify the teams.
           </p>
         </div>
@@ -27,7 +27,7 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-white/5">
-        <div className="container-x flex flex-col gap-2 py-5 text-xs text-slate-500 sm:flex-row sm:justify-between">
+        <div className="container-x flex flex-col gap-2 py-5 text-xs text-slate-400 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {SITE.name}. Written and edited by {SITE.author}.</p>
           <p>Statistics last checked against official sources on {SITE.dataVerifiedOn}.</p>
         </div>

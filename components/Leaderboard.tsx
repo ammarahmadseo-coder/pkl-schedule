@@ -30,7 +30,7 @@ export function Leaderboard({ title, rows, unit, href, headingLevel = 3 }: { tit
             </span>
             <span className="text-right">
               <span className="block font-display text-base font-extrabold tabular">{Number.isInteger(r.value) ? r.value : r.value.toFixed(2)}</span>
-              <span className="block text-[10px] uppercase tracking-wide text-slate-400">{unit}</span>
+              <span className="block text-[10px] uppercase tracking-wide text-slate-500">{unit}</span>
             </span>
           </li>
         ))}

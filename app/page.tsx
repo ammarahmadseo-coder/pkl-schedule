@@ -189,7 +189,7 @@ export default async function Home() {
                   <div className="rounded-lg bg-slate-50 p-2"><dt className="text-slate-500">Season 12 league</dt><dd className="text-base font-extrabold">{posByTeam.get(t.id) ? `#${posByTeam.get(t.id)}` : "—"}</dd></div>
                 </dl>
                 <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{t.summary}</p>
-                <Link href={`/teams/${t.slug}/`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline" aria-label={`View ${t.name} team details`}>View Team Details <ArrowRight className="h-4 w-4" /></Link>
+                <Link href={`/teams/${t.slug}/`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline" aria-label={`View Team Details: ${t.name}`}>View Team Details <ArrowRight className="h-4 w-4" /></Link>
               </article>
             ))}
           </div>
