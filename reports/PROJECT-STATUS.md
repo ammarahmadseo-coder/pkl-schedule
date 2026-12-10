@@ -15,14 +15,15 @@ npm run data:validate             # 15 automated data checks; exit code 1 on fai
 npm run build && npm start
 ```
 
-Static preview copy: with the server running on port 3200, run `bash scripts/static-export/build_static.sh <dir>`.
+Static copy: with the server running on port 3200, run `bash scripts/static-export/build_static.sh <dir>`.
+Hosting package (Apache/LiteSpeed + PHP): then run `python3 scripts/static-export/make_hosting.py <dir>`. See `hosting-package-verification.md`.
 
 ## Phase status (V2 correction prompt, section 48)
 
 | Phase | Status | Notes |
 |---|---|---|
 | 1. Inspection | Done | `current-project-audit.md`, `remediation-tracker.csv` |
-| 2. Critical corrections | Mostly done | Logos 11/12 (Gujarat file missing). Brand logo done. Points table root cause fixed. Static OG images, robots and search canonical fixed. |
+| 2. Critical corrections | Done | Logos 12/12. Brand logo done. Points table root cause fixed. Static OG images, robots and search canonical fixed. |
 | 3. Visual redesign | Partly done | Logos and imagery added to the existing premium design (navy and orange, Manrope and Inter, Lucide). No full template-by-template redesign yet. |
 | 4. Backend | Partly done | Postgres, Prisma, admin (articles, announcements, facts, messages, audit log) and the contact form (saved to the database) already existed. **Pending:** admin screens for teams, players, matches, standings, auctions and media; email delivery (needs SMTP). |
 | 5. Historical data | Open | Season 12 is complete (117 matches, standings, squads, staff, stats). Seasons 1–11 have champions and finals only. 316 player careers imported. **Pending:** Season 10 and 11 squads, Season 1–11 results and tables, auction history. |
@@ -32,14 +33,19 @@ Static preview copy: with the server running on port 3200, run `bash scripts/sta
 | 9. Final remediation | Ongoing | |
 | 10. Delivery | This round | Source, data, reports and static ZIPs. Deployment is blocked on the owner's Vercel and Supabase accounts. |
 
+## Round of 10 December 2026 (owner audit V3)
+
+Fixed: Gujarat Giants logo; standalone 404 page; working contact form in the hosting package (`contact.php`); preview fetch workaround replaced; duplicate search script removed and search improved; image cache policy; author role; per-player social images. Verified on a real Apache 2.4 + PHP server: `hosting-package-verification.md`.
+
+Still open from the audit (needs research time or owner input): Season 1–11 match archive, Season 10–11 squads, auction history, 23 editorial topics, longer team pages, 19 thin player profiles, admin CRUD for sports data, competitor and keyword reports, analytics IDs, licensed photographs, production deployment.
+
 ## External blockers (owner action needed)
 
-1. **Correct Gujarat Giants logo file:** the supplied file is a copy of Delhi's logo.
-2. **Vercel and Supabase accounts** for deployment (`docs/deployment-guide.md`).
-3. **SMTP or email API credentials** so contact messages are emailed as well as stored.
-4. **Licensed player and team photographs**, or written permission to use them.
-5. **Authorised live-score data provider:** none is publicly available. The import layer is provider-independent.
-6. **GA4, Search Console and Clarity IDs:** the code reads them from environment variables and never invents them.
+1. **Vercel and Supabase accounts** for deployment (`docs/deployment-guide.md`).
+2. **SMTP or email API credentials** so contact messages are emailed as well as stored.
+3. **Licensed player and team photographs**, or written permission to use them.
+4. **Authorised live-score data provider:** none is publicly available. The import layer is provider-independent.
+5. **GA4, Search Console and Clarity IDs:** the code reads them from environment variables and never invents them.
 
 ## Next session: suggested order
 

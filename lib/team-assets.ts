@@ -1,15 +1,13 @@
 /**
  * Central registry of supplied team logos (public/images/teams/).
  * Built from assets-source/teams by scripts/assets/build_assets.py.
- * Gujarat Giants has no usable supplied file (the supplied
- * "Gujarat-Giants.png" is a copy of the Dabang Delhi K.C. logo), so it
- * falls back to an initials badge until the correct file is supplied.
+ * TeamMark falls back to an initials badge for any slug set to false.
  */
 export const TEAM_LOGOS: Record<string, boolean> = {
   "bengal-warriorz": true,
   "bengaluru-bulls": true,
   "dabang-delhi": true,
-  "gujarat-giants": false,
+  "gujarat-giants": true,
   "haryana-steelers": true,
   "jaipur-pink-panthers": true,
   "patna-pirates": true,

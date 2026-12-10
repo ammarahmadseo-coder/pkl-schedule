@@ -49,4 +49,4 @@ Pages show when they were last updated. Time-sensitive pages, such as the Season
 
 ## Author
 
-Articles are written by [Vikas Sharma](/author/vikas-sharma/), founder and editor.
+Articles are written by [Vikas Sharma](/author/vikas-sharma/).

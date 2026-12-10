@@ -9,11 +9,12 @@ Outputs
   public/images/articles/<slug>.webp      featured image shown on the page
   public/images/og/articles/<slug>.jpg    social sharing copy
   public/images/og/teams/<slug>.jpg
+  public/images/og/players/<slug>.jpg     (needs the database: DATABASE_URL)
   public/images/og/pages/<section>.jpg
   public/images/og/default.jpg
 Run: python3 scripts/assets/build_featured.py
 """
-import json, re, hashlib
+import json, re, hashlib, subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -159,6 +160,18 @@ SECTIONS = {
     "author": ("Vikas Sharma, PKL Schedule", "Author"),
 }
 
+def players():
+    """Player name, position and latest verified squad from the database."""
+    import os
+    url = os.environ.get("DATABASE_URL", "postgresql://pkl:pkl@localhost:5432/pkl").split("?")[0]
+    sql = (ROOT / "scripts" / "assets" / "players.sql").read_text()
+    rows = subprocess.run(["psql", url, "-At", "-F", "|", "-c", sql], check=True, capture_output=True, text=True).stdout.strip().splitlines()
+    for r in rows:
+        slug, name, pos, team, team_name, season = r.split("|")
+        role = f"{pos}, {team_name}" if pos and team_name else (pos or team_name)
+        title = f"{name}: {role} (Season {season} squad)" if role and season else f"{name}: Pro Kabaddi player profile"
+        yield slug, title, "Player profile", team
+
 def main():
     n = 0
     for f in sorted((ROOT / "content" / "articles").glob("*.md")):
@@ -171,6 +184,8 @@ def main():
         save(render(f"{name}: squad, schedule, results and history", "Team guide", [slug], slug), PUB / "og" / "teams" / f"{slug}.jpg"); n += 1
     for key, (title, label) in SECTIONS.items():
         save(render(title, label, (), key), PUB / "og" / "pages" / f"{key}.jpg"); n += 1
+    for slug, title, label, team in players():
+        save(render(title, label, [team] if team else [], slug), PUB / "og" / "players" / f"{slug}.jpg"); n += 1
     save(render("PKL Schedule 2027: fixtures, results, points table and teams", "", (), "home", big_logo=True), PUB / "og" / "default.jpg"); n += 1
     print("images", n)
 

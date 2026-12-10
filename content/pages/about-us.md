@@ -1,7 +1,7 @@
 ---
 title: About PKL Schedule
 seoTitle: About PKL Schedule: Independent Pro Kabaddi Coverage
-metaDescription: PKL Schedule is an independent Pro Kabaddi League website run by editor Vikas Sharma. Learn what we cover, where our data comes from and how we label unconfirmed news.
+metaDescription: PKL Schedule is an independent Pro Kabaddi League website with articles by Vikas Sharma. Learn what we cover, where our data comes from and how we label unconfirmed news.
 ---
 PKL Schedule is an independent website for Pro Kabaddi League fans. We publish fixtures, results, points tables, team and player pages, statistics, records and fact-checked news, with every number tied to a source.
 
@@ -9,7 +9,7 @@ PKL Schedule is an independent website for Pro Kabaddi League fans. We publish f
 
 ## Who runs the site
 
-PKL Schedule is run by [Vikas Sharma](/author/vikas-sharma/), the site's founder and editor. Vikas writes and checks the team guides, season summaries, Season 13 updates and explainers.
+Articles on PKL Schedule are written by [Vikas Sharma](/author/vikas-sharma/). Vikas writes and checks the team guides, season summaries, Season 13 updates and explainers.
 
 ## What we cover
 

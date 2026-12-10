@@ -10,7 +10,7 @@ import { abs, SITE } from "@/lib/site";
 export const revalidate = 600;
 export const metadata = pageMeta({
   title: "Vikas Sharma, Editor of PKL Schedule",
-  description: "About Vikas Sharma, founder and editor of PKL Schedule: what he covers, how he checks Pro Kabaddi data and every article he has written.",
+  description: "About Vikas Sharma, author at PKL Schedule: what he covers, how he checks Pro Kabaddi data and every article he has written.",
   path: "/author/vikas-sharma/",
 });
 
@@ -18,10 +18,10 @@ export default async function AuthorPage() {
   const [author, articles] = await Promise.all([prisma.author.findUnique({ where: { slug: "vikas-sharma" } }), getArticles()]);
   if (!author) return null;
   const mine = articles.filter((a) => a.author.slug === "vikas-sharma");
-  const person = { "@type": "Person", "@id": `${abs("/author/vikas-sharma/")}#person`, name: author.name, url: abs("/author/vikas-sharma/"), jobTitle: "Editor", worksFor: { "@id": `${SITE.url}/#organization` }, knowsAbout: ["Pro Kabaddi League", "Kabaddi"] };
+  const person = { "@type": "Person", "@id": `${abs("/author/vikas-sharma/")}#person`, name: author.name, url: abs("/author/vikas-sharma/"), jobTitle: "Author", worksFor: { "@id": `${SITE.url}/#organization` }, knowsAbout: ["Pro Kabaddi League", "Kabaddi"] };
   return (
     <>
-      <PageHeader title="Vikas Sharma" eyebrow="Founder & editor, PKL Schedule" crumbs={[{ name: "Home", path: "/" }, { name: "Vikas Sharma", path: "/author/vikas-sharma/" }]} intro={author.bio} />
+      <PageHeader title="Vikas Sharma" eyebrow="Author, PKL Schedule" crumbs={[{ name: "Home", path: "/" }, { name: "Vikas Sharma", path: "/author/vikas-sharma/" }]} intro={author.bio} />
       <div className="container-x grid gap-10 py-10 lg:grid-cols-[1fr_300px]">
         <div>
           <div className="prose prose-slate max-w-none">
@@ -37,7 +37,7 @@ export default async function AuthorPage() {
         <aside className="card h-fit p-5 text-sm">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-navy-900 font-display text-xl font-extrabold text-white" aria-hidden>VS</div>
           <p className="mt-3 font-extrabold">Vikas Sharma</p>
-          <p className="text-slate-600">Founder and editor</p>
+          <p className="text-slate-600">Author</p>
           <p className="mt-3 text-slate-600">PKL Schedule is an independent site and is not affiliated with the Pro Kabaddi League or its organisers.</p>
         </aside>
       </div>

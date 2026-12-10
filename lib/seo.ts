@@ -11,6 +11,7 @@ export function ogImageFor(p: string): string {
   const candidates: string[] = [];
   if ((seg[0] === "news" || seg[0] === "blog") && seg[1]) candidates.push(`articles/${seg[1]}.jpg`);
   if (seg[0] === "teams" && seg[1]) candidates.push(`teams/${seg[1]}.jpg`);
+  if (seg[0] === "players" && seg[1]) candidates.push(`players/${seg[1]}.jpg`);
   if (seg[0]) candidates.push(`pages/${seg[0]}.jpg`);
   const hit = candidates.find(ogExists);
   return `${SITE.url}/images/og/${hit ?? "default.jpg"}`;
@@ -69,7 +70,6 @@ export const orgLd = () => ({
   name: SITE.name,
   url: SITE.url,
   logo: { "@type": "ImageObject", url: `${SITE.url}/images/brand/logo.png`, width: 720, height: 232 },
-  founder: { "@type": "Person", name: SITE.author, url: abs(`/author/${SITE.authorSlug}/`) },
 });
 
 export const websiteLd = () => ({

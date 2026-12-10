@@ -23,7 +23,7 @@ The logos were found in the owner's media library on pklschedule.com: the WordPr
 | Bengal Warriorz | `Bengal_Warriors_Logo.png` (310×322, transparent; current "Warriorz" mark) | `/images/teams/bengal-warriorz.webp` (+ `-160`, `-96`) | Integrated |
 | Bengaluru Bulls | `Bengaluru_Bulls.svg_.webp` | `/images/teams/bengaluru-bulls.webp` (+ `-160`, `-96`) | Integrated |
 | Dabang Delhi K.C. | `Dabang-Delhi-K.C.png` | `/images/teams/dabang-delhi.webp` (+ `-160`, `-96`) | Integrated |
-| **Gujarat Giants** | `Gujarat-Giants.png` is byte-identical to the Dabang Delhi file (MD5 `08a7871293dde0cd2be22db56759f48a`) | none | **Missing: correct file needed** |
+| Gujarat Giants | `Gujarat-Giants-supplied-red-bg.png` (1200×675, supplied by the owner on 10 Dec 2026); red background removed into `Gujarat-Giants.png` | 96 / 160 / 256 WebP | Done |
 | Haryana Steelers | `Haryana-Steelers.png` | `/images/teams/haryana-steelers.webp` (+ `-160`, `-96`) | Integrated |
 | Jaipur Pink Panthers | `Jaipur-Pink-Panthers.png` | `/images/teams/jaipur-pink-panthers.webp` (+ `-160`, `-96`) | Integrated |
 | Patna Pirates | `Patna-Pirates.png` | `/images/teams/patna-pirates.webp` (+ `-160`, `-96`) | Integrated |
@@ -33,15 +33,13 @@ The logos were found in the owner's media library on pklschedule.com: the WordPr
 | U Mumba | `U-Mumba.png` | `/images/teams/u-mumba.webp` (+ `-160`, `-96`) | Integrated |
 | UP Yoddhas | `UP-Yoddhas.png` | `/images/teams/up-yoddhas.webp` (+ `-160`, `-96`) | Integrated |
 
-**Result: 11 of 12 logos integrated.**
+**Result: 12 of 12 logos integrated.**
 
 `Bengal-Warriorz.png` (119×100, older "Warriors" mark) was also supplied. It is kept in `assets-source/` but not used.
 
 ### Gujarat Giants
 
-No correct Gujarat Giants logo was supplied: the file with that name contains the Dabang Delhi K.C. logo. Gujarat Giants therefore shows its initials badge ("GG") in the team colour.
-
-To fix: add the correct file to `assets-source/teams/`, set its file name in `TEAMS` in `scripts/assets/build_assets.py`, set `"gujarat-giants": true` in `lib/team-assets.ts`, then run `npm run assets:build`.
+The first file named `Gujarat-Giants.png` was a copy of the Dabang Delhi K.C. logo (MD5 `08a7871293dde0cd2be22db56759f48a`). The owner then supplied the correct logo on a red background. `scripts/assets/build_assets.py` uses a version with the background removed: red pixels connected to the image edge, plus the enclosed red gap between the head and the raised arm, were made transparent. The red "GIANTS" lettering and the badge colours are untouched. Playwright check: the logo loads on the home page, the Gujarat Giants team page, the points table and search results, and no "GG" initials badge remains.
 
 ## Presentation
 

@@ -1,9 +1,16 @@
 <script>{const inp=document.getElementById("sq"),out=document.getElementById("sr"),cnt=document.getElementById("sc");let data=null;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function run(){const q=inp.value.trim().toLowerCase();if(!data)return;if(!q){out.innerHTML="";out.hidden=true;cnt.textContent="Type a name, team, season or topic.";return}
-const words=q.split(/\s+/);const hits=data.map(p=>{const t=p.t.toLowerCase(),d=p.d.toLowerCase();let sc=0;for(const w of words){if(t.includes(w))sc+=3;else if(d.includes(w))sc+=1;else return null}return[sc,p]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,40);
-cnt.textContent=hits.length?(hits.length===40?"Top 40 results":hits.length+(hits.length===1?" result":" results"))+" for \u201c"+inp.value.trim()+"\u201d":"No results for \u201c"+inp.value.trim()+"\u201d.";
-out.hidden=!hits.length;out.innerHTML=hits.map(([,p])=>'<li class="px-4 py-3"><a class="font-semibold text-navy-900 hover:text-brand-700" href="../'+esc(p.u)+'">'+esc(p.t)+'</a><p class="mt-0.5 text-sm text-slate-600">'+esc(p.d)+'</p></li>').join("")}
+const GROUPS=[["teams/","Teams"],["players/","Players"],["matches/","Matches"],["seasons/","Seasons"],["news/","News"],["blog/","Guides & analysis"],["","Pages"]];
+const group=u=>GROUPS.find(([p])=>u.startsWith(p))[1];
+function near(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
+function score(w,t,d,tw){if(t.includes(w))return 3;if(d.includes(w))return 1;if(w.length<4)return 0;const lim=w.length>=8?2:1;return tw.some(x=>near(w,x)<=lim)?2:0}
+function run(){const raw=inp.value.trim(),q=raw.toLowerCase();if(!data)return;if(!q){out.innerHTML="";out.hidden=true;cnt.textContent="Type a name, team, season or topic.";return}
+const words=q.split(/\s+/);const hits=[];for(const p of data){let sc=0;for(const w of words){const s=score(w,p.lt,p.ld,p.tw);if(!s){sc=0;break}sc+=s}if(sc)hits.push([sc,p])}
+hits.sort((a,b)=>b[0]-a[0]);const top=hits.slice(0,40);
+cnt.textContent=top.length?(hits.length>40?"Top 40 of "+hits.length+" results":hits.length+(hits.length===1?" result":" results"))+" for “"+raw+"”":"No results for “"+raw+"”. Check the spelling or try a team or player name.";
+const by={};for(const h of top)(by[group(h[1].u)]??=[]).push(h[1]);
+out.hidden=!top.length;out.innerHTML=GROUPS.filter(([,g])=>by[g]).map(([,g])=>'<li class="bg-slate-50 px-4 py-2 text-xs font-bold uppercase tracking-wide text-slate-500">'+g+'</li>'+by[g].map(p=>{const m=p.u.match(/^teams\/([a-z-]+)\/$/);const img=m?'<img src="../images/teams/'+m[1]+'-96.webp" alt="" width="40" height="40" class="h-10 w-10 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1">':"";
+return '<li class="flex items-start gap-3 px-4 py-3">'+img+'<div><a class="font-semibold text-navy-900 hover:text-brand-700" href="../'+esc(p.u)+'">'+esc(p.t)+'</a><p class="mt-0.5 text-sm text-slate-600">'+esc(p.d)+'</p></div></li>'}).join("")).join("")}
 document.getElementById("sf").addEventListener("submit",e=>{e.preventDefault();e.stopImmediatePropagation();history.replaceState(null,"","#"+encodeURIComponent(inp.value.trim()));run()},true);
 inp.addEventListener("input",run);window.addEventListener("hashchange",()=>{inp.value=decodeURIComponent(location.hash.slice(1));run()});
-fetch("../search-index.json").then(r=>r.json()).then(d=>{data=d;inp.value=decodeURIComponent(location.hash.slice(1));run();inp.focus()}).catch(()=>{cnt.textContent="Search could not load."});}</script>
+fetch("../search-index.json").then(r=>r.json()).then(d=>{data=d.map(p=>{const lt=p.t.toLowerCase();return{...p,lt,ld:p.d.toLowerCase(),tw:lt.split(/[^a-z0-9]+/).filter(x=>x.length>2)}});inp.value=decodeURIComponent(location.hash.slice(1));run();inp.focus()}).catch(()=>{cnt.textContent="Search could not load."});}</script>

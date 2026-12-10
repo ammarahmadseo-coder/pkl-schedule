@@ -339,10 +339,10 @@ async function main() {
   // ---------- authors, categories, articles, pages ----------
   const author = await prisma.author.upsert({
     where: { slug: "vikas-sharma" },
-    update: {},
+    update: { bio: "Vikas Sharma writes for PKL Schedule. He follows the Pro Kabaddi League season by season and writes the site's schedule guides, team histories, statistics explainers and Season 13 updates." },
     create: {
       slug: "vikas-sharma", name: "Vikas Sharma",
-      bio: "Vikas Sharma is the founder and editor of PKL Schedule. He follows the Pro Kabaddi League season by season and writes the site's schedule guides, team histories, statistics explainers and Season 13 updates.",
+      bio: "Vikas Sharma writes for PKL Schedule. He follows the Pro Kabaddi League season by season and writes the site's schedule guides, team histories, statistics explainers and Season 13 updates.",
       interests: "Pro Kabaddi League scheduling and results, team and squad building, raiding and defensive statistics, kabaddi rules for new fans",
     },
   });

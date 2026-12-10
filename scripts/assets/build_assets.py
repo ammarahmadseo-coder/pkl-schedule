@@ -12,12 +12,13 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 SRC, PUB = ROOT / "assets-source", ROOT / "public" / "images"
 
-# slug -> supplied file. Gujarat Giants is absent: the supplied
-# "Gujarat-Giants.png" is byte-identical to the Dabang Delhi K.C. logo.
+# slug -> supplied file. Gujarat-Giants.png is cut out of the red-background
+# image the site owner supplied (Gujarat-Giants-supplied-red-bg.png).
 TEAMS = {
     "bengal-warriorz": "Bengal_Warriors_Logo.png",
     "bengaluru-bulls": "Bengaluru_Bulls.svg_.webp",
     "dabang-delhi": "Dabang-Delhi-K.C.png",
+    "gujarat-giants": "Gujarat-Giants.png",
     "haryana-steelers": "Haryana-Steelers.png",
     "jaipur-pink-panthers": "Jaipur-Pink-Panthers.png",
     "patna-pirates": "Patna-Pirates.png",
