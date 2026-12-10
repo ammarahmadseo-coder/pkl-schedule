@@ -35,7 +35,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-950 text-white">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-brand-500 focus:px-3 focus:py-2">Skip to content</a>
       <div className="container-x flex h-16 items-center gap-4">
-        <Link href="/" className="flex items-center gap-2"><Logo /></Link>
+        <Link href="/" aria-label="PKL Schedule home" className="flex shrink-0 items-center"><Logo height={46} /></Link>
         <nav ref={navRef} aria-label="Main" className="ml-4 hidden flex-1 xl:block">
           <ul className="flex items-center gap-0.5">
             {NAV.map((item) => (

@@ -1,0 +1,9 @@
+<script>{const inp=document.getElementById("sq"),out=document.getElementById("sr"),cnt=document.getElementById("sc");let data=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function run(){const q=inp.value.trim().toLowerCase();if(!data)return;if(!q){out.innerHTML="";out.hidden=true;cnt.textContent="Type a name, team, season or topic.";return}
+const words=q.split(/\s+/);const hits=data.map(p=>{const t=p.t.toLowerCase(),d=p.d.toLowerCase();let sc=0;for(const w of words){if(t.includes(w))sc+=3;else if(d.includes(w))sc+=1;else return null}return[sc,p]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,40);
+cnt.textContent=hits.length?(hits.length===40?"Top 40 results":hits.length+(hits.length===1?" result":" results"))+" for \u201c"+inp.value.trim()+"\u201d":"No results for \u201c"+inp.value.trim()+"\u201d.";
+out.hidden=!hits.length;out.innerHTML=hits.map(([,p])=>'<li class="px-4 py-3"><a class="font-semibold text-navy-900 hover:text-brand-700" href="../'+esc(p.u)+'">'+esc(p.t)+'</a><p class="mt-0.5 text-sm text-slate-600">'+esc(p.d)+'</p></li>').join("")}
+document.getElementById("sf").addEventListener("submit",e=>{e.preventDefault();e.stopImmediatePropagation();history.replaceState(null,"","#"+encodeURIComponent(inp.value.trim()));run()},true);
+inp.addEventListener("input",run);window.addEventListener("hashchange",()=>{inp.value=decodeURIComponent(location.hash.slice(1));run()});
+fetch("../search-index.json").then(r=>r.json()).then(d=>{data=d;inp.value=decodeURIComponent(location.hash.slice(1));run();inp.focus()}).catch(()=>{cnt.textContent="Search could not load."});}</script>

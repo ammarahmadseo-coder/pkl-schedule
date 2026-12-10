@@ -1,0 +1,178 @@
+"""Generate original featured and social images (1200x628).
+
+Each image is an original graphic: the supplied PKLSchedule logo, the
+article or page title, its category, a kabaddi court drawn in line art and,
+where the article is about specific teams, their supplied logos. No
+photographs, and nothing that imitates a real match or player photo.
+
+Outputs
+  public/images/articles/<slug>.webp      featured image shown on the page
+  public/images/og/articles/<slug>.jpg    social sharing copy
+  public/images/og/teams/<slug>.jpg
+  public/images/og/pages/<section>.jpg
+  public/images/og/default.jpg
+Run: python3 scripts/assets/build_featured.py
+"""
+import json, re, hashlib
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[2]
+PUB = ROOT / "public" / "images"
+FONT = str(ROOT / "app" / "fonts" / "manrope-latin.woff2")
+BODY = str(ROOT / "app" / "fonts" / "inter-latin.woff2")
+W, H = 1200, 628
+NAVY, NAVY2, ORANGE, WHITE = (16, 24, 43), (23, 35, 61), (244, 119, 33), (255, 255, 255)
+CATS = {c["slug"]: c["name"] for c in json.loads((ROOT / "content" / "categories.json").read_text())}
+TEAMS = {}
+for f in sorted((ROOT / "content" / "teams").glob("*.md")):
+    TEAMS[f.stem] = f.stem
+TEAM_NAMES = {
+    "bengal-warriorz": "Bengal Warriorz", "bengaluru-bulls": "Bengaluru Bulls", "dabang-delhi": "Dabang Delhi K.C.",
+    "gujarat-giants": "Gujarat Giants", "haryana-steelers": "Haryana Steelers", "jaipur-pink-panthers": "Jaipur Pink Panthers",
+    "patna-pirates": "Patna Pirates", "puneri-paltan": "Puneri Paltan", "tamil-thalaivas": "Tamil Thalaivas",
+    "telugu-titans": "Telugu Titans", "u-mumba": "U Mumba", "up-yoddhas": "UP Yoddhas",
+}
+
+def font(path, size, weight):
+    f = ImageFont.truetype(path, size)
+    try: f.set_variation_by_name(weight)
+    except Exception: pass
+    return f
+
+LOGO = Image.open(PUB / "brand" / "logo.png").convert("RGBA")
+
+def frontmatter(text):
+    m = re.match(r"---\n(.*?)\n---", text, re.S)
+    out = {}
+    for line in (m.group(1) if m else "").splitlines():
+        k, _, v = line.partition(": ")
+        out[k.strip()] = v.strip()
+    return out
+
+def court(d, seed):
+    """Kabaddi court line art (mid line, baulk and bonus lines, lobbies), angled by seed."""
+    h = int(hashlib.md5(seed.encode()).hexdigest(), 16)
+    x0 = 640 + (h % 120)
+    col = (255, 255, 255, 28)
+    top, bot = 70, H - 70
+    width = 520
+    d.rectangle([x0, top, x0 + width, bot], outline=col, width=3)
+    mid = x0 + width // 2
+    d.line([mid, top, mid, bot], fill=(255, 255, 255, 48), width=5)
+    for off in (95, 135):
+        d.line([mid - off, top, mid - off, bot], fill=col, width=2)
+        d.line([mid + off, top, mid + off, bot], fill=col, width=2)
+    d.line([x0, top + 40, x0 + width, top + 40], fill=col, width=2)
+    d.line([x0, bot - 40, x0 + width, bot - 40], fill=col, width=2)
+
+def wrap(d, text, f, maxw):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) <= maxw: cur = t
+        else: lines.append(cur); cur = w
+    if cur: lines.append(cur)
+    return lines
+
+def team_tile(slug, size):
+    p = PUB / "teams" / f"{slug}.webp"
+    tile = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tile)
+    td.rounded_rectangle([0, 0, size - 1, size - 1], radius=size // 5, fill=WHITE)
+    if p.exists():
+        im = Image.open(p).convert("RGBA"); pad = size // 10
+        im.thumbnail((size - 2 * pad, size - 2 * pad), Image.LANCZOS)
+        tile.alpha_composite(im, ((size - im.width) // 2, (size - im.height) // 2))
+    else:
+        name = TEAM_NAMES.get(slug, slug)
+        ini = "".join(w[0] for w in name.split()[:2]).upper()
+        f = font(FONT, size // 3, "ExtraBold")
+        tw = td.textlength(ini, font=f)
+        td.text(((size - tw) / 2, size / 2 - size / 5), ini, font=f, fill=NAVY)
+    return tile
+
+def render(title, label, teams=(), seed="", big_logo=False):
+    img = Image.new("RGBA", (W, H), NAVY)
+    g = ImageDraw.Draw(img)
+    for y in range(H):  # vertical navy gradient
+        t = y / H
+        g.line([0, y, W, y], fill=tuple(int(NAVY[i] * (1 - t) + NAVY2[i] * t) for i in range(3)))
+    over = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(over)
+    court(od, seed or title)
+    od.polygon([(W - 260, 0), (W, 0), (W, 220)], fill=(244, 119, 33, 40))
+    img.alpha_composite(over)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, H - 14, W, H], fill=ORANGE)
+    lg = LOGO.copy(); lg.thumbnail((260 if not big_logo else 620, 200), Image.LANCZOS)
+    if big_logo:
+        img.alpha_composite(lg, ((W - lg.width) // 2, 110))
+    else:
+        img.alpha_composite(lg, (60, 46))
+    nt = len([t for t in teams if t in TEAM_NAMES])
+    textw = 1060 if not nt else (640 if nt == 1 else 580)
+    f_label = font(BODY, 22, "SemiBold")
+    y = 300 if big_logo else 170
+    if label:
+        lw = d.textlength(label.upper(), font=f_label) + 32
+        x = 60 if not big_logo else (W - lw) / 2
+        d.rounded_rectangle([x, y, x + lw, y + 40], radius=20, fill=ORANGE)
+        d.text((x + 16, y + 8), label.upper(), font=f_label, fill=WHITE)
+        y += 64
+    for size in (60, 54, 48, 42, 38):
+        f = font(FONT, size, "ExtraBold"); lines = wrap(d, title, f, textw)
+        if len(lines) <= (3 if big_logo else 4): break
+    for ln in lines:
+        x = 60 if not big_logo else (W - d.textlength(ln, font=f)) / 2
+        d.text((x, y), ln, font=f, fill=WHITE); y += int(size * 1.18)
+    d.text((60, H - 58), "pklschedule.org", font=font(BODY, 22, "SemiBold"), fill=(203, 213, 225))
+    teams = [t for t in teams if t in TEAM_NAMES][:2]
+    if teams:
+        s = 250 if len(teams) == 1 else 200
+        if len(teams) == 1:
+            img.alpha_composite(team_tile(teams[0], s), (W - s - 90, (H - s) // 2))
+        else:
+            img.alpha_composite(team_tile(teams[0], s), (W - 2 * s - 110, (H - s) // 2 - 50))
+            img.alpha_composite(team_tile(teams[1], s), (W - s - 70, (H - s) // 2 + 50))
+    return img.convert("RGB")
+
+def save(img, *paths):
+    for p in paths:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        if p.suffix == ".webp": img.save(p, "WEBP", quality=82, method=6)
+        else: img.save(p, "JPEG", quality=84, optimize=True, progressive=True)
+
+SECTIONS = {
+    "schedule": ("PKL Schedule 2027: Season 13 fixture status and Season 12 fixtures", "Schedule"),
+    "points-table": ("PKL Points Table: official standings by season", "Points table"),
+    "results": ("Pro Kabaddi results: every verified Season 12 scorecard", "Results"),
+    "live-scores": ("PKL live scores: match-day hub", "Live scores"),
+    "teams": ("All 12 Pro Kabaddi League teams", "Teams"),
+    "players": ("Pro Kabaddi players: profiles and career statistics", "Players"),
+    "stats": ("PKL statistics: raiders, defenders and team records", "Statistics"),
+    "records": ("All-time Pro Kabaddi League records", "Records"),
+    "seasons": ("Every Pro Kabaddi season, from 2014 to Season 12", "Seasons"),
+    "auction": ("PKL auction: retentions, purses and bidding history", "Auction"),
+    "news": ("Pro Kabaddi League news, verified", "News"),
+    "blog": ("Pro Kabaddi analysis and guides", "Blog"),
+    "kabaddi-rules": ("Kabaddi rules explained in plain English", "Rules"),
+    "author": ("Vikas Sharma, PKL Schedule", "Author"),
+}
+
+def main():
+    n = 0
+    for f in sorted((ROOT / "content" / "articles").glob("*.md")):
+        fm = frontmatter(f.read_text())
+        try: teams = json.loads(fm.get("teams", "[]"))
+        except Exception: teams = []
+        img = render(fm["title"], CATS.get(fm.get("category", ""), ""), teams, f.stem)
+        save(img, PUB / "articles" / f"{f.stem}.webp", PUB / "og" / "articles" / f"{f.stem}.jpg"); n += 1
+    for slug, name in TEAM_NAMES.items():
+        save(render(f"{name}: squad, schedule, results and history", "Team guide", [slug], slug), PUB / "og" / "teams" / f"{slug}.jpg"); n += 1
+    for key, (title, label) in SECTIONS.items():
+        save(render(title, label, (), key), PUB / "og" / "pages" / f"{key}.jpg"); n += 1
+    save(render("PKL Schedule 2027: fixtures, results, points table and teams", "", (), "home", big_logo=True), PUB / "og" / "default.jpg"); n += 1
+    print("images", n)
+
+if __name__ == "__main__":
+    main()

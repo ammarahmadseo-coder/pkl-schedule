@@ -1,0 +1,20 @@
+id,priority,area,affected,issue,root_cause,correction,status,test_result,dependency
+R01,P0,Branding,All pages,Team logos replaced by initials,Supplied logos were never added to the project,Logos taken from owner's media; registry lib/team-assets.ts; TeamMark renders them sitewide,Done (11/12),Playwright: no broken images on 8 pages x 2 widths; 11 distinct logos on schedule/results/season pages,Correct Gujarat Giants logo file
+R02,P0,Branding,All pages,Generic SVG logo instead of supplied site logo,Supplied logo not in project,Logo in header/footer/hero/favicon/apple icon/OG/Organization JSON-LD,Done,Visual check desktop + mobile,
+R03,P0,Data,/points-table/,For - Against did not equal SD on 11/12 rows,Official feed points_scored/conceded include playoffs (and differ wherever tie-breakers were played); score_diff is league only,For/Against computed from 108 league scorecards; seed refuses to run if standings do not reconcile,Done,data:validate 15/15 pass,
+R04,P0,SEO,Static export,No sitemap.xml in static ZIP,Mirror excluded the generated sitemap route,Dynamic /sitemap.xml returns 200 in the Next.js app; static package must include it,Done in app; static package rebuilt,HTTP 200,
+R05,P0,SEO,Static export /search/,Canonical pointed to /about-us/,Static search page was built from the about-us template,App /search/ canonical is /search/ with noindex; static search page rebuilt with the correct canonical,Done,curl check,
+R06,P1,SEO,/robots.txt,/search/ disallowed while relying on noindex,Over-broad disallow,/search/ removed from Disallow,Done,curl check,
+R07,P0,Social,All pages,og:image pointed to /og/ route missing from static export,Dynamic edge route only,Pre-generated 1200x628 JPEGs for 21 articles + 12 teams + 14 sections + default; /og/ kept as fallback for new admin articles,Done,curl og:image on team and article,
+R08,P1,Media,Articles,No featured images,Thumbnails were CSS gradients,Original 1200x628 featured image per article,Done (21/21),Visual check,
+R09,P1,Media,Players,No player photographs,No licensed source,Neutral no-photo design; no fake photos,Blocked,n/a,Licensed photos or written permission
+R10,P1,Data,Team pages,Season 10 and 11 squads not imported,Only Season 12 squads were imported,Pending: import verified historical rosters,Open,n/a,
+R11,P1,Data,Seasons 1-11,No match-by-match records or league tables,Only champions/finals imported,Pending: import verified season data,Open,n/a,
+R12,P1,Content,News/Blog,21 of 44 planned topics published,Content plan partially completed,Pending: remaining topics (see docs/content-plan.md),Open,n/a,
+R13,P2,Content,19 player profiles,Thin profiles (no statistics),Players never appeared in official PKL stats,Kept noindex until meaningful data exists,Done (noindex),SEO crawl,
+R14,P1,Live scores,/live-scores/,No live data provider,No authorised API available,Honest status message; provider-independent import layer; manual admin workflow,Partially done,n/a,Authorised data provider contract
+R15,P1,Contact,/contact-us/,Static ZIP form cannot send,Static hosting has no server,Next.js server action stores messages in DB and admin inbox; email delivery needs SMTP credentials,Done in app (DB); email pending,Functional test earlier,SMTP/email service credentials
+R16,P1,Admin,/admin/,Admin covers articles/announcements/facts/messages/audit only,Scope of first build,Pending: teams/players/matches/standings/media management screens,Open,n/a,
+R17,P2,SEO,29 pages,Titles over 60 characters (max 68),Long entity names,Accepted where shortening would lose meaning; review pending,Open,SEO crawl,
+R18,P2,Reports,reports/,Competitor/keyword/linking/security reports not written,Not started,Pending,Open,n/a,Keyword tool data (volumes are not invented)
+R19,P0,Deployment,pklschedule.org,Not deployed,No hosting/database credentials in this environment,Vercel + Supabase guide in docs/deployment-guide.md,Blocked,n/a,Vercel and Supabase accounts

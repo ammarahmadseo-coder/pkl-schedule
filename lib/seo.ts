@@ -1,5 +1,20 @@
 import type { Metadata } from "next";
+import fs from "node:fs";
+import path from "node:path";
 import { SITE, abs } from "./site";
+
+/** Pre-generated social images (scripts/assets/build_featured.py), so OG images work on any host. */
+const OG_DIR = path.join(process.cwd(), "public", "images", "og");
+const ogExists = (rel: string) => { try { return fs.existsSync(path.join(OG_DIR, rel)); } catch { return false; } };
+export function ogImageFor(p: string): string {
+  const seg = p.split("/").filter(Boolean);
+  const candidates: string[] = [];
+  if ((seg[0] === "news" || seg[0] === "blog") && seg[1]) candidates.push(`articles/${seg[1]}.jpg`);
+  if (seg[0] === "teams" && seg[1]) candidates.push(`teams/${seg[1]}.jpg`);
+  if (seg[0]) candidates.push(`pages/${seg[0]}.jpg`);
+  const hit = candidates.find(ogExists);
+  return `${SITE.url}/images/og/${hit ?? "default.jpg"}`;
+}
 
 const BRAND_SUFFIX = " | PKL Schedule";
 
@@ -21,12 +36,13 @@ export function pageMeta(opts: {
   noindex?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
+  image?: string;
 }): Metadata {
   const url = abs(opts.path);
   const description = clampDescription(opts.description);
   // Add the " | PKL Schedule" suffix only when the full title still fits in about 60 characters.
   const title: Metadata["title"] = opts.title.length + BRAND_SUFFIX.length <= 60 && !opts.title.includes("PKL Schedule") ? opts.title : { absolute: opts.title };
-  const og = `${SITE.url}/og/?title=${encodeURIComponent(opts.title)}`;
+  const og = opts.image ?? ogImageFor(opts.path);
   return {
     title,
     description,
@@ -39,7 +55,7 @@ export function pageMeta(opts: {
       siteName: SITE.name,
       type: opts.type ?? "website",
       locale: "en_IN",
-      images: [{ url: og, width: 1200, height: 630, alt: opts.title }],
+      images: [{ url: og, width: 1200, height: 628, alt: opts.title }],
       ...(opts.publishedTime ? { publishedTime: opts.publishedTime } : {}),
       ...(opts.modifiedTime ? { modifiedTime: opts.modifiedTime } : {}),
     },
@@ -52,7 +68,7 @@ export const orgLd = () => ({
   "@id": `${SITE.url}/#organization`,
   name: SITE.name,
   url: SITE.url,
-  logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 512, height: 512 },
+  logo: { "@type": "ImageObject", url: `${SITE.url}/images/brand/logo.png`, width: 720, height: 232 },
   founder: { "@type": "Person", name: SITE.author, url: abs(`/author/${SITE.authorSlug}/`) },
 });
 

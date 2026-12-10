@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { teamLogo } from "@/lib/team-assets";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 
@@ -38,7 +39,10 @@ export function PlayerDirectory({ players, teams }: { players: DirPlayer[]; team
               {list.map((p) => (
                 <tr key={p.slug}>
                   <td><Link href={`/players/${p.slug}/`} className="font-semibold hover:text-brand-700">{p.name}</Link>{p.captain && <span className="ml-2 rounded bg-brand-50 px-1.5 text-[11px] font-bold text-brand-700">C</span>}</td>
-                  <td><Link href={`/teams/${p.teamSlug}/`} className="hover:text-brand-700">{p.team}</Link></td>
+                  <td><Link href={`/teams/${p.teamSlug}/`} className="inline-flex items-center gap-2 hover:text-brand-700">{teamLogo(p.teamSlug, 24) && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={teamLogo(p.teamSlug, 24)!} width={22} height={22} alt="" loading="lazy" className="h-[22px] w-[22px] shrink-0 rounded bg-white object-contain" />
+                  )}{p.team}</Link></td>
                   <td>{p.role}</td><td className="text-slate-600">{p.position}</td><td className="text-slate-600">{p.nationality ?? "—"}</td>
                 </tr>
               ))}

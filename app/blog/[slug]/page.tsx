@@ -4,6 +4,7 @@ import { getArticle, getArticles } from "@/lib/queries";
 import { ArticleView } from "@/components/ArticleView";
 import { articleHref } from "@/components/ArticleCard";
 import { pageMeta } from "@/lib/seo";
+import { featuredImage } from "@/lib/media";
 
 export const revalidate = 600;
 export async function generateStaticParams() {
@@ -13,7 +14,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const a = await getArticle((await params).slug);
   if (!a || a.section !== "BLOG") return {};
-  return pageMeta({ title: a.seoTitle, description: a.metaDescription, path: articleHref(a), type: "article", publishedTime: a.publishedAt?.toISOString(), modifiedTime: a.updatedAt.toISOString() });
+  return pageMeta({ title: a.seoTitle, description: a.metaDescription, path: articleHref(a), type: "article", publishedTime: a.publishedAt?.toISOString(), modifiedTime: a.updatedAt.toISOString(), image: featuredImage(a).social });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

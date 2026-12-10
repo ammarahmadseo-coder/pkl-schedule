@@ -6,6 +6,7 @@ import { abs, fmtDate, SITE } from "@/lib/site";
 import { breadcrumbLd, faqLd, graph } from "@/lib/seo";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { ArticleThumb } from "./ArticleThumb";
+import { featuredImage } from "@/lib/media";
 import { ArticleCard, articleHref } from "./ArticleCard";
 import { Faq } from "./Faq";
 import { JsonLd } from "./JsonLd";
@@ -26,7 +27,7 @@ export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lit
     "@type": a.section === "NEWS" ? "NewsArticle" : "Article", "@id": `${abs(path)}#article`, headline: a.title, description: a.metaDescription,
     datePublished: a.publishedAt?.toISOString(), dateModified: modified?.toISOString(), mainEntityOfPage: abs(path),
     author: { "@type": "Person", name: a.author.name, url: abs(`/author/${a.author.slug}/`) },
-    publisher: { "@id": `${SITE.url}/#organization` }, image: `${SITE.url}/og/?title=${encodeURIComponent(a.title)}`,
+    publisher: { "@id": `${SITE.url}/#organization` }, image: { "@type": "ImageObject", url: featuredImage(a).social, width: 1200, height: 628 },
     articleSection: a.category.name, inLanguage: "en-IN",
   };
   return (
@@ -47,7 +48,7 @@ export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lit
       </div>
       <div className="container-x grid gap-10 py-10 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0">
-          <div className="overflow-hidden rounded-2xl"><ArticleThumb variant={a.heroVariant} label={a.heroAlt} /></div>
+          <div className="overflow-hidden rounded-2xl"><ArticleThumb slug={a.slug} title={a.title} alt={a.heroAlt} priority /></div>
           <div className="prose prose-slate prose-lg mt-8 max-w-none prose-headings:font-display prose-headings:font-extrabold prose-headings:text-navy-900 prose-a:text-brand-700 prose-pkl" dangerouslySetInnerHTML={{ __html: html }} />
           {faq.length > 0 && <section className="mt-10" aria-labelledby="faq"><h2 id="faq" className="section-title">Frequently asked questions</h2><div className="mt-4"><Faq items={faq} /></div></section>}
           {sources.length > 0 && (

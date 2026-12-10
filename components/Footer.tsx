@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="mt-16 bg-navy-950 text-slate-300">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
-          <Logo />
+          <Logo height={56} priority={false} />
           <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
             Independent coverage of Pro Kabaddi League schedules, results, standings, teams, players and history. Every data record links to its source.
           </p>

@@ -53,7 +53,7 @@ export default async function PointsTablePage() {
             <p>
               <Link href={`/teams/${top.team.slug}/`}>{top.team.name}</Link> finished top with {top.points} points and a score difference of {signed(top.scoreDiff)}.
               {" "}<Link href={`/teams/${bottom.team.slug}/`}>{bottom.team.name}</Link> finished last with {bottom.won} {bottom.won === 1 ? "win" : "wins"}.
-              The highest-scoring side was {bestAttack.team.name} ({bestAttack.pointsScored} points scored), while {bestDef.team.name} conceded the fewest ({bestDef.pointsConceded}).
+              Across the 18 league matches, {bestAttack.team.name} scored the most points ({bestAttack.pointsScored}), while {bestDef.team.name} conceded the fewest ({bestDef.pointsConceded}). These totals count regulation time only, so For minus Against equals the official score difference.
             </p>
             <p>
               The playoff line fell between {cut.team.name} in 8th ({cut.points} points) and {out.team.name} in 9th ({out.points} points).

@@ -186,10 +186,25 @@ async function main() {
 
   // ---------- standings (Season 12) with qualification derived from playoff fixtures ----------
   const stageFor = (pos: number) => (pos <= 2 ? "Qualifier 1" : pos <= 4 ? "Mini-Qualifier" : pos <= 8 ? "Play-in" : "Eliminated");
+  // Points for/against are computed from the 108 league-stage scorecards (regulation time).
+  // The official standings feed's points_scored/points_conceded cover every match a team played,
+  // playoffs included, and also differ wherever tie-breakers were played, while its score_diff is the
+  // league-stage figure. Mixing them made PF - PA disagree with the score difference on 11 of 12 rows.
+  // See reports/statistical-data-validation.md.
+  const league = matches.filter((m) => m.season === 12 && m.stage === "League" && m.status === "COMPLETED");
+  const pf: Record<string, number> = {}, pa: Record<string, number> = {}, gp: Record<string, number> = {};
+  for (const m of league) {
+    for (const [a, b] of [[m.home, m.away], [m.away, m.home]]) {
+      pf[a.team] = (pf[a.team] ?? 0) + a.score; pa[a.team] = (pa[a.team] ?? 0) + b.score; gp[a.team] = (gp[a.team] ?? 0) + 1;
+    }
+  }
   for (const s of read<any[]>("data/standings-s12.json")) {
+    if (gp[s.team] !== s.played || pf[s.team] - pa[s.team] !== s.scoreDiff || s.won + s.lost + s.tied !== s.played || s.points !== 2 * s.won + s.tied) {
+      throw new Error(`Season 12 standings do not reconcile with league scorecards for ${s.team}`);
+    }
     const data = {
       position: s.position, played: s.played, won: s.won, lost: s.lost, tied: s.tied, scoreDiff: s.scoreDiff,
-      pointsScored: s.pointsScored, pointsConceded: s.pointsConceded, points: s.points, qualification: stageFor(s.position), sourceId: s.source,
+      pointsScored: pf[s.team], pointsConceded: pa[s.team], points: s.points, qualification: stageFor(s.position), sourceId: s.source,
     };
     await prisma.standing.upsert({
       where: { seasonId_teamId: { seasonId: 12, teamId: teamId[s.team] } }, update: data, create: { seasonId: 12, teamId: teamId[s.team], ...data },

@@ -9,7 +9,7 @@ import {
 } from "@/lib/queries";
 import { sections, asFaq } from "@/lib/content";
 import { Prose } from "@/components/Prose";
-import { HeroArt } from "@/components/HeroArt";
+import { Logo } from "@/components/Logo";
 import { InfoBadge, LabelLegend } from "@/components/InfoBadge";
 import { StatCard } from "@/components/Stat";
 import { StandingsTable } from "@/components/StandingsTable";
@@ -91,12 +91,25 @@ export default async function Home() {
               </div>
             </dl>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/teams/" className="btn-primary"><Users className="h-4 w-4" />View Teams</Link>
+              <Link href="/schedule/" className="btn-primary"><CalendarDays className="h-4 w-4" />View Schedule</Link>
+              <Link href="/teams/" className="btn-ghost"><Users className="h-4 w-4" />View Teams</Link>
               <Link href="/points-table/" className="btn-ghost"><ListOrdered className="h-4 w-4" />View Points Table</Link>
               <Link href="/news/" className="btn-ghost"><Newspaper className="h-4 w-4" />Latest News</Link>
             </div>
           </div>
-          <HeroArt className="mx-auto w-full max-w-xl drop-shadow-2xl" />
+          <div className="mx-auto w-full max-w-xl">
+            <div className="flex justify-center drop-shadow-2xl"><Logo height={170} priority={false} /></div>
+            <p className="mt-6 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">The 12 Pro Kabaddi League teams</p>
+            <ul className="mt-3 grid grid-cols-6 gap-2 sm:gap-3">
+              {teams.map((t) => (
+                <li key={t.id}>
+                  <Link href={`/teams/${t.slug}/`} title={t.name} className="block rounded-xl transition hover:-translate-y-0.5 focus-visible:-translate-y-0.5">
+                    <TeamMark team={t} size={64} decorative={false} fluid />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

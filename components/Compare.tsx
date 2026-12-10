@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { teamLogo } from "@/lib/team-assets";
 import { GroupedBars } from "./LazyCharts";
 import { Tabs } from "./Tabs";
 
@@ -48,6 +49,18 @@ export function Compare({ teams, players, teamLabels, playerLabels, seasonIds }:
       {[
         <div key="t" className="space-y-5">
           <div className="grid gap-3 sm:grid-cols-2"><Pick label="Team A" items={teams} value={ta} onChange={setTa} /><Pick label="Team B" items={teams} value={tb} onChange={setTb} /></div>
+          <div className="flex items-center justify-center gap-4 rounded-2xl bg-slate-50 p-4 text-sm font-bold">
+            {[A1, B1].map((t, i) => (
+              <span key={t.slug} className="flex items-center gap-2">
+                {i === 1 && <span className="mr-2 text-slate-400">vs</span>}
+                {teamLogo(t.slug, 48) && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={teamLogo(t.slug, 48)!} width={44} height={44} alt="" className="h-11 w-11 rounded-lg bg-white object-contain p-0.5 ring-1 ring-slate-200" />
+                )}
+                {t.name}
+              </span>
+            ))}
+          </div>
           <GroupedBars title={`${A1.name} vs ${B1.name}: Season 12`} data={teamChart} keys={keys(A1.name, B1.name)} />
           <Table a={A1} b={B1} rows={teamKeys} labels={teamLabels} />
           <p className="text-xs text-slate-500">Season 12 official team statistics (league and playoffs). Bold marks the better figure.</p>

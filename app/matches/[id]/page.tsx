@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!m) return {};
   const t = `${m.homeTeam.name} vs ${m.awayTeam.name}, ${m.name} (PKL Season ${m.seasonId})`;
   return pageMeta({
-    title: `${m.homeTeam.name} vs ${m.awayTeam.name}: PKL ${m.seasonId} ${m.name} Result`,
+    title: [`${m.homeTeam.name} vs ${m.awayTeam.name}: PKL ${m.seasonId} ${m.name} Result`, `${m.homeTeam.name} vs ${m.awayTeam.name}: PKL ${m.seasonId} ${m.name}`].find((t) => t.length <= 60) ?? `${m.homeTeam.name} vs ${m.awayTeam.name}: PKL ${m.seasonId} ${m.name}`,
     description: m.status === "COMPLETED"
       ? `${m.homeTeam.name} ${m.homeScore}–${m.awayScore} ${m.awayTeam.name} on ${fmtDate(m.startsAt)} at ${m.venue?.name}. ${m.tieBreaker ? `Decided by ${m.tieBreaker.toLowerCase()}. ` : ""}Top scorers and match details.`
       : `${m.homeTeam.name} vs ${m.awayTeam.name}, ${m.name} of PKL Season ${m.seasonId}, on ${fmtDate(m.startsAt)}${m.venue ? ` at ${m.venue.name}` : ""}. Official fixture details; the result is added after the match.`,

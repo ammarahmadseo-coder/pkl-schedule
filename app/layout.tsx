@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: SITE.tagline,
   applicationName: SITE.name,
   authors: [{ name: SITE.author, url: `${SITE.url}/author/${SITE.authorSlug}/` }],
-  icons: { icon: "/favicon.svg", apple: "/logo.png" },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/icon-512.png", type: "image/png", sizes: "512x512" }], apple: "/apple-touch-icon.png" },
   formatDetection: { telephone: false },
 };
 

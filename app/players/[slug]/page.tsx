@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const e = p.squadEntries[0];
   const thin = !p.statLeaders.length && !p.performances.length && !p.allTime.length && !p.seasonStats.length;
   return pageMeta({
-    title: `${p.name}${e ? ` (${e.team.name})` : ""}: PKL Stats & Profile`,
+    title: [`${p.name}${e ? ` (${e.team.name})` : ""}: PKL Stats & Profile`, `${p.name}: PKL Stats & Profile`].find((t) => t.length <= 60) ?? `${p.name}: PKL Stats & Profile`,
     description: `${p.name}${e ? `, ${ROLE[e.group].toLowerCase()} (${e.position}) for ${e.team.name} in PKL Season ${e.seasonId}` : ""}. Official Season 12 stats, leaderboard ranks and top-scoring matches.`,
     path: `/players/${p.slug}/`, noindex: thin,
   });

@@ -64,7 +64,7 @@ export function StandingsTable({ rows, compact = false, caption }: { rows: Row[]
         {Object.entries(Q).map(([k, c]) => (
           <span key={k} className="flex items-center gap-1.5"><span aria-hidden className={`h-2.5 w-2.5 rounded-full ${c}`} />{k === "Eliminated" ? "Did not qualify" : k}</span>
         ))}
-        <span>P played · W won · L lost · SD score difference · Pts points (2 for a win)</span>
+        <span>P played · W won · L lost · For/Against points in league matches (regulation time) · SD score difference (For minus Against) · Pts points (2 for a win)</span>
       </div>
     </div>
   );
