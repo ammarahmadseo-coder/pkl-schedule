@@ -6,7 +6,7 @@ excerpt: Patna Pirates have won the most titles and the most matches in PKL hist
 category: pkl-records
 section: BLOG
 publishedAt: 2026-12-10T15:00:00Z
-heroAlt: Most successful PKL teams illustration
+heroAlt: Most successful PKL teams of all time banner with championship trophy
 heroVariant: stats
 teams: ["patna-pirates","dabang-delhi","jaipur-pink-panthers","u-mumba","haryana-steelers","puneri-paltan"]
 faq: [{"q":"Which team has won the most PKL titles?","a":"Patna Pirates, with three titles, won in Seasons 3, 4 and 5."},{"q":"Which PKL teams have never won the title?","a":"Gujarat Giants, Tamil Thalaivas, Telugu Titans and UP Yoddhas. Gujarat Giants have reached two finals, in Seasons 5 and 6."},{"q":"Which PKL team has the best win rate?","a":"Patna Pirates, with 133 wins in 251 matches (53.0%), just ahead of Haryana Steelers (52.8%) and U Mumba (52.7%)."},{"q":"How many teams have won PKL?","a":"Eight different teams won the first 12 seasons."}]

@@ -15,7 +15,7 @@
     "data:normalize": "python3 scripts/data/normalize.py",
     "data:alltime": "python3 scripts/data/build_alltime.py",
     "data:validate": "tsx scripts/validate/data-checks.ts",
-    "assets:build": "python3 scripts/assets/build_assets.py && python3 scripts/assets/build_featured.py"
+    "assets:build": "python3 scripts/assets/build_assets.py && python3 scripts/assets/build_featured.py && python3 scripts/assets/build_supplied.py"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

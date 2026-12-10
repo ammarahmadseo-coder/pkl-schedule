@@ -1,0 +1,109 @@
+{
+  "note": "Owner-supplied illustrations (AI-generated, not photographs). Placed only where they show no invented scores, standings, statistics or real people's likenesses. Built by scripts/assets/build_supplied.py.",
+  "banners": [
+    {
+      "path": "/",
+      "key": "home",
+      "source": "pkl-schedule-2027.webp",
+      "alt": "PKL Schedule 2027 banner with illustrated kabaddi players and Season 13 fixtures and updates headline"
+    },
+    {
+      "path": "/teams/",
+      "key": "teams",
+      "source": "pkl-teams.webp",
+      "alt": "PKL teams banner showing twelve illustrative kabaddi jerseys"
+    },
+    {
+      "path": "/players/",
+      "key": "players",
+      "source": "pkl-players.webp",
+      "alt": "PKL player directory banner with illustrated kabaddi athletes"
+    },
+    {
+      "path": "/auction/",
+      "key": "auction",
+      "source": "pkl-auction-2027.webp",
+      "alt": "PKL auction 2027 banner with bidding paddle, gavel and player updates"
+    },
+    {
+      "path": "/seasons/",
+      "key": "seasons",
+      "source": "pkl-seasons.webp",
+      "alt": "PKL seasons banner with a championship trophy and season timeline illustration"
+    },
+    {
+      "path": "/news/",
+      "key": "news",
+      "source": "pkl-news.webp",
+      "alt": "PKL news banner showing a sports newsroom and kabaddi action"
+    },
+    {
+      "path": "/blog/",
+      "key": "blog",
+      "source": "pkl-blog.webp",
+      "alt": "PKL blog banner with a laptop, analytics and kabaddi history books"
+    },
+    {
+      "path": "/kabaddi-rules/",
+      "key": "kabaddi-rules",
+      "source": "kabaddi-rules.webp",
+      "alt": "Kabaddi rules banner with whistle, rulebook and scoring icons"
+    },
+    {
+      "path": "/kabaddi-positions/",
+      "key": "kabaddi-positions",
+      "source": "kabaddi-positions.webp",
+      "alt": "Kabaddi positions graphic showing raider, corners, covers and all-rounder labels"
+    },
+    {
+      "path": "/kabaddi-match-duration/",
+      "key": "kabaddi-match-duration",
+      "source": "kabaddi-match-duration.webp",
+      "alt": "Kabaddi match duration graphic showing two 20-minute halves and an interval"
+    },
+    {
+      "path": "/kabaddi-terms/",
+      "key": "kabaddi-terms",
+      "source": "kabaddi-terms.webp",
+      "alt": "Kabaddi terms glossary graphic with raid, tackle, bonus and all-out icons"
+    },
+    {
+      "path": "/about-us/",
+      "key": "about-us",
+      "source": "about-pkl-schedule.webp",
+      "alt": "About PKL Schedule banner illustrating independent kabaddi coverage"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "do-or-die-raid-explained",
+      "source": "do-or-die-raid-explained.webp",
+      "alt": "Do-or-die raid in kabaddi explained with illustrative match action"
+    },
+    {
+      "slug": "how-pkl-season-12-playoff-format-works",
+      "source": "how-pkl-season-12-playoff-format-works-variant-02.webp",
+      "alt": "PKL playoff format graphic illustrating play-ins and eliminators"
+    },
+    {
+      "slug": "most-successful-pkl-teams",
+      "source": "most-successful-pkl-teams.webp",
+      "alt": "Most successful PKL teams of all time banner with championship trophy"
+    },
+    {
+      "slug": "pkl-13-auction-date-status",
+      "source": "pkl-13-auction-date-status.webp",
+      "alt": "PKL Season 13 auction date status banner with calendar and auction imagery"
+    },
+    {
+      "slug": "pkl-media-rights-season-13-explained",
+      "source": "pkl-media-rights-season-13-explained.webp",
+      "alt": "PKL Season 13 media rights banner with broadcast cameras and control room"
+    },
+    {
+      "slug": "pkl-season-12-playoffs-recap",
+      "source": "pkl-season-12-playoffs-recap.webp",
+      "alt": "PKL Season 12 playoffs results recap banner with trophy and bracket illustration"
+    }
+  ]
+}

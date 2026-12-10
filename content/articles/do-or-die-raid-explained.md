@@ -6,7 +6,7 @@ excerpt: The do-or-die raid is the most tense moment in a kabaddi match. Here is
 category: kabaddi-explained
 section: BLOG
 publishedAt: 2026-12-10T16:00:00Z
-heroAlt: Do-or-die raid explained illustration
+heroAlt: Do-or-die raid in kabaddi explained with illustrative match action
 heroVariant: rules
 teams: ["patna-pirates","bengaluru-bulls","telugu-titans"]
 faq: [{"q":"What is a do-or-die raid in kabaddi?","a":"When a team has had two empty raids in a row, its next raid is a do-or-die raid. The raider must score at least one point; if the raid ends without a point, the raider is declared out and the opponents get a point."},{"q":"Does an empty raid count as a do-or-die failure?","a":"Yes. On a do-or-die raid, returning without a touch point or bonus point means the raider is out."},{"q":"Who scored the most do-or-die raid points in PKL Season 12?","a":"Ayan Lohchab of Patna Pirates, with 39, followed by Alireza Mirzaian (34) and Bharat Hooda (31), according to official league statistics."},{"q":"Does the bonus point count on a do-or-die raid?","a":"Yes. Any point that makes the raid successful, including a bonus point, saves the raider."}]

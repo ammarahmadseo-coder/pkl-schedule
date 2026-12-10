@@ -14,6 +14,10 @@ import { InfoBadge, LabelLegend } from "@/components/InfoBadge";
 import { StatCard } from "@/components/Stat";
 import { StandingsTable } from "@/components/StandingsTable";
 import { TeamMark } from "@/components/TeamMark";
+import { BannerImage } from "@/components/BannerImage";
+import { bannerFor } from "@/lib/banners";
+
+const homeBanner = bannerFor("/");
 import { Leaderboard } from "@/components/Leaderboard";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -98,7 +102,7 @@ export default async function Home() {
             </div>
           </div>
           <div className="mx-auto w-full max-w-xl">
-            <div className="flex justify-center drop-shadow-2xl"><Logo height={170} priority={false} /></div>
+            {homeBanner ? <BannerImage banner={homeBanner} priority /> : <div className="flex justify-center drop-shadow-2xl"><Logo height={170} priority={false} /></div>}
             <p className="mt-6 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">The 12 Pro Kabaddi League teams</p>
             <ul className="mt-3 grid grid-cols-6 gap-2 sm:gap-3">
               {teams.map((t) => (

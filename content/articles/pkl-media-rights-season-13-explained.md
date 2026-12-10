@@ -6,7 +6,7 @@ excerpt: The Pro Kabaddi League's five-year broadcast deal ended with Season 12.
 category: pkl-news
 section: NEWS
 publishedAt: 2026-12-10T08:00:00Z
-heroAlt: PKL media rights explainer illustration
+heroAlt: PKL Season 13 media rights banner with broadcast cameras and control room
 heroVariant: stats
 faq: [{"q":"Who broadcast PKL Season 12?","a":"Star India (now JioStar), under a media-rights deal covering Seasons 8 to 12."},{"q":"Has PKL announced a broadcaster for Season 13?","a":"No. No new media-rights deal has been announced."},{"q":"How much was the last PKL media-rights deal worth?","a":"Media reports put it at around ₹900–905 crore for five seasons."}]
 sources: [{"name":"Khel Now: PKL media rights to go under the hammer (14 July 2026)","url":"https://khelnow.com/kabaddi/pkl-media-rights-to-go-under-hammer-202607"},{"name":"Khel Now: PKL 13 not in 2026, likely in June–July 2027 window (1 November 2026)","url":"https://khelnow.com/kabaddi/pkl-13-not-in-2026-likely-june-july-2027"},{"name":"Khel Now: Why the start of PKL 13 is being delayed","url":"https://khelnow.com/kabaddi/why-start-of-pkl-13-being-delayed-202609"}]

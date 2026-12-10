@@ -9,6 +9,7 @@ const ogExists = (rel: string) => { try { return fs.existsSync(path.join(OG_DIR,
 export function ogImageFor(p: string): string {
   const seg = p.split("/").filter(Boolean);
   const candidates: string[] = [];
+  if (seg.length === 0) candidates.push("pages/home.jpg");
   if ((seg[0] === "news" || seg[0] === "blog") && seg[1]) candidates.push(`articles/${seg[1]}.jpg`);
   if (seg[0] === "teams" && seg[1]) candidates.push(`teams/${seg[1]}.jpg`);
   if (seg[0] === "players" && seg[1]) candidates.push(`players/${seg[1]}.jpg`);

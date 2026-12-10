@@ -5,6 +5,7 @@ import { asFaq } from "@/lib/content";
 import { abs, fmtDate, SITE } from "@/lib/site";
 import { breadcrumbLd, faqLd, graph } from "@/lib/seo";
 import { Breadcrumbs } from "./Breadcrumbs";
+import { suppliedArticleAlt } from "@/lib/banners";
 import { ArticleThumb } from "./ArticleThumb";
 import { featuredImage } from "@/lib/media";
 import { ArticleCard, articleHref } from "./ArticleCard";
@@ -48,7 +49,10 @@ export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lit
       </div>
       <div className="container-x grid gap-10 py-10 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0">
-          <div className="overflow-hidden rounded-2xl"><ArticleThumb slug={a.slug} title={a.title} alt={a.heroAlt} priority /></div>
+          <figure>
+            <div className="overflow-hidden rounded-2xl"><ArticleThumb slug={a.slug} title={a.title} alt={a.heroAlt} priority /></div>
+            {suppliedArticleAlt(a.slug) && <figcaption className="mt-2 text-xs text-slate-500">Illustration, not a match photograph.</figcaption>}
+          </figure>
           <div className="prose prose-slate prose-lg mt-8 max-w-none prose-headings:font-display prose-headings:font-extrabold prose-headings:text-navy-900 prose-a:text-brand-700 prose-pkl" dangerouslySetInnerHTML={{ __html: html }} />
           {faq.length > 0 && <section className="mt-10" aria-labelledby="faq"><h2 id="faq" className="section-title">Frequently asked questions</h2><div className="mt-4"><Faq items={faq} /></div></section>}
           {sources.length > 0 && (

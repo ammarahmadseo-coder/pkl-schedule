@@ -32,3 +32,71 @@ Date: 10 December 2026. Asset files are rebuilt with `npm run assets:build`.
 ## Articles created later in the admin panel
 
 They use the dynamic `/og/` route (which includes the brand logo) for their featured and social image, until `npm run assets:build` is run again.
+
+## Owner-supplied banner illustrations (10 December 2026)
+
+The owner supplied 81 files: 34 main banners, 26 variants, 17 low-resolution previews, 1 logo, and the alt text in CSV and TXT. Every banner was viewed before use. The supplier's own notes say the banners are AI illustrations, and several contain sample data. An image was placed only where it shows no invented scores, standings, statistics or fixture times, no AI likeness of a real named person, and no invented version of a real event or team crest.
+
+Placement is recorded in `content/supplied-images.json` and built by `scripts/assets/build_supplied.py` (run by `npm run assets:build`):
+- 1200×628 and 720×377 WebP files;
+- the supplier's alt text;
+- the same image as the page's social image.
+
+Article images carry the caption "Illustration, not a match photograph."
+
+**Used: section banners (12).** Each banner appears beside the page heading; on the home page it replaces the large logo.
+
+| Banner | Page |
+|---|---|
+| `pkl-schedule-2027` | Home |
+| `pkl-teams` | /teams/ |
+| `pkl-players` | /players/ |
+| `pkl-auction-2027` | /auction/ |
+| `pkl-seasons` | /seasons/ |
+| `pkl-news` | /news/ |
+| `pkl-blog` | /blog/ |
+| `kabaddi-rules` | /kabaddi-rules/ |
+| `kabaddi-positions` | /kabaddi-positions/ |
+| `kabaddi-match-duration` | /kabaddi-match-duration/ |
+| `kabaddi-terms` | /kabaddi-terms/ |
+| `about-pkl-schedule` | /about-us/ |
+
+**Used: article featured images (6).** These replace the generated graphic for:
+- `do-or-die-raid-explained`
+- `how-pkl-season-12-playoff-format-works` (variant 02; see below)
+- `most-successful-pkl-teams`
+- `pkl-13-auction-date-status`
+- `pkl-media-rights-season-13-explained`
+- `pkl-season-12-playoffs-recap`
+
+**Not used.** These pages keep their generated graphic:
+
+| Image | Reason |
+|---|---|
+| `pkl-match-fixtures-2027` | Invented fixture times |
+| `pkl-live-score` | Sample "LIVE SCORE" 28–24 |
+| `pkl-points-table-season-12` | Invented standings labelled "Season 12 Final Standings" |
+| `pkl-results-season-12` | Invented 38–33 match result |
+| `pkl-statistics` | Invented player rankings and statistics |
+| `pkl-records` | Unverified record counters |
+| `kabaddi-scoring-system` | Sample "LIVE SCORE" 28–24 |
+| `how-to-play-kabaddi` | Court diagram puts the baulk line in one half and the bonus line in the other; each half has both |
+| `ayan-lohchab-…`, `pardeep-narwal-…`, `pawan-sehrawat-…`, `gujarat-giants-randhir-singh-sehrawat-…`, `top-10-defenders-…` and all their variants | AI likenesses of real named people, which readers could take as photographs. The Ayan Lohchab image also shows the wrong team's kit |
+| `dabang-delhi-win-…`, `dabang-delhi-season-12-analysis` and all their variants | Photo-style images of a real event (the Season 12 trophy win) that did not happen as shown |
+| `bengal-warriorz` | Redrawn team crest and kit on AI players |
+| `most-successful-pkl-teams` variants 02–03 | Redrawn versions of all 12 team crests |
+| `how-pkl-season-12-playoff-format-works` main image and variants 03–04 | Show a semi-final stage, or leave out the Mini-Qualifier and Qualifiers. Season 12 had no semi-finals. Variant 02 (Play-ins → Eliminators → Final, with no stage details) is used instead |
+| `pkl-season-12-playoffs-recap` variant 02 | Shows a semi-final |
+| `previews/`, `branding/pkl-schedule-logo.webp` | Low-resolution previews; the logo is already integrated |
+
+If corrected versions are supplied (real data, no likenesses), add them to `content/supplied-images.json` and run `npm run assets:build`.
+
+**Checks after placement:**
+- Playwright: 15 pages at 1440 px and on iPhone 13. Every banner and featured image loads at the correct size, with alt text and no horizontal overflow. The same checks pass on the hosting package served by Apache.
+- Lighthouse mobile:
+
+  | Page | Performance | Accessibility, Best Practices, SEO | LCP |
+  |---|---|---|---|
+  | Home (two runs) | 95 and 88 | 100 | 2.8 s and 3.3 s |
+  | /teams/ | 92 | 100 | 3.2 s |
+  | /kabaddi-rules/ | 96 | 100 | 2.7 s |

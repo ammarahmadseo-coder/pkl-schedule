@@ -6,7 +6,7 @@ excerpt: A mid-October 2026 auction window was reported in August, but it came a
 category: auction-news
 section: NEWS
 publishedAt: 2026-12-10T07:30:00Z
-heroAlt: PKL 13 auction status illustration
+heroAlt: PKL Season 13 auction date status banner with calendar and auction imagery
 heroVariant: calendar
 teams: ["telugu-titans","tamil-thalaivas","dabang-delhi"]
 faq: [{"q":"When is the PKL 13 auction?","a":"No date has been announced."},{"q":"Was the PKL 13 auction held in October 2026?","a":"No. A window of 18–25 October 2026 was reported by Khel Now in August, but no auction was held."}]

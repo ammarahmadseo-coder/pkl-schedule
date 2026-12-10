@@ -6,7 +6,7 @@ excerpt: Nine playoff matches in seven days at Thyagaraj Indoor Stadium decided 
 category: match-reports
 section: NEWS
 publishedAt: 2026-12-10T05:30:00Z
-heroAlt: Season 12 playoffs recap illustration
+heroAlt: PKL Season 12 playoffs results recap banner with trophy and bracket illustration
 heroVariant: court
 teams: ["dabang-delhi","puneri-paltan","patna-pirates","telugu-titans","bengaluru-bulls","jaipur-pink-panthers","haryana-steelers","u-mumba"]
 faq: [{"q":"How many teams made the PKL Season 12 playoffs?","a":"Eight. Positions 1–2 went to Qualifier 1, 3–4 to the Mini-Qualifier and 5–8 to the Play-ins."},{"q":"How far did Patna Pirates go in Season 12?","a":"They won three knockout matches from seventh place (Play-in 2, Eliminator 1 and Eliminator 2) before losing Eliminator 3 to Telugu Titans."}]

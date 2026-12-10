@@ -6,7 +6,7 @@ excerpt: Season 12 expanded the PKL playoffs to eight teams with Play-ins, a Min
 category: kabaddi-rules
 section: BLOG
 publishedAt: 2026-12-10T11:00:00Z
-heroAlt: PKL playoff format diagram illustration
+heroAlt: PKL playoff format graphic illustrating play-ins and eliminators
 heroVariant: court
 faq: [{"q":"How many teams qualify for the PKL playoffs?","a":"Eight teams qualified in Season 12. Seasons 7 to 11 used a six-team playoff."},{"q":"What is the PKL Play-in?","a":"In Season 12, teams finishing 5th to 8th played two Play-in matches. The winners moved on to the Eliminators."},{"q":"What advantage do the top two teams get?","a":"They play Qualifier 1. The winner goes straight to the final and the loser gets a second chance in Qualifier 2."}]
 sources: [{"name":"Pro Kabaddi League: Schedule, fixtures and results","url":"https://www.prokabaddi.com/schedule-fixtures-results"},{"name":"Pro Kabaddi League: Standings","url":"https://www.prokabaddi.com/standings"}]
