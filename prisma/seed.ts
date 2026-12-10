@@ -321,7 +321,8 @@ async function main() {
   // ---------- admin ----------
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD !== "change-me") {
     const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12);
-    await prisma.adminUser.upsert({ where: { email: process.env.ADMIN_EMAIL }, update: {}, create: { email: process.env.ADMIN_EMAIL, passwordHash: hash, role: "ADMIN" } });
+    const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
+    await prisma.adminUser.upsert({ where: { email }, update: {}, create: { email, passwordHash: hash, role: "ADMIN" } });
     count("adminUsers");
   } else log.warnings.push("ADMIN_EMAIL/ADMIN_PASSWORD not set: no admin account created");
 

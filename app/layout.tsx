@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter/wght.css";
-import "@fontsource-variable/manrope/wght.css";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SITE } from "@/lib/site";
 
+// Self-hosted variable fonts (Latin subset). next/font preloads them and adds size-matched fallbacks.
+const inter = localFont({ src: "./fonts/inter-latin.woff2", weight: "100 900", display: "swap", variable: "--font-inter" });
+const manrope = localFont({ src: "./fonts/manrope-latin.woff2", weight: "200 800", display: "swap", variable: "--font-manrope" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -24,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const ga = process.env.NEXT_PUBLIC_GA_ID;
   const clarity = process.env.NEXT_PUBLIC_CLARITY_ID;
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={`${inter.variable} ${manrope.variable}`}>
       <body>
         <Header />
         <main id="main">{children}</main>

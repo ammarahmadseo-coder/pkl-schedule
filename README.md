@@ -9,7 +9,7 @@ PKL Schedule is not the official Pro Kabaddi League website and is not affiliate
 | Layer | Choice |
 |---|---|
 | Framework | Next.js 15 (App Router), React 19, TypeScript 5.9 |
-| Styling | Tailwind CSS v4 with the typography plugin; self-hosted Inter and Manrope variable fonts |
+| Styling | Tailwind CSS v4 with the typography plugin; self-hosted Inter and Manrope variable fonts via `next/font/local` |
 | Database | PostgreSQL (Supabase in production) through Prisma 6 |
 | Charts | Recharts, lazy-loaded on the client only |
 | Auth (admin) | Signed HS256 session cookie (`jose`), bcrypt password hashes |
