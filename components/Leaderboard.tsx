@@ -18,7 +18,7 @@ export function Leaderboard({ title, rows, unit, href, headingLevel = 3 }: { tit
       <ol>
         {rows.map((r) => (
           <li key={`${r.rank}-${r.player?.slug ?? r.team?.slug}`} className="flex items-center gap-3 border-b border-slate-50 px-4 py-2.5 last:border-0">
-            <span className={`w-5 text-sm font-bold ${r.rank === 1 ? "text-brand-600" : "text-slate-400"}`}>{r.rank}</span>
+            <span className={`w-5 text-sm font-bold ${r.rank === 1 ? "text-brand-600" : "text-slate-500"}`}>{r.rank}</span>
             {r.team && <TeamMark team={r.team} size={26} />}
             <span className="min-w-0 flex-1">
               {r.player ? (
@@ -26,11 +26,11 @@ export function Leaderboard({ title, rows, unit, href, headingLevel = 3 }: { tit
               ) : r.team ? (
                 <Link href={`/teams/${r.team.slug}/`} className="block truncate text-sm font-semibold hover:text-brand-700">{r.team.name}</Link>
               ) : null}
-              {r.player && r.team && <span className="block truncate text-xs text-slate-500">{r.team.name}{r.matches ? ` · ${r.matches} matches` : ""}</span>}
+              {r.player && r.team && <span className="block truncate text-[13px] text-slate-600">{r.team.name}{r.matches ? ` · ${r.matches} matches` : ""}</span>}
             </span>
             <span className="text-right">
               <span className="block font-display text-base font-extrabold tabular">{Number.isInteger(r.value) ? r.value : r.value.toFixed(2)}</span>
-              <span className="block text-[10px] uppercase tracking-wide text-slate-500">{unit}</span>
+              <span className="block text-xs uppercase tracking-wide text-slate-500">{unit}</span>
             </span>
           </li>
         ))}

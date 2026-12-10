@@ -18,7 +18,7 @@ export default function LiveScoresPage() {
         intro="Live scores appear here only while a Pro Kabaddi League match is actually being played." />
       <div className="container-x py-10">
         <div className="card mx-auto max-w-2xl p-8 text-center">
-          <RadioTower className="mx-auto h-10 w-10 text-slate-400" aria-hidden />
+          <RadioTower className="mx-auto h-10 w-10 text-slate-500" aria-hidden />
           <h2 className="mt-4 text-2xl font-extrabold">No live PKL match right now</h2>
           <p className="mt-2 text-slate-600">Season 12 ended on 31 October 2025, and Season 13 has not started. Its dates have not been officially announced.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">

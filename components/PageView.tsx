@@ -22,7 +22,7 @@ export function PageView({ page, crumbs, intro, children, schemaType }: { page: 
           <div className="prose prose-slate prose-lg max-w-none prose-headings:font-display prose-headings:font-extrabold prose-headings:text-navy-900 prose-a:text-brand-700 prose-pkl" dangerouslySetInnerHTML={{ __html: html }} />
           {children}
           {faq.length > 0 && <section className="mt-10" aria-labelledby="faq"><h2 id="faq" className="section-title">Frequently asked questions</h2><div className="mt-4"><Faq items={faq} /></div></section>}
-          <p className="mt-10 border-t border-slate-200 pt-4 text-sm text-slate-500">Written by <Link className="link" href="/author/vikas-sharma/">Vikas Sharma</Link> · Last updated <time dateTime={page.updatedAt.toISOString()}>{fmtDate(page.updatedAt, { day: "numeric", month: "long", year: "numeric" })}</time></p>
+          <p className="mt-10 border-t border-slate-200 pt-4 text-sm text-slate-600">Written by <Link className="link" href="/author/vikas-sharma/">Vikas Sharma</Link> · Last updated <time dateTime={page.updatedAt.toISOString()}>{fmtDate(page.updatedAt, { day: "numeric", month: "long", year: "numeric" })}</time></p>
         </article>
         {h2.length > 2 && (
           <nav aria-label="On this page" className="card h-fit p-4 text-sm lg:sticky lg:top-24">

@@ -62,3 +62,27 @@ Still open from the audit (needs research time or owner input): Season 1–11 ma
 - Home page at 1280 and 1920 px: hero buttons in a 2x2 grid, long text in two columns, champion card and history table no longer stretched, team introductions as a 2-column grid with logos, season history in three columns, points system column sticky.
 - Team logos now appear before team names on the home page, records, seasons, season pages, team pages (other teams, key facts), player pages (team, PKL teams, career table, top matches) and the compare table headers.
 - Lighthouse mobile, home: performance 85, accessibility 100, best practices 96 (only the sandbox-blocked GTM request), SEO 100.
+
+## Update: light theme, AdSense pages, Hindi blogs (10 Dec 2026)
+
+Changes
+- White background with near-black text sitewide (header, page headers, hero, footer). Footer column headings carry icons.
+- Tables: 15px text, bold header row, zebra rows. On phones the points table shows short team names and hides For/Against and Qualification so Pts stays visible.
+- Visible "Source" boxes and source lists removed (`SourceNote` renders nothing). Media reports are still attributed in the article text. Sources are recorded internally (see fact-checking policy, section 5).
+- Trust pages rewritten in depth: About, Contact, Privacy (AdSense/cookie disclosures), Terms, Disclaimer. New: Cookie Policy, DMCA, Advertise, Affiliate Disclosure. All linked in the footer "Legal" column and included in the sitemap.
+- Editorial policy: added research method, Hindi content, images/logos and advertising sections.
+- New article: "Why Is PKL Season 13 Delayed?" (news).
+- 10 new Hindi articles (`lang="hi"`, `inLanguage: hi-IN`), each with FAQ and internal links. Facts come from the database or existing verified pages.
+- Placeholder Season 13 schedule table (all TBA, labelled "Layout only", no SportsEvent schema) on the home page and on /schedule/ while no Season 13 fixtures exist.
+- Featured and OG images for the 11 new articles. The image script now renders mixed Hindi/English titles using the bundled Noto fonts (OFL).
+
+Checks run
+- `npx tsc --noEmit` passed. `npm run data:validate` 15/15. `npm run build` 574/574 pages.
+- Seed: 32 articles, 26 pages.
+- Static package: 568 pages, link check 0 broken targets.
+- Apache test copy (port 8088): E2E and banner scripts ran. Page status checks 200, 404 page OK, no mobile overflow. The contact form returns 422 on the static copy, which is expected because it has no server.
+- Mobile and desktop screenshots checked for the Hindi article, the placeholder schedule and the delay article.
+- Lighthouse was not re-run this round.
+
+Owner actions
+- After AdSense approval: add `ads.txt` with your publisher ID, and turn on Google's consent message for EEA/UK users in AdSense (Privacy & messaging).

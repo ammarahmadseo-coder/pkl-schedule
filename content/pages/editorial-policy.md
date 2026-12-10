@@ -13,7 +13,11 @@ This policy explains how PKL Schedule decides what to publish and how we present
 
 ## Sources
 
-We prefer primary sources: the league's official standings, fixtures, statistics and team pages, and official statements from the league and franchises. When we use a media report, we name the outlet and link to it. We do not use anonymous social media posts as the sole source for any claim.
+We prefer primary sources: the league's official standings, fixtures, statistics and team pages, and official statements from the league and franchises. When we use a media report, we name the outlet in the text and label the claim as reported. We do not use anonymous social media posts as the sole source for any claim.
+
+## How we research a story
+
+Before we write a guide or explainer, we read the official data and the leading coverage of the topic, including the pages that already rank in search. We look for what readers still need: missing context, out-of-date numbers or unanswered questions. We then write our own text from the official data. We never copy another publication's wording, and where outlets disagree on a number, we use the official figure and say so.
 
 ## Labels for unconfirmed information
 
@@ -38,6 +42,18 @@ A reported date is never shown as a confirmed date. We do not publish projected 
 ## Independence
 
 PKL Schedule is independent and is not affiliated with the league or any team. No team, sponsor or advertiser reviews our content before publication. If we ever publish sponsored content, it will be clearly labelled.
+
+## Hindi content
+
+Hindi articles follow the same rules as English ones: the same sources, the same labels and the same corrections process. Numbers in Hindi and English versions of a topic always match.
+
+## Images and logos
+
+Team logos are used only to identify teams. We do not use the official league logo or player photographs without permission. Illustrations are labelled as illustrations, not match photographs.
+
+## Advertising
+
+Advertising is kept separate from editorial content. Advertisers cannot buy coverage, change our data or see articles before publication. See our [advertising policy](/advertise/) and [affiliate disclosure](/affiliate-disclosure/).
 
 ## Automation
 

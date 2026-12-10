@@ -31,7 +31,7 @@ Information that has not been announced officially is labelled **Reported** (wit
 
 ## 5. Name the sources
 
-Data pages show their sources at the bottom. Articles list their sources at the end.
+We record the source and the date it was checked for every data record and article. Reports from media outlets are always attributed in the text, for example "Khel Now reported". If you want to know where a particular number comes from, ask us through the [contact form](/contact-us/) and we will tell you.
 
 ## 6. Fix mistakes quickly
 

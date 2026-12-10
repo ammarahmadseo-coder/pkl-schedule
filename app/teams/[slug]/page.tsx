@@ -123,7 +123,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
             {squad.map((s) => (
               <tr key={s.id}>
                 <td className="text-slate-500">{s.jersey ?? "—"}</td>
-                <td><Link href={`/players/${s.player.slug}/`} className="font-semibold hover:text-brand-700">{s.player.name}</Link>{s.isCaptain && <span className="ml-2 inline-flex items-center gap-1 rounded bg-brand-50 px-1.5 py-0.5 text-[11px] font-bold text-brand-700"><Crown className="h-3 w-3" />Captain</span>}</td>
+                <td><Link href={`/players/${s.player.slug}/`} className="font-semibold hover:text-brand-700">{s.player.name}</Link>{s.isCaptain && <span className="ml-2 inline-flex items-center gap-1 rounded bg-brand-50 px-1.5 py-0.5 text-xs font-bold text-brand-700"><Crown className="h-3 w-3" />Captain</span>}</td>
                 <td>{GROUP_LABEL[s.group]}</td>
                 <td className="text-slate-600">{s.position}</td>
                 <td className="text-slate-600">{s.player.nationality ?? "—"}</td>
@@ -132,16 +132,16 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
           </tbody>
         </table>
       </div>
-      <p className="border-t border-slate-100 px-4 py-3 text-xs text-slate-500">{squad.length} players in the official Season 12 squad. Contract status for Season 13 is not public; players appear here only for the season they are officially listed.</p>
+      <p className="border-t border-slate-100 px-4 py-3 text-[13px] text-slate-600">{squad.length} players in the official Season 12 squad. Contract status for Season 13 is not public; players appear here only for the season they are officially listed.</p>
     </div>
   );
   const KeyPlayers = ({ r, season }: { r: typeof s11; season: number }) => r ? (
     <div className="card p-5">
       <p className="text-sm text-slate-600">Full Season {season} squad lists have not been imported yet. These are the team&apos;s official Season {season} leaders.</p>
       <ul className="mt-3 grid gap-3 sm:grid-cols-3">
-        <li className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Top raider</p><p className="font-bold">{r.topRaider}</p><p className="text-xs">{r.topRaiderPoints} raid points</p></li>
-        <li className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Top defender</p><p className="font-bold">{r.topDefender}</p><p className="text-xs">{r.topDefenderPoints} tackle points</p></li>
-        <li className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Top all-rounder</p><p className="font-bold">{r.topAllRounder ?? "—"}</p><p className="text-xs">{r.topAllRounderPoints ?? "—"} points</p></li>
+        <li className="rounded-xl bg-slate-50 p-3"><p className="text-[13px] text-slate-600">Top raider</p><p className="font-bold">{r.topRaider}</p><p className="text-xs">{r.topRaiderPoints} raid points</p></li>
+        <li className="rounded-xl bg-slate-50 p-3"><p className="text-[13px] text-slate-600">Top defender</p><p className="font-bold">{r.topDefender}</p><p className="text-xs">{r.topDefenderPoints} tackle points</p></li>
+        <li className="rounded-xl bg-slate-50 p-3"><p className="text-[13px] text-slate-600">Top all-rounder</p><p className="font-bold">{r.topAllRounder ?? "—"}</p><p className="text-xs">{r.topAllRounderPoints ?? "—"} points</p></li>
       </ul>
       <p className="mt-3 text-sm">Record: {r.wins} wins, {r.losses} losses, {r.draws} ties in {r.matches} matches (score difference {signed(r.scoreDiff)}).</p>
     </div>
@@ -177,8 +177,8 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
                     ["Titles", titles.length ? `${titles.length} (Season ${titles.map((t) => t.id).join(", Season ")})` : "0"],
                     ["Previous season", "Season 12 (2025)"], ["Previous league position", `${ord(st.position)} of 12`], ["Previous season wins (league)", String(st.won)],
                     ["Previous season losses (league)", String(st.lost)], ["Previous season points", String(st.points)], ["Season 12 outcome", finalFinish],
-                  ].map(([k, v]) => <tr key={String(k)}><th scope="row" className="w-1/2 !normal-case !tracking-normal !text-sm !font-medium !text-slate-600">{k}</th><td className="font-semibold">{v}</td></tr>)}
-                  <tr><th scope="row" className="!normal-case !tracking-normal !text-sm !font-medium !text-slate-600">Season 13 status</th><td className="font-semibold">Awaiting official confirmation <InfoBadge label="CONFIRMED" /></td></tr>
+                  ].map(([k, v]) => <tr key={String(k)}><th scope="row" className="w-1/2 !normal-case !tracking-normal !text-sm !font-medium !text-slate-800">{k}</th><td className="font-semibold">{v}</td></tr>)}
+                  <tr><th scope="row" className="!normal-case !tracking-normal !text-sm !font-medium !text-slate-800">Season 13 status</th><td className="font-semibold">Awaiting official confirmation <InfoBadge label="CONFIRMED" /></td></tr>
                 </tbody>
               </table>
             </div>
@@ -229,10 +229,10 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
                 ["Successful tackles", stat("team-successful-tackles")?.value], ["All-outs inflicted", stat("team-all-outs-inflicted")?.value], ["All-outs conceded", stat("team-all-outs-conceded")?.value],
                 ["Super Tackles", stat("team-super-tackles")?.value], ["League position", ord(st.position)],
               ].map(([k, v]) => (
-                <div key={k as string} className="card p-3"><p className="text-xs text-slate-500">{k}</p><p className="font-display text-xl font-extrabold tabular">{v ?? "—"}</p></div>
+                <div key={k as string} className="card p-3"><p className="text-[13px] text-slate-600">{k}</p><p className="font-display text-xl font-extrabold tabular">{v ?? "—"}</p></div>
               ))}
             </div>
-            <p className="mt-2 text-xs text-slate-500">Includes playoff matches, as published in the official team statistics.</p>
+            <p className="mt-2 text-[13px] text-slate-600">Includes playoff matches, as published in the official team statistics.</p>
 
             <h3 className="mt-8 text-lg font-extrabold">Season-by-season record</h3>
             <div className="mt-3 grid gap-6 xl:grid-cols-[1.3fr_1fr]">
@@ -247,7 +247,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
                         const out = sea.championId === team.id ? "Champions" : sea.runnerUpId === team.id ? "Runners-up" : "";
                         return (
                           <tr key={x.id}>
-                            <td><Link href={`/seasons/season-${x.seasonId}/`} className="font-semibold hover:text-brand-700">S{x.seasonId}</Link> <span className="text-xs text-slate-500">{sea.year}</span></td>
+                            <td><Link href={`/seasons/season-${x.seasonId}/`} className="font-semibold hover:text-brand-700">S{x.seasonId}</Link> <span className="text-[13px] text-slate-600">{sea.year}</span></td>
                             <td className="text-right">{x.matches}</td><td className="text-right">{x.wins}</td><td className="text-right">{x.losses}</td><td className="text-right">{x.draws}</td>
                             <td className={`text-right ${x.scoreDiff >= 0 ? "text-emerald-700" : "text-rose-700"}`}>{signed(x.scoreDiff)}</td>
                             <td>{out && <span className={`rounded px-1.5 py-0.5 text-xs font-bold ${out === "Champions" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-700"}`}>{out}</span>}</td>
@@ -278,7 +278,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
               <p><strong>Key players:</strong> {s12?.topRaider} led the raiding with {s12?.topRaiderPoints} raid points and {s12?.topDefender} led the defence with {s12?.topDefenderPoints} tackle points{s12?.topAllRounder ? `, while ${s12.topAllRounder} was the leading all-rounder (${s12.topAllRounderPoints} points)` : ""}.</p>
               <p><strong>Playoffs:</strong> {playoffs.length ? playoffs.map((r) => `${r.m.name}: ${r.won ? "beat" : "lost to"} ${r.opp.name} ${r.us}–${r.them}${r.m.tieBreaker ? ` (decided by ${r.m.tieBreaker.toLowerCase()})` : ""}`).join("; ") + "." : "did not qualify (only the top eight reached the playoffs)."} Final outcome: <strong>{finalFinish}</strong>.</p>
             </div>
-            <p className="mt-3 text-xs text-slate-500">Player totals in this section come from the official team profile. The league&apos;s statistics table sometimes differs by a few points; leaderboards on this site use the statistics table.</p>
+            <p className="mt-3 text-[13px] text-slate-600">Player totals in this section come from the official team profile. The league&apos;s statistics table sometimes differs by a few points; leaderboards on this site use the statistics table.</p>
           </section>
 
           {/* H */}
@@ -287,7 +287,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
             <Tabs labels={["Season 12 results", "Season 13 fixtures"]}>
               {[
                 <div key="12" className="grid gap-3 md:grid-cols-2">{matches.map((m) => <MatchCard key={m.id} m={m} perspective={team.id} />)}</div>,
-                <div key="13" className="card flex items-start gap-3 border-dashed p-6"><CalendarClock className="h-6 w-6 shrink-0 text-slate-400" /><div><p className="font-bold">No Season 13 fixtures yet</p><p className="mt-1 text-sm text-slate-600">The league has not released the Season 13 schedule. {team.name}&apos;s fixtures will appear here once they are official.</p></div></div>,
+                <div key="13" className="card flex items-start gap-3 border-dashed p-6"><CalendarClock className="h-6 w-6 shrink-0 text-slate-500" /><div><p className="font-bold">No Season 13 fixtures yet</p><p className="mt-1 text-sm text-slate-600">The league has not released the Season 13 schedule. {team.name}&apos;s fixtures will appear here once they are official.</p></div></div>,
               ]}
             </Tabs>
           </section>

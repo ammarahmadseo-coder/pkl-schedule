@@ -71,7 +71,10 @@ export const FOOTER_LINKS = {
     ["/about-us/", "About us"], ["/author/vikas-sharma/", "Vikas Sharma"], ["/editorial-policy/", "Editorial policy"],
     ["/fact-checking-policy/", "Fact-checking"], ["/corrections-policy/", "Corrections"], ["/contact-us/", "Contact"],
   ],
-  "Legal": [["/privacy-policy/", "Privacy policy"], ["/terms-and-conditions/", "Terms"], ["/disclaimer/", "Disclaimer"]],
+  "Legal": [
+    ["/privacy-policy/", "Privacy policy"], ["/cookie-policy/", "Cookie policy"], ["/terms-and-conditions/", "Terms"],
+    ["/disclaimer/", "Disclaimer"], ["/dmca/", "DMCA & copyright"], ["/advertise/", "Advertise"], ["/affiliate-disclosure/", "Affiliate disclosure"],
+  ],
 } as const;
 
 export const fmtDate = (d: Date | string | null | undefined, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) =>

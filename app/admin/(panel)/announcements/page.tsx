@@ -10,7 +10,7 @@ export default async function Announcements({ searchParams }: { searchParams: Pr
       <div>
         <h1 className="text-2xl font-extrabold">Season 13 tracker updates</h1>
         <div className="card mt-4 overflow-hidden"><div className="table-scroll">
-          <table className="data-table text-sm">
+          <table className="data-table">
             <thead><tr><th>Date</th><th>Title</th><th>Label</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>{rows.map((a) => (
               <tr key={a.id}>

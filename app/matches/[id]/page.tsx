@@ -111,7 +111,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
                 </div>
               ))}
             </div>
-            <p className="mt-2 text-xs text-slate-500">The official match centre lists the leading performers for each team, not the full box score.</p>
+            <p className="mt-2 text-[13px] text-slate-600">The official match centre lists the leading performers for each team, not the full box score.</p>
           </section>
         )}
         <SourceNote sources={[{ name: m.source.name, url: m.source.url }]} />

@@ -148,7 +148,7 @@ async function BestTeams() {
             <tbody>{byPct.map((x, i) => <tr key={x.id}><td className="text-slate-500">{i + 1}</td><td><TeamLink team={x.team} /></td><td>S{x.seasonId}</td><td className="text-right tabular">{x.wins}–{x.losses}–{x.draws}</td><td className="text-right font-bold">{(x.pct * 100).toFixed(1)}</td><td className="text-right">{signed(x.scoreDiff)}</td><td>{outcome(x.teamId, x.seasonId)}</td></tr>)}</tbody>
           </table>
         </div></div>
-        <p className="mt-2 text-xs text-slate-500">Win rate counts every match the team played that season, including playoffs. Ties count as matches not won.</p>
+        <p className="mt-2 text-[13px] text-slate-600">Win rate counts every match the team played that season, including playoffs. Ties count as matches not won.</p>
         <h2 className="section-title mt-12">Biggest season score difference</h2>
         <div className="card mt-4 overflow-hidden"><div className="table-scroll">
           <table className="data-table min-w-[480px]">

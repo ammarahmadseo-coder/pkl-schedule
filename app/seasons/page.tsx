@@ -35,8 +35,8 @@ export default async function SeasonsPage() {
               <p className="mt-2 text-xl font-extrabold">{s.champion && <TeamName name={s.champion.name} slug={s.champion.slug} link={false} size={28} />}</p>
               <p className="text-sm text-slate-600">beat {s.runnerUp && <TeamName name={s.runnerUp.name} slug={s.runnerUp.slug} link={false} size={18} />} <span className="font-semibold tabular">{s.finalScore}</span></p>
               <dl className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-sm">
-                <div><dt className="text-xs text-slate-500">Top raider</dt><dd className="font-semibold">{s.topRaider}</dd></div>
-                <div><dt className="text-xs text-slate-500">Top defender</dt><dd className="font-semibold">{s.topDefender}</dd></div>
+                <div><dt className="text-[13px] text-slate-600">Top raider</dt><dd className="font-semibold">{s.topRaider}</dd></div>
+                <div><dt className="text-[13px] text-slate-600">Top defender</dt><dd className="font-semibold">{s.topDefender}</dd></div>
               </dl>
             </Link>
           ))}

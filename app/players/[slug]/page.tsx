@@ -85,13 +85,13 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {uniq.map((l) => (
                   <Link key={l.id} href={`/stats/${l.category}/`} className="card card-hover p-3">
-                    <p className="text-xs text-slate-500 first-letter:uppercase">{STAT[l.category].label.replace(/^(Most|Best|Top) /, "")}</p>
+                    <p className="text-[13px] text-slate-600 first-letter:uppercase">{STAT[l.category].label.replace(/^(Most|Best|Top) /, "")}</p>
                     <p className="font-display text-2xl font-extrabold tabular">{fmtVal(l.value)}</p>
                     <p className="text-xs text-brand-700">Rank {l.rank} in Season 12</p>
                   </Link>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-slate-500">Shown only where the player is in the official top 20 for that statistic.</p>
+              <p className="mt-2 text-[13px] text-slate-600">Shown only where the player is in the official top 20 for that statistic.</p>
             </section>
           )}
 
@@ -158,7 +158,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
         </article>
         <aside className="space-y-4">
           <div className="card overflow-hidden">
-            <table className="data-table text-sm">
+            <table className="data-table">
               <caption className="border-b border-slate-100 px-4 py-3 text-left font-extrabold">Profile</caption>
               <tbody>
                 <tr><th scope="row">Name</th><td>{p.fullName && p.fullName !== p.name ? p.fullName : p.name}</td></tr>

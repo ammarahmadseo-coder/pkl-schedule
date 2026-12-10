@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-10T21:59:43.369Z",
+  "ranAt": "2026-12-10T22:53:31.774Z",
   "verifiedOn": "2026-12-10T00:00:00.000Z",
   "imported": {
     "sources": 27,
@@ -22,8 +22,8 @@
     "announcements": 10,
     "seasonFacts": 12,
     "categories": 15,
-    "articles": 21,
-    "pages": 22,
+    "articles": 32,
+    "pages": 26,
     "adminUsers": 1
   },
   "warnings": [],

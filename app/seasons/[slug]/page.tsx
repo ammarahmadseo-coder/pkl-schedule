@@ -61,7 +61,7 @@ async function PastSeason({ id }: { id: number }) {
       <div className="container-x py-10">
         <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {[["Champion", s.champion ? <TeamName key="c" name={s.champion.name} slug={s.champion.slug} /> : null], ["Runner-up", s.runnerUp ? <TeamName key="r" name={s.runnerUp.name} slug={s.runnerUp.slug} /> : null], ["Final score", s.finalScore], ["Final venue", s.finalVenue], ["Top raider", s.topRaider], ["Top defender", s.topDefender], ["Most total points", s.mostTotalPoints], ["Teams", String(s.teamsCount)]].map(([k, v]) => (
-            <div key={String(k)} className="card p-4"><dt className="text-xs text-slate-500">{k}</dt><dd className="mt-1 font-bold">{v ?? "—"}</dd></div>
+            <div key={String(k)} className="card p-4"><dt className="text-[13px] text-slate-600">{k}</dt><dd className="mt-1 font-bold">{v ?? "—"}</dd></div>
           ))}
         </dl>
         <div className="prose prose-slate mt-8 max-w-none"><h2>Format</h2><p>{s.format}</p></div>
@@ -89,13 +89,13 @@ async function PastSeason({ id }: { id: number }) {
               {rows.map((r) => (
                 <tr key={r.id}>
                   <td><TeamLink team={r.team} /></td><td className="text-right">{r.matches}</td><td className="text-right font-bold">{r.wins}</td><td className="text-right">{r.losses}</td><td className="text-right">{r.draws}</td>
-                  <td className="text-right">{signed(r.scoreDiff)}</td><td>{r.topRaider} <span className="text-xs text-slate-500">({r.topRaiderPoints})</span></td><td>{r.topDefender} <span className="text-xs text-slate-500">({r.topDefenderPoints})</span></td>
+                  <td className="text-right">{signed(r.scoreDiff)}</td><td>{r.topRaider} <span className="text-[13px] text-slate-600">({r.topRaiderPoints})</span></td><td>{r.topDefender} <span className="text-[13px] text-slate-600">({r.topDefenderPoints})</span></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div></div>
-        <p className="mt-2 text-xs text-slate-500">Includes playoff matches. Sorted by wins, then score difference; this is not the official league table order.</p>
+        <p className="mt-2 text-[13px] text-slate-600">Includes playoff matches. Sorted by wins, then score difference; this is not the official league table order.</p>
         <SourceNote sources={[{ name: "PKL official team profiles", url: "https://www.prokabaddi.com/teams" }, { name: "Wikipedia: Pro Kabaddi League", url: "https://en.wikipedia.org/wiki/Pro_Kabaddi_League" }]} />
 
         <nav aria-label="Other seasons" className="mt-10 flex flex-wrap justify-between gap-3">
@@ -125,7 +125,7 @@ async function Season13() {
         crumbs={[{ name: "Home", path: "/" }, { name: "Seasons", path: "/seasons/" }, { name: "Season 13", path: "/seasons/season-13/" }]}
         intro="PKL Season 13 is expected in June–July 2027, based on media reports. The league has not confirmed a start date, auction date or schedule." />
       <div className="container-x py-10">
-        <div className="card flex flex-wrap items-center gap-4 p-4"><LabelLegend />{updated && <span className="ml-auto text-sm text-slate-500">Last update: {fmtDate(updated)}</span>}</div>
+        <div className="card flex flex-wrap items-center gap-4 p-4"><LabelLegend />{updated && <span className="ml-auto text-sm text-slate-600">Last update: {fmtDate(updated)}</span>}</div>
 
         <h2 className="section-title mt-10">Season 13 status at a glance</h2>
         <div className="card mt-4 overflow-hidden"><div className="table-scroll">
@@ -133,7 +133,7 @@ async function Season13() {
             <caption className="sr-only">PKL Season 13 status</caption>
             <thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Label</th><th scope="col">Note</th></tr></thead>
             <tbody>{facts.map((f) => (
-              <tr key={f.key}><th scope="row" className="!normal-case !tracking-normal !text-sm !text-navy-900">{f.label}</th><td className="font-semibold">{f.value}</td><td><InfoBadge label={f.infoLabel} /></td><td className="text-sm text-slate-600">{f.note}{f.sourceUrl && <> <a className="link" href={f.sourceUrl} rel="noopener" target="_blank">Source</a></>}</td></tr>
+              <tr key={f.key}><th scope="row" className="!normal-case !tracking-normal !text-sm !text-navy-900">{f.label}</th><td className="font-semibold">{f.value}</td><td><InfoBadge label={f.infoLabel} /></td><td className="text-sm text-slate-600">{f.note}</td></tr>
             ))}</tbody>
           </table>
         </div></div>
@@ -144,10 +144,9 @@ async function Season13() {
             <li key={a.id} className="relative">
               <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-brand-500" aria-hidden />
               <div className="card p-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500"><time dateTime={a.date.toISOString()}>{fmtDate(a.date)}</time><span>·</span><span>{a.category}</span><InfoBadge label={a.label} /></div>
+                <div className="flex flex-wrap items-center gap-2 text-[13px] text-slate-600"><time dateTime={a.date.toISOString()}>{fmtDate(a.date)}</time><span>·</span><span>{a.category}</span><InfoBadge label={a.label} /></div>
                 <h3 className="mt-1 font-bold">{a.title}</h3>
                 <p className="mt-1 text-sm text-slate-700">{a.body}</p>
-                {(a.sourceUrl || a.source) && <p className="mt-2 text-xs">Source: <a className="link" href={a.sourceUrl ?? a.source!.url} rel="noopener" target="_blank">{a.sourceName ?? a.source?.name}</a></p>}
               </div>
             </li>
           ))}

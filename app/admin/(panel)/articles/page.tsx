@@ -8,7 +8,7 @@ export default async function Articles() {
     <div>
       <div className="flex items-center justify-between"><h1 className="text-2xl font-extrabold">Articles</h1><Link href="/admin/articles/new/" className="btn-primary">New article</Link></div>
       <div className="card mt-4 overflow-hidden"><div className="table-scroll">
-        <table className="data-table text-sm">
+        <table className="data-table">
           <thead><tr><th>Title</th><th>Section</th><th>Category</th><th>Status</th><th>Publish date</th><th></th></tr></thead>
           <tbody>{rows.map((a) => (
             <tr key={a.id}>

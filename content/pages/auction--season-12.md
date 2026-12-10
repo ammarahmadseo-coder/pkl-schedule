@@ -52,9 +52,3 @@ Pardeep Narwal and Sahil Gulia were among the players who went unsold on Day 1.
 ## How the auction picks worked out
 
 Auction price did not decide the title. Dabang Delhi K.C., who used FBM to keep Ashu Malik, went on to [win Season 12](/news/dabang-delhi-win-pkl-season-12-final-report/). Patna Pirates' Ayan Lohchab, who was not one of the auction's crorepatis, led the league with 316 raid points. Compare the numbers on the [Season 12 stats hub](/stats/).
-
-## Sources
-
-- Pro Kabaddi League: "Double the number of crorepatis from Season 10 sets a new benchmark for the PKL Player Auction"
-- Pro Kabaddi League: "Mohammadreza Chiyaneh, Devank breach 2 crore mark on Day 1 of PKL Season 12 Player Auction"
-- Pro Kabaddi League: "Pro Kabaddi League Season 12 Player Auction Day 2"

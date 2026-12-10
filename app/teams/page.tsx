@@ -34,7 +34,7 @@ export default async function TeamsPage() {
                     <TeamMark team={t} size={56} />
                     <div>
                       <h2 className="text-lg font-extrabold leading-tight"><Link href={`/teams/${t.slug}/`} className="hover:text-brand-700">{t.name}</Link></h2>
-                      <p className="text-sm text-slate-500">{t.city}, {t.state} · debut Season {t.debutSeason}</p>
+                      <p className="text-sm text-slate-600">{t.city}, {t.state} · debut Season {t.debutSeason}</p>
                     </div>
                   </div>
                   <p className="mt-4 text-sm leading-6 text-slate-600">{t.summary}</p>

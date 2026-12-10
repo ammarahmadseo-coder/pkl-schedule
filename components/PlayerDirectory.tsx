@@ -19,7 +19,7 @@ export function PlayerDirectory({ players, teams }: { players: DirPlayer[]; team
     <div>
       <div className="card grid gap-3 p-4 sm:grid-cols-[2fr_1fr_1fr]">
         <label className="text-sm font-semibold">Search players
-          <span className="relative mt-1 block"><Search aria-hidden className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <span className="relative mt-1 block"><Search aria-hidden className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Ayan Lohchab" className="block w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm font-normal" /></span>
         </label>
         <label className="text-sm font-semibold">Team
@@ -38,7 +38,7 @@ export function PlayerDirectory({ players, teams }: { players: DirPlayer[]; team
             <tbody>
               {list.map((p) => (
                 <tr key={p.slug}>
-                  <td><Link href={`/players/${p.slug}/`} className="font-semibold hover:text-brand-700">{p.name}</Link>{p.captain && <span className="ml-2 rounded bg-brand-50 px-1.5 text-[11px] font-bold text-brand-700">C</span>}</td>
+                  <td><Link href={`/players/${p.slug}/`} className="font-semibold hover:text-brand-700">{p.name}</Link>{p.captain && <span className="ml-2 rounded bg-brand-50 px-1.5 text-xs font-bold text-brand-700">C</span>}</td>
                   <td><Link href={`/teams/${p.teamSlug}/`} className="inline-flex items-center gap-2 hover:text-brand-700">{teamLogo(p.teamSlug, 24) && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={teamLogo(p.teamSlug, 24)!} width={22} height={22} alt="" loading="lazy" className="h-[22px] w-[22px] shrink-0 rounded bg-white object-contain" />

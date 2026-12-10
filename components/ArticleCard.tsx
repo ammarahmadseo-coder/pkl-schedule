@@ -11,7 +11,7 @@ export function ArticleCard({ a }: { a: A }) {
     <article className="card card-hover flex flex-col overflow-hidden">
       <ArticleThumb slug={a.slug} title={a.title} alt={a.heroAlt} />
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs text-slate-500">
+        <p className="text-[13px] text-slate-600">
           <Link href={`/category/${a.category.slug}/`} className="font-semibold text-brand-700 hover:underline">{a.category.name}</Link> · <time dateTime={a.publishedAt?.toISOString()}>{fmtDate(a.publishedAt)}</time> · {a.author.name}
         </p>
         <h3 className="mt-2 text-base font-extrabold leading-snug"><Link href={articleHref(a)} className="hover:text-brand-700">{a.title}</Link></h3>

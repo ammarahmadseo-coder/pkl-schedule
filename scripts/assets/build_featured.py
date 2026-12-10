@@ -14,7 +14,7 @@ Outputs
   public/images/og/default.jpg
 Run: python3 scripts/assets/build_featured.py
 """
-import json, re, hashlib, subprocess
+import json, sys, re, hashlib, subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -22,6 +22,10 @@ ROOT = Path(__file__).resolve().parents[2]
 PUB = ROOT / "public" / "images"
 FONT = str(ROOT / "app" / "fonts" / "manrope-latin.woff2")
 BODY = str(ROOT / "app" / "fonts" / "inter-latin.woff2")
+# Hindi titles: Noto Sans Devanagari (SIL Open Font License), shaped with Raqm.
+DEVA = str(ROOT / "assets-source" / "fonts" / "NotoSansDevanagari-Bold.ttf")
+import re as _re
+is_hindi = lambda s: bool(_re.search("[\u0900-\u097F]", s))
 W, H = 1200, 628
 NAVY, NAVY2, ORANGE, WHITE = (16, 24, 43), (23, 35, 61), (244, 119, 33), (255, 255, 255)
 CATS = {c["slug"]: c["name"] for c in json.loads((ROOT / "content" / "categories.json").read_text())}
@@ -67,11 +71,28 @@ def court(d, seed):
     d.line([x0, top + 40, x0 + width, top + 40], fill=col, width=2)
     d.line([x0, bot - 40, x0 + width, bot - 40], fill=col, width=2)
 
+
+# Mixed Hindi/English titles: Latin letters are drawn with Noto Sans, the rest with Noto Sans Devanagari.
+LATN = str(ROOT / "assets-source" / "fonts" / "NotoSans-Bold.ttf")
+class Mixed:
+    def __init__(self, size):
+        self.deva = ImageFont.truetype(DEVA, size); self.latn = ImageFont.truetype(LATN, size)
+    def runs(self, s):
+        return [(m.group(0), self.latn if _re.match("[A-Za-z]", m.group(0)) else self.deva) for m in _re.finditer(r"[A-Za-z][A-Za-z.]*|[^A-Za-z]+", s)]
+def tlen(d, s, f):
+    return sum(d.textlength(r, font=ff) for r, ff in f.runs(s)) if isinstance(f, Mixed) else d.textlength(s, font=f)
+def tdraw(d, xy, s, f, fill):
+    if not isinstance(f, Mixed): d.text(xy, s, font=f, fill=fill); return
+    x, y = xy
+    base = y + f.deva.getmetrics()[0]  # shared baseline for both scripts
+    for r, ff in f.runs(s):
+        d.text((x, base), r, font=ff, fill=fill, anchor="ls"); x += d.textlength(r, font=ff)
+
 def wrap(d, text, f, maxw):
     words, lines, cur = text.split(), [], ""
     for w in words:
         t = (cur + " " + w).strip()
-        if d.textlength(t, font=f) <= maxw: cur = t
+        if tlen(d, t, f) <= maxw: cur = t
         else: lines.append(cur); cur = w
     if cur: lines.append(cur)
     return lines
@@ -121,11 +142,12 @@ def render(title, label, teams=(), seed="", big_logo=False):
         d.text((x + 16, y + 8), label.upper(), font=f_label, fill=WHITE)
         y += 64
     for size in (60, 54, 48, 42, 38):
-        f = font(FONT, size, "ExtraBold"); lines = wrap(d, title, f, textw)
+        f = Mixed(size) if is_hindi(title) else font(FONT, size, "ExtraBold"); lines = wrap(d, title, f, textw)
         if len(lines) <= (3 if big_logo else 4): break
+    lh = 1.45 if is_hindi(title) else 1.18
     for ln in lines:
-        x = 60 if not big_logo else (W - d.textlength(ln, font=f)) / 2
-        d.text((x, y), ln, font=f, fill=WHITE); y += int(size * 1.18)
+        x = 60 if not big_logo else (W - tlen(d, ln, f)) / 2
+        tdraw(d, (x, y), ln, f, WHITE); y += int(size * lh)
     d.text((60, H - 58), "pklschedule.org", font=font(BODY, 22, "SemiBold"), fill=(203, 213, 225))
     teams = [t for t in teams if t in TEAM_NAMES][:2]
     if teams:
@@ -174,12 +196,16 @@ def players():
 
 def main():
     n = 0
+    only = sys.argv[sys.argv.index("--articles") + 1:] if "--articles" in sys.argv else None
     for f in sorted((ROOT / "content" / "articles").glob("*.md")):
+        if only is not None and f.stem not in only: continue
         fm = frontmatter(f.read_text())
         try: teams = json.loads(fm.get("teams", "[]"))
         except Exception: teams = []
         img = render(fm["title"], CATS.get(fm.get("category", ""), ""), teams, f.stem)
         save(img, PUB / "articles" / f"{f.stem}.webp", PUB / "og" / "articles" / f"{f.stem}.jpg"); n += 1
+    if only is not None:
+        print(f"{n} article images"); return
     for slug, name in TEAM_NAMES.items():
         save(render(f"{name}: squad, schedule, results and history", "Team guide", [slug], slug), PUB / "og" / "teams" / f"{slug}.jpg"); n += 1
     for key, (title, label) in SECTIONS.items():

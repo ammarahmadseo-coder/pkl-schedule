@@ -19,7 +19,8 @@ type Lite = Parameters<typeof ArticleCard>[0]["a"];
 export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lite[] }) {
   const { html, toc } = renderMarkdown(a.body);
   const faq = asFaq(a.faq);
-  const sources = (Array.isArray(a.sources) ? a.sources : []) as { name: string; url: string }[];
+  // Hindi articles are detected from Devanagari in the title (no schema change needed).
+  const hindi = /[\u0900-\u097F]/.test(a.title);
   const path = articleHref(a);
   const sectionName = a.section === "NEWS" ? "News" : "Blog";
   const crumbs = [{ name: "Home", path: "/" }, { name: sectionName, path: a.section === "NEWS" ? "/news/" : "/blog/" }, { name: a.title, path }];
@@ -29,18 +30,18 @@ export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lit
     datePublished: a.publishedAt?.toISOString(), dateModified: modified?.toISOString(), mainEntityOfPage: abs(path),
     author: { "@type": "Person", name: a.author.name, url: abs(`/author/${a.author.slug}/`) },
     publisher: { "@id": `${SITE.url}/#organization` }, image: { "@type": "ImageObject", url: featuredImage(a).social, width: 1200, height: 628 },
-    articleSection: a.category.name, inLanguage: "en-IN",
+    articleSection: a.category.name, inLanguage: hindi ? "hi-IN" : "en-IN",
   };
   return (
     <>
-      <div className="bg-navy-950 text-white">
+      <div className="border-b border-slate-200 bg-white" lang={hindi ? "hi" : undefined}>
         <div className="container-x py-8 sm:py-12">
-          <Breadcrumbs items={crumbs} dark />
-          <p className="mt-6"><Link href={`/category/${a.category.slug}/`} className="rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-navy-950 hover:bg-brand-400">{a.category.name}</Link></p>
-          <h1 className="mt-4 max-w-4xl font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl">{a.title}</h1>
-          <p className="mt-4 max-w-3xl text-lg text-slate-300">{a.excerpt}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
-            <span className="flex items-center gap-1.5"><UserRound className="h-4 w-4" />Written by <Link href={`/author/${a.author.slug}/`} className="font-semibold text-white underline-offset-2 hover:underline">{a.author.name}</Link></span>
+          <Breadcrumbs items={crumbs} />
+          <p className="mt-6"><Link href={`/category/${a.category.slug}/`} className="rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-slate-950 hover:bg-brand-400">{a.category.name}</Link></p>
+          <h1 className="mt-4 max-w-4xl font-display text-3xl font-extrabold leading-tight text-slate-950 sm:text-4xl">{a.title}</h1>
+          <p className="mt-4 max-w-3xl text-lg text-slate-700">{a.excerpt}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
+            <span className="flex items-center gap-1.5"><UserRound className="h-4 w-4" />Written by <Link href={`/author/${a.author.slug}/`} className="font-semibold text-slate-950 underline-offset-2 hover:underline">{a.author.name}</Link></span>
             <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" />Published <time dateTime={a.publishedAt?.toISOString()}>{fmtDate(a.publishedAt, { day: "numeric", month: "long", year: "numeric" })}</time></span>
             {modified && a.publishedAt && modified.getTime() - a.publishedAt.getTime() > 86400000 && <span>Updated <time dateTime={modified.toISOString()}>{fmtDate(modified, { day: "numeric", month: "long", year: "numeric" })}</time></span>}
             <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{readingTime(a.body)} min read</span>
@@ -48,25 +49,19 @@ export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lit
         </div>
       </div>
       <div className="container-x grid gap-10 py-10 lg:grid-cols-[1fr_280px]">
-        <article className="min-w-0">
+        <article className="min-w-0" lang={hindi ? "hi" : undefined}>
           <figure>
             <div className="overflow-hidden rounded-2xl"><ArticleThumb slug={a.slug} title={a.title} alt={a.heroAlt} priority /></div>
-            {suppliedArticleAlt(a.slug) && <figcaption className="mt-2 text-xs text-slate-500">Illustration, not a match photograph.</figcaption>}
+            {suppliedArticleAlt(a.slug) && <figcaption className="mt-2 text-[13px] text-slate-600">Illustration, not a match photograph.</figcaption>}
           </figure>
-          <div className="prose prose-slate prose-lg mt-8 max-w-none prose-headings:font-display prose-headings:font-extrabold prose-headings:text-navy-900 prose-a:text-brand-700 prose-pkl" dangerouslySetInnerHTML={{ __html: html }} />
-          {faq.length > 0 && <section className="mt-10" aria-labelledby="faq"><h2 id="faq" className="section-title">Frequently asked questions</h2><div className="mt-4"><Faq items={faq} /></div></section>}
-          {sources.length > 0 && (
-            <section className="mt-10 rounded-2xl bg-slate-50 p-5 text-sm" aria-labelledby="sources">
-              <h2 id="sources" className="font-extrabold">Sources</h2>
-              <ul className="mt-2 list-disc space-y-1 pl-5">{sources.map((s) => <li key={s.url}><a className="link" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
-            </section>
-          )}
+          <div className="prose prose-slate prose-lg mt-8 max-w-none prose-headings:font-display prose-headings:font-extrabold prose-headings:text-slate-950 prose-p:text-slate-800 prose-li:text-slate-800 prose-a:text-brand-700 prose-pkl" dangerouslySetInnerHTML={{ __html: html }} />
+          {faq.length > 0 && <section className="mt-10" aria-labelledby="faq"><h2 id="faq" className="section-title">{hindi ? "अक्सर पूछे जाने वाले सवाल" : "Frequently asked questions"}</h2><div className="mt-4"><Faq items={faq} /></div></section>}
           <div className="mt-10 flex gap-4 rounded-2xl border border-slate-200 p-5">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy-900 font-display font-extrabold text-white" aria-hidden>VS</div>
             <div>
               <p className="font-extrabold"><Link href={`/author/${a.author.slug}/`} className="hover:text-brand-700">{a.author.name}</Link></p>
               <p className="mt-1 text-sm text-slate-600">{a.author.bio}</p>
-              <p className="mt-2 text-xs text-slate-500">See our <Link className="link" href="/editorial-policy/">editorial policy</Link> and <Link className="link" href="/corrections-policy/">corrections policy</Link>.</p>
+              <p className="mt-2 text-[13px] text-slate-600">See our <Link className="link" href="/editorial-policy/">editorial policy</Link> and <Link className="link" href="/corrections-policy/">corrections policy</Link>.</p>
             </div>
           </div>
         </article>

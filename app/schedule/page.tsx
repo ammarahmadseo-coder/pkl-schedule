@@ -3,6 +3,7 @@ import { CalendarClock } from "lucide-react";
 import { getMatches, getSeasonFacts, getTeams } from "@/lib/queries";
 import { PageHeader } from "@/components/PageHeader";
 import { MatchList } from "@/components/MatchList";
+import { PlaceholderSchedule } from "@/components/PlaceholderSchedule";
 import { SourceNote } from "@/components/SourceNote";
 import { InfoBadge, LabelLegend } from "@/components/InfoBadge";
 import { Faq } from "@/components/Faq";
@@ -41,7 +42,7 @@ export default async function SchedulePage() {
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                 {facts.slice(0, 8).map((f) => (
                   <div key={f.key} className="rounded-xl bg-slate-50 p-3">
-                    <dt className="flex items-center justify-between gap-2 text-xs text-slate-500">{f.label}<InfoBadge label={f.infoLabel} /></dt>
+                    <dt className="flex items-center justify-between gap-2 text-[13px] text-slate-600">{f.label}<InfoBadge label={f.infoLabel} /></dt>
                     <dd className="mt-1 font-semibold">{f.value}</dd>
                   </div>
                 ))}
@@ -50,6 +51,8 @@ export default async function SchedulePage() {
             </div>
           </div>
         </section>
+
+        {s13.length === 0 && <div className="mt-10"><PlaceholderSchedule /></div>}
 
         {s13.length > 0 && (
           <section aria-labelledby="s13-fixtures" className="mt-12">

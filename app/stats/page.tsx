@@ -73,7 +73,7 @@ export default async function StatsPage() {
             </table>
           </div>
         </div>
-        <p className="mt-2 text-xs text-slate-500">Teams are ordered by final league position. Includes playoff matches.</p>
+        <p className="mt-2 text-[13px] text-slate-600">Teams are ordered by final league position. Includes playoff matches.</p>
         <SourceNote sources={[{ name: "PKL official statistics", url: "https://www.prokabaddi.com/stats" }]} />
 
         <div className="prose prose-slate mt-12 max-w-none">

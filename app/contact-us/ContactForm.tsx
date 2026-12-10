@@ -27,7 +27,7 @@ export function ContactForm() {
       </div>
       {state.message && !state.ok && <p role="alert" className="text-sm font-semibold text-rose-700">{state.message}</p>}
       <button type="submit" disabled={pending} className="btn-primary w-full justify-center sm:w-auto">{pending ? "Sending…" : "Send message"}</button>
-      <p className="text-xs text-slate-500">We use your details only to reply to you. See our <a className="link" href="/privacy-policy/">privacy policy</a>.</p>
+      <p className="text-[13px] text-slate-600">We use your details only to reply to you. See our <a className="link" href="/privacy-policy/">privacy policy</a>.</p>
     </form>
   );
 }

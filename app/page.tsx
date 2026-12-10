@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  Activity, ArrowRight, ArrowUpRight, CalendarDays, CalendarClock, Gavel, Hash, History, ListOrdered, Newspaper,
+  Activity, ArrowRight, CalendarDays, CalendarClock, Gavel, Hash, History, ListOrdered, Newspaper,
   Shield, Target, Trophy, Tv, Users, Swords, Sparkles,
 } from "lucide-react";
 import {
@@ -15,6 +15,7 @@ import { StatCard } from "@/components/Stat";
 import { StandingsTable } from "@/components/StandingsTable";
 import { TeamMark } from "@/components/TeamMark";
 import { TeamName } from "@/components/TeamName";
+import { PlaceholderSchedule } from "@/components/PlaceholderSchedule";
 import { BannerImage } from "@/components/BannerImage";
 import { bannerFor } from "@/lib/banners";
 
@@ -81,22 +82,22 @@ export default async function Home() {
   return (
     <>
       {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-navy-950 text-white" aria-labelledby="page-title">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(244,119,33,0.35),transparent_55%),radial-gradient(ellipse_at_0%_100%,rgba(23,35,61,1),transparent_60%)]" />
+      <section className="relative overflow-hidden border-b border-slate-200 bg-white text-slate-950" aria-labelledby="page-title">
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(244,119,33,0.12),transparent_55%),radial-gradient(ellipse_at_0%_100%,rgba(241,245,249,1),transparent_60%)]" />
         <div className="container-x relative grid items-center gap-10 py-12 lg:grid-cols-[1.15fr_1fr] lg:py-20">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-200">
+            <p className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">
               <Activity className="h-3.5 w-3.5" /> Season 13 Schedule: Awaiting Official Announcement
             </p>
-            <h1 id="page-title" className="mt-5 text-3xl font-extrabold leading-[1.1] text-white sm:text-4xl lg:text-5xl">{page.title}</h1>
-            <div className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg"><Prose md={s.hero} className="prose-invert prose-p:text-slate-300" /></div>
+            <h1 id="page-title" className="mt-5 text-3xl font-extrabold leading-[1.1] text-slate-950 sm:text-4xl lg:text-5xl">{page.title}</h1>
+            <div className="mt-5 max-w-2xl text-base leading-7 text-slate-800 sm:text-lg"><Prose md={s.hero} className="prose-p:text-slate-800" /></div>
             <dl className="mt-6 grid max-w-xl grid-cols-2 gap-3 text-sm">
-              <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-                <dt className="text-xs text-slate-400">Reported window</dt>
+              <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                <dt className="text-[13px] text-slate-700">Reported window</dt>
                 <dd className="mt-1 flex items-center gap-2 font-bold">{window?.value ?? "June–July 2027"} <InfoBadge label="REPORTED" /></dd>
               </div>
-              <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-                <dt className="text-xs text-slate-400">Defending champions</dt>
+              <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                <dt className="text-[13px] text-slate-700">Defending champions</dt>
                 <dd className="mt-1 font-bold">{s12.champion && <TeamName name={s12.champion.name} slug={s12.champion.slug} size={22} />}</dd>
               </div>
             </dl>
@@ -109,7 +110,7 @@ export default async function Home() {
           </div>
           <div className="mx-auto w-full max-w-xl">
             {homeBanner ? <BannerImage banner={homeBanner} priority /> : <div className="flex justify-center drop-shadow-2xl"><Logo height={170} priority={false} /></div>}
-            <p className="mt-6 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">The 12 Pro Kabaddi League teams</p>
+            <p className="mt-6 text-center text-xs font-semibold uppercase tracking-wider text-slate-600">The 12 Pro Kabaddi League teams</p>
             <ul className="mt-3 grid grid-cols-6 gap-2 sm:gap-3">
               {teams.map((t) => (
                 <li key={t.id}>
@@ -161,11 +162,10 @@ export default async function Home() {
               <ol className="mt-3 space-y-3">
                 {updates.map((u) => (
                   <li key={u.id} className="rounded-xl border border-slate-200 bg-white p-4">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <div className="flex flex-wrap items-center gap-2 text-[13px] text-slate-600">
                       <time dateTime={u.date.toISOString()}>{fmtDate(u.date)}</time> · <span>{u.category}</span> <InfoBadge label={u.label} />
                     </div>
                     <h4 className="mt-1.5 text-sm font-bold leading-snug">{u.title}</h4>
-                    {u.sourceUrl && <a href={u.sourceUrl} className="mt-1 inline-flex items-center gap-1 text-xs text-brand-700 hover:underline" rel="noopener" target="_blank">Source: {u.source?.name.split("–")[0].trim() ?? "report"}<ArrowUpRight className="h-3 w-3" /></a>}
                   </li>
                 ))}
               </ol>
@@ -180,7 +180,7 @@ export default async function Home() {
         <SectionHead id="schedule" eyebrow="Schedule" title="Upcoming PKL Schedule" icon={CalendarDays} />
         <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
           <div className="card flex flex-col justify-center border-dashed p-6 text-center">
-            <CalendarClock className="mx-auto h-10 w-10 text-slate-400" />
+            <CalendarClock className="mx-auto h-10 w-10 text-slate-500" />
             <p className="mt-3 text-lg font-extrabold">Official PKL Season 13 fixtures have not yet been announced.</p>
             <p className="mt-2 text-sm text-slate-600">Status: <strong>Awaiting official announcement</strong> · last checked {fmtDate(new Date("2026-12-10"))}</p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -190,6 +190,7 @@ export default async function Home() {
           </div>
           <Prose md={s.schedule} />
         </div>
+        <div className="mt-8"><PlaceholderSchedule rows={6} /></div>
       </section>
 
       {/* 5. TEAMS */}
@@ -204,7 +205,7 @@ export default async function Home() {
                   <TeamMark team={t} size={48} />
                   <div>
                     <h3 className="text-base font-extrabold leading-tight">{t.name}</h3>
-                    <p className="text-xs text-slate-500">{t.city}{t.state && t.state !== t.city ? `, ${t.state}` : ""}</p>
+                    <p className="text-[13px] text-slate-600">{t.city}{t.state && t.state !== t.city ? `, ${t.state}` : ""}</p>
                   </div>
                 </div>
                 <dl className="mt-4 grid grid-cols-2 gap-2 text-xs">
@@ -216,7 +217,7 @@ export default async function Home() {
               </article>
             ))}
           </div>
-          <p className="mt-4 text-xs text-slate-500">Team logos belong to their franchises and are shown only to identify each team. PKL Schedule is not affiliated with any team or the league.</p>
+          <p className="mt-4 text-[13px] text-slate-600">Team logos belong to their franchises and are shown only to identify each team. PKL Schedule is not affiliated with any team or the league.</p>
         </div>
       </section>
 
@@ -231,24 +232,24 @@ export default async function Home() {
       </section>
 
       {/* 7. CHAMPIONS */}
-      <section className="bg-navy-900 section text-white" aria-labelledby="champions">
+      <section className="section border-y border-slate-200 bg-white" aria-labelledby="champions">
         <div className="container-x grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 to-brand-700 p-8">
-            <Trophy aria-hidden className="absolute -right-6 -top-6 h-40 w-40 text-white/10" />
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/80">PKL Season 12 Champions</p>
+          <div className="relative overflow-hidden rounded-3xl border border-brand-100 bg-gradient-to-br from-brand-50 to-white p-8 text-slate-950">
+            <Trophy aria-hidden className="absolute -right-6 -top-6 h-40 w-40 text-brand-500/15" />
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">PKL Season 12 Champions</p>
             {s12.champion && <div className="mt-4 flex items-center gap-4"><TeamMark team={s12.champion} size={72} decorative={false} /><p className="font-display text-3xl font-extrabold">{s12.champion.name}</p></div>}
-            <p className="mt-6 font-display text-6xl font-extrabold tabular">{s12.finalScore}</p>
-            <p className="mt-2 text-sm text-white/90">vs {s12.runnerUp && <TeamName name={s12.runnerUp.name} slug={s12.runnerUp.slug} size={20} className="font-semibold text-white" />} (runner-up)</p>
-            <dl className="mt-6 space-y-1 text-sm text-white/90">
+            <p className="mt-6 font-display text-6xl font-extrabold tabular text-brand-600">{s12.finalScore}</p>
+            <p className="mt-2 text-sm text-slate-700">vs {s12.runnerUp && <TeamName name={s12.runnerUp.name} slug={s12.runnerUp.slug} size={20} className="font-semibold text-slate-950" />} (runner-up)</p>
+            <dl className="mt-6 space-y-1 text-sm text-slate-800">
               <div><dt className="inline font-semibold">Date: </dt><dd className="inline">{fmtDate(s12.finalDate, { day: "numeric", month: "long", year: "numeric" })}</dd></div>
               <div><dt className="inline font-semibold">Venue: </dt><dd className="inline">{s12.finalVenue}</dd></div>
               <div><dt className="inline font-semibold">Title count: </dt><dd className="inline">2nd (also Season 8)</dd></div>
             </dl>
           </div>
           <div>
-            <p className="eyebrow text-brand-400">Champions</p>
-            <h2 id="champions" className="section-title mt-1 text-white">PKL Season 12 Champions: Dabang Delhi K.C.</h2>
-            <div className="mt-4"><Prose md={s.champion} className="prose-invert prose-p:text-slate-300 prose-strong:text-white" /></div>
+            <p className="eyebrow">Champions</p>
+            <h2 id="champions" className="section-title mt-1">PKL Season 12 Champions: Dabang Delhi K.C.</h2>
+            <div className="mt-4"><Prose md={s.champion} className="prose-p:text-slate-800" /></div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/news/dabang-delhi-win-pkl-season-12-final-report/" className="btn-primary">Read the full Season 12 final report</Link>
               <Link href="/seasons/season-12/" className="btn-ghost">Season 12 archive</Link>
@@ -310,7 +311,7 @@ export default async function Home() {
                   <li key={team.id} className="flex items-center gap-3 rounded-xl border border-slate-100 px-3 py-2">
                     <TeamMark team={team} size={28} />
                     <Link href={`/teams/${team.slug}/`} className="flex-1 text-sm font-semibold hover:text-brand-700">{team.name}</Link>
-                    <span className="text-xs text-slate-500">{won.length ? `S${won.join(", S")}` : finals ? `${finals} final${finals > 1 ? "s" : ""}` : "—"}</span>
+                    <span className="text-[13px] text-slate-600">{won.length ? `S${won.join(", S")}` : finals ? `${finals} final${finals > 1 ? "s" : ""}` : "—"}</span>
                     <span className="w-6 text-right font-display text-lg font-extrabold">{won.length}</span>
                   </li>
                 ))}
@@ -371,8 +372,8 @@ export default async function Home() {
             <SectionHead id="where-to-watch" eyebrow="Broadcast" title="Where to Watch PKL" icon={Tv} />
             <Prose md={s.watch} />
             <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-xl border border-slate-200 p-3"><p className="text-xs text-slate-500">Season 12 (historical)</p><p className="font-bold">Star Sports · JioHotstar</p></div>
-              <div className="rounded-xl border border-slate-200 p-3"><p className="text-xs text-slate-500">Season 13</p><p className="font-bold">Not confirmed</p></div>
+              <div className="rounded-xl border border-slate-200 p-3"><p className="text-[13px] text-slate-600">Season 12 (historical)</p><p className="font-bold">Star Sports · JioHotstar</p></div>
+              <div className="rounded-xl border border-slate-200 p-3"><p className="text-[13px] text-slate-600">Season 13</p><p className="font-bold">Not confirmed</p></div>
             </div>
           </div>
         </div>
@@ -400,7 +401,7 @@ export default async function Home() {
           <div>
             <p className="eyebrow">About</p>
             <h2 id="about" className="section-title mt-1">About PKL Schedule</h2>
-            <p className="mt-3 text-sm text-slate-500">Written by <Link className="link" href="/author/vikas-sharma/">Vikas Sharma</Link></p>
+            <p className="mt-3 text-sm text-slate-600">Written by <Link className="link" href="/author/vikas-sharma/">Vikas Sharma</Link></p>
           </div>
           <Prose md={s.about} />
         </div>
