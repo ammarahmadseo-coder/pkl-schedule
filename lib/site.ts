@@ -82,3 +82,8 @@ export const fmtTime = (d: Date | string) =>
 
 export const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 export const plural = (n: number, w: string, p = `${w}s`) => `${n} ${n === 1 ? w : p}`;
+
+export const AUCTION_PAGES: [string, string][] = [
+  ["season-13", "Season 13 auction"], ["season-12", "Season 12 auction"], ["player-retentions", "Player retentions"],
+  ["released-players", "Released players"], ["team-purse", "Team purse"], ["bidding-history", "Bidding history"],
+];

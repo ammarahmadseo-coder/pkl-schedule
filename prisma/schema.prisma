@@ -76,6 +76,7 @@ model Source {
   matches        Match[]
   standings      Standing[]
   teamSeasons    TeamSeason[]
+  allTimeLeaders AllTimeLeader[]
   statLeaders    StatLeader[]
   squadEntries   SquadEntry[]
   staff          StaffAssignment[]
@@ -172,6 +173,7 @@ model Player {
   squadEntries SquadEntry[]
   statLeaders  StatLeader[]
   performances MatchPerformance[]
+  allTime      AllTimeLeader[]
 
   @@index([name])
 }
@@ -498,4 +500,26 @@ model RateLimit {
   key       String   @id
   count     Int
   windowEnd DateTime
+}
+
+/// All-time (Seasons 1–12) official leaderboards. Players may be retired and absent from Player.
+model AllTimeLeader {
+  id               Int      @id @default(autoincrement())
+  category         String
+  label            String
+  rank             Int
+  officialPlayerId Int
+  playerName       String
+  playerId         Int?
+  player           Player?  @relation(fields: [playerId], references: [id])
+  teamName         String
+  matches          Int?
+  value            Float
+  asOf             String
+  sourceUrl        String
+  sourceId         String
+  source           Source   @relation(fields: [sourceId], references: [id])
+
+  @@unique([category, rank])
+  @@index([category])
 }

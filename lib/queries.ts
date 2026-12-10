@@ -106,6 +106,7 @@ export const getPlayer = cache((slug: string) =>
       squadEntries: { include: { team: true, season: true, source: true }, orderBy: { seasonId: "desc" } },
       statLeaders: { include: { team: true }, orderBy: [{ seasonId: "desc" }, { rank: "asc" }] },
       performances: { include: { match: { include: { homeTeam: true, awayTeam: true, winner: true } } }, orderBy: { match: { startsAt: "asc" } } },
+      allTime: { orderBy: { rank: "asc" } },
     },
   }),
 );
@@ -145,3 +146,7 @@ export const getCategories = cache(() =>
 export const getPage = cache((slug: string) => prisma.page.findUnique({ where: { slug } }));
 
 export const getSources = cache(() => prisma.source.findMany({ orderBy: [{ type: "asc" }, { name: "asc" }] }));
+
+export const getAllTimeLeaders = cache((category: string, take = 50) =>
+  prisma.allTimeLeader.findMany({ where: { category }, orderBy: { rank: "asc" }, take, include: { player: true } }),
+);

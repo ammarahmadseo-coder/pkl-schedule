@@ -237,6 +237,17 @@ async function main() {
   await prisma.statLeader.createMany({ data: rows });
   count("statLeaders", rows.length);
 
+  // ---------- all-time leaderboards (official, Seasons 1–12) ----------
+  await prisma.allTimeLeader.deleteMany({});
+  const at = read<any[]>("data/records-alltime.json");
+  const atRows = at.map((r) => ({
+    category: r.category, label: r.label, rank: r.rank, officialPlayerId: r.officialPlayerId, playerName: r.player,
+    playerId: playerId[r.officialPlayerId] ?? null, teamName: r.team, matches: r.matches, value: Number(r.value),
+    asOf: r.lastUpdated, sourceUrl: r.sourceUrl, sourceId: "pkl-stats",
+  }));
+  await prisma.allTimeLeader.createMany({ data: atRows });
+  count("allTimeLeaders", atRows.length);
+
   // ---------- Season 13 tracker ----------
   for (const a of ann.announcements) {
     const exists = await prisma.announcement.findFirst({ where: { title: a.title } });
@@ -300,7 +311,8 @@ async function main() {
   const pageDir = path.join(root, "content/pages");
   for (const f of fs.readdirSync(pageDir).filter((x) => x.endsWith(".md"))) {
     const { data, body } = parseFrontmatter(fs.readFileSync(path.join(pageDir, f), "utf8"));
-    const slug = f.replace(/\.md$/, "");
+    const slug = f.replace(/\.md$/, "").replace("--", "/");
+    for (const req of ["title", "seoTitle", "metaDescription"]) if (!data[req]) log.errors.push(`Page ${slug} missing ${req}`);
     const payload = { title: data.title, seoTitle: data.seoTitle, metaDescription: data.metaDescription, body, faq: data.faq ?? undefined };
     await prisma.page.upsert({ where: { slug }, update: FORCE ? payload : {}, create: { slug, ...payload } });
     count("pages");
