@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TeamName, TeamNameList } from "@/components/TeamName";
 import { getSeasons } from "@/lib/queries";
 import { PageHeader } from "@/components/PageHeader";
 import { InfoBadge } from "@/components/InfoBadge";
@@ -31,8 +32,8 @@ export default async function SeasonsPage() {
           {seasons.filter((s) => s.id !== 13).map((s) => (
             <Link key={s.id} href={`/seasons/${s.slug}/`} className="card card-hover p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Season {s.id} · {s.year}</p>
-              <p className="mt-2 text-xl font-extrabold">{s.champion?.name}</p>
-              <p className="text-sm text-slate-600">beat {s.runnerUp?.name} <span className="font-semibold tabular">{s.finalScore}</span></p>
+              <p className="mt-2 text-xl font-extrabold">{s.champion && <TeamName name={s.champion.name} slug={s.champion.slug} link={false} size={28} />}</p>
+              <p className="text-sm text-slate-600">beat {s.runnerUp && <TeamName name={s.runnerUp.name} slug={s.runnerUp.slug} link={false} size={18} />} <span className="font-semibold tabular">{s.finalScore}</span></p>
               <dl className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-sm">
                 <div><dt className="text-xs text-slate-500">Top raider</dt><dd className="font-semibold">{s.topRaider}</dd></div>
                 <div><dt className="text-xs text-slate-500">Top defender</dt><dd className="font-semibold">{s.topDefender}</dd></div>

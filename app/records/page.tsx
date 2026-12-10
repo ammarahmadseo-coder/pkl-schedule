@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TeamName, TeamNameList } from "@/components/TeamName";
 import { Trophy } from "lucide-react";
 import { getAllTimeLeaders, getSeasons, getTeamAllTime, getTeams } from "@/lib/queries";
 import { PageHeader } from "@/components/PageHeader";
@@ -50,16 +51,16 @@ export default async function RecordsPage() {
           ))}
           <Link href="/records/most-titles/" className="card card-hover p-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Most titles</p>
-            <p className="mt-2 text-xl font-extrabold">{titleCount[0].t.name}</p>
+            <p className="mt-2 text-xl font-extrabold"><TeamName name={titleCount[0].t.name} slug={titleCount[0].t.slug} link={false} size={28} /></p>
             <p className="font-display text-3xl font-extrabold text-brand-600">{titleCount[0].n} <span className="text-sm font-semibold text-slate-500">titles</span></p>
             <ol className="mt-3 space-y-1 border-t border-slate-100 pt-3 text-sm text-slate-600">
-              {titleCount.slice(1, 3).map((x) => <li key={x.t.id} className="flex justify-between"><span>{x.t.name}</span><span>{x.n}</span></li>)}
+              {titleCount.slice(1, 3).map((x) => <li key={x.t.id} className="flex justify-between"><TeamName name={x.t.name} slug={x.t.slug} link={false} size={18} /><span>{x.n}</span></li>)}
             </ol>
             <p className="mt-3 text-sm font-semibold text-brand-700">All champions →</p>
           </Link>
           <Link href="/records/best-team-performance/" className="card card-hover p-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Best all-time win rate</p>
-            <p className="mt-2 text-xl font-extrabold">{bestTeam.name}</p>
+            <p className="mt-2 text-xl font-extrabold"><TeamName name={bestTeam.name} link={false} size={28} /></p>
             <p className="font-display text-3xl font-extrabold text-brand-600">{((bestWin.wins / bestWin.matches) * 100).toFixed(1)}%</p>
             <p className="mt-3 border-t border-slate-100 pt-3 text-sm text-slate-600">{bestWin.wins} wins in {bestWin.matches} matches</p>
             <p className="mt-3 text-sm font-semibold text-brand-700">Best team seasons →</p>

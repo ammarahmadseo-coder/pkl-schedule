@@ -9,7 +9,7 @@ import re, sys
 from pathlib import Path
 root = Path(sys.argv[1]); here = Path(__file__).parent
 s = (root / "about-us" / "index.html").read_text(encoding="utf-8")
-s = re.sub(r"<script(?![^>]*data-root)[^>]*>.*?</script>", "", s, flags=re.S)   # drop Next.js runtime, keep the shim
+s = re.sub(r"<script(?![^>]*(?:data-root|data-gtm))[^>]*>.*?</script>", "", s, flags=re.S)   # drop Next.js runtime, keep the shim
 s = re.sub(r"<main.*?</main>", lambda m: (here / "search-main.html").read_text(), s, count=1, flags=re.S)
 s = re.sub(r"<title>.*?</title>", "<title>Search | PKL Schedule</title>", s, count=1, flags=re.S)
 s = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="Search PKL Schedule for teams, players, matches, seasons and articles."', s, count=1)

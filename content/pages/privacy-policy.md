@@ -11,7 +11,7 @@ This policy explains what information PKL Schedule ("we") collects when you use 
 
 **Contact form.** When you send a message, we store your name, email address, subject and message. We also store a one-way hash of your IP address, which we use only to limit spam. We cannot turn the hash back into your IP address.
 
-**Analytics.** If analytics are enabled, we use Google Analytics 4 and Microsoft Clarity to understand which pages are useful and how the site performs. These tools use cookies or similar technologies and may collect information such as your approximate location, device, browser and the pages you visit. We do not use them to identify you personally.
+**Analytics.** We use Google Tag Manager to load Google Analytics 4, and may also use Microsoft Clarity, to understand which pages are useful and how the site performs. Google Tag Manager itself does not set cookies; the tags it loads, such as Google Analytics, do. These tools use cookies or similar technologies and may collect information such as your approximate location, device, browser and the pages you visit. We do not use them to identify you personally.
 
 **Server logs.** Our hosting provider keeps standard technical logs (such as IP address, time and page requested) to run the site securely.
 

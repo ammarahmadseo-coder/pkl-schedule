@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TeamName, TeamNameList } from "@/components/TeamName";
 import { notFound } from "next/navigation";
 import { Crown } from "lucide-react";
 import { prisma } from "@/lib/db";
@@ -104,7 +105,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                   <thead><tr><th scope="col">Season</th><th scope="col">Team</th><th scope="col" className="text-right">Matches</th><th scope="col" className="text-right">Points</th><th scope="col" className="text-right">Raid pts</th><th scope="col" className="text-right">Tackle pts</th><th scope="col" className="text-right">Super 10s</th><th scope="col" className="text-right">High 5s</th></tr></thead>
                   <tbody>
                     {seasons.map((s) => (
-                      <tr key={s.id}><th scope="row"><Link className="hover:text-brand-700" href={`/seasons/season-${s.seasonId}/`}>Season {s.seasonId}</Link></th><td>{s.teams || "Not listed"}</td><td className="text-right tabular">{s.matches}</td><td className="text-right font-bold tabular">{s.totalPoints}</td><td className="text-right tabular">{s.raidPoints}</td><td className="text-right tabular">{s.tacklePoints}</td><td className="text-right tabular">{s.super10s ?? "—"}</td><td className="text-right tabular">{s.high5s ?? "—"}</td></tr>
+                      <tr key={s.id}><th scope="row"><Link className="hover:text-brand-700" href={`/seasons/season-${s.seasonId}/`}>Season {s.seasonId}</Link></th><td>{s.teams ? <TeamNameList text={s.teams} /> : "Not listed"}</td><td className="text-right tabular">{s.matches}</td><td className="text-right font-bold tabular">{s.totalPoints}</td><td className="text-right tabular">{s.raidPoints}</td><td className="text-right tabular">{s.tacklePoints}</td><td className="text-right tabular">{s.super10s ?? "—"}</td><td className="text-right tabular">{s.high5s ?? "—"}</td></tr>
                     ))}
                   </tbody>
                   {p.careerMatches != null && (
@@ -141,7 +142,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                       const home = x.match.homeTeam.slug === x.teamSlug;
                       const opp = home ? x.match.awayTeam : x.match.homeTeam;
                       const won = x.match.winner?.slug === x.teamSlug;
-                      return <tr key={x.id}><td><Link className="font-semibold hover:text-brand-700" href={`/matches/${x.matchId}/`}>{x.match.name}</Link></td><td>{fmtDate(x.match.startsAt)}</td><td>{opp.name}</td><td className={won ? "text-emerald-700" : "text-rose-700"}>{won ? "Won" : "Lost"} {x.match.homeScore}–{x.match.awayScore}{x.match.tieBreaker ? " (tie-breaker)" : ""}</td><td className="text-right font-bold">{x.points}</td></tr>;
+                      return <tr key={x.id}><td><Link className="font-semibold hover:text-brand-700" href={`/matches/${x.matchId}/`}>{x.match.name}</Link></td><td>{fmtDate(x.match.startsAt)}</td><td><TeamName name={opp.name} slug={opp.slug} size={20} /></td><td className={won ? "text-emerald-700" : "text-rose-700"}>{won ? "Won" : "Lost"} {x.match.homeScore}–{x.match.awayScore}{x.match.tieBreaker ? " (tie-breaker)" : ""}</td><td className="text-right font-bold">{x.points}</td></tr>;
                     })}
                   </tbody>
                 </table>
@@ -161,11 +162,11 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
               <caption className="border-b border-slate-100 px-4 py-3 text-left font-extrabold">Profile</caption>
               <tbody>
                 <tr><th scope="row">Name</th><td>{p.fullName && p.fullName !== p.name ? p.fullName : p.name}</td></tr>
-                {e && <><tr><th scope="row">Team (S{e.seasonId})</th><td><Link className="hover:text-brand-700" href={`/teams/${e.team.slug}/`}>{e.team.name}</Link></td></tr>
+                {e && <><tr><th scope="row">Team (S{e.seasonId})</th><td><TeamName name={e.team.name} slug={e.team.slug} size={20} /></td></tr>
                 <tr><th scope="row">Role</th><td>{ROLE[e.group]}</td></tr><tr><th scope="row">Position</th><td>{e.position}</td></tr>
                 {e.jersey && <tr><th scope="row">Jersey</th><td>{e.jersey}</td></tr>}</>}
                 {!e && p.position && <tr><th scope="row">Position</th><td>{p.position}</td></tr>}
-                {careerTeams.length > 0 && <tr><th scope="row">PKL teams</th><td>{careerTeams.join(", ")}</td></tr>}
+                {careerTeams.length > 0 && <tr><th scope="row">PKL teams</th><td><TeamNameList text={careerTeams.join(", ")} /></td></tr>}
                 {p.careerMatches != null && <tr><th scope="row">PKL matches</th><td>{p.careerMatches}</td></tr>}
                 {p.nationality && <tr><th scope="row">Nationality</th><td>{p.nationality}</td></tr>}
                 {p.dateOfBirth && <tr><th scope="row">Date of birth</th><td>{fmtDate(p.dateOfBirth, { day: "numeric", month: "long", year: "numeric" })}</td></tr>}
@@ -173,7 +174,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
               </tbody>
             </table>
           </div>
-          {e && <Link href={`/teams/${e.team.slug}/#squad`} className="btn-outline w-full justify-center">Full {e.team.shortName} squad</Link>}
+          {e && <Link href={`/teams/${e.team.slug}/#squad`} className="btn-outline w-full justify-center">Full {e.team.name} squad</Link>}
         </aside>
       </div>
       <JsonLd data={graph(webPageLd({ path: `/players/${p.slug}/`, title: `${p.name} PKL profile`, description: summary[0] }), person)} />

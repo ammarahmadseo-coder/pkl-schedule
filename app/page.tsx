@@ -14,6 +14,7 @@ import { InfoBadge, LabelLegend } from "@/components/InfoBadge";
 import { StatCard } from "@/components/Stat";
 import { StandingsTable } from "@/components/StandingsTable";
 import { TeamMark } from "@/components/TeamMark";
+import { TeamName } from "@/components/TeamName";
 import { BannerImage } from "@/components/BannerImage";
 import { bannerFor } from "@/lib/banners";
 
@@ -56,6 +57,11 @@ export default async function Home() {
     ]);
   if (!page) notFound();
   const s = sections(page.body);
+  const teamIntros = (s.teamintros ?? "").split(/^### /m).slice(1).flatMap((blk) => {
+    const [head, ...rest] = blk.split("\n");
+    const team = teams.find((t) => t.name === head.trim());
+    return team ? [{ team, md: rest.join("\n").trim() }] : [];
+  });
   const faq = asFaq(page.faq);
   const fact = (k: string) => facts.find((f) => f.key === k);
   const completed = seasons.filter((x) => x.status === "COMPLETED");
@@ -91,10 +97,10 @@ export default async function Home() {
               </div>
               <div className="rounded-xl border border-white/10 bg-white/5 p-3">
                 <dt className="text-xs text-slate-400">Defending champions</dt>
-                <dd className="mt-1 font-bold">{s12.champion?.name}</dd>
+                <dd className="mt-1 font-bold">{s12.champion && <TeamName name={s12.champion.name} slug={s12.champion.slug} size={22} />}</dd>
               </div>
             </dl>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 grid max-w-xl grid-cols-2 gap-3 [&>a]:justify-center">
               <Link href="/schedule/" className="btn-primary"><CalendarDays className="h-4 w-4" />View Schedule</Link>
               <Link href="/teams/" className="btn-ghost"><Users className="h-4 w-4" />View Teams</Link>
               <Link href="/points-table/" className="btn-ghost"><ListOrdered className="h-4 w-4" />View Points Table</Link>
@@ -122,7 +128,7 @@ export default async function Home() {
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <StatCard icon={CalendarDays} label="Current season" value="Season 13 (upcoming)" note="Season 12 completed Oct 31, 2025" badge={<InfoBadge label="CONFIRMED" />} />
           <StatCard icon={Users} label="Number of teams" value="12 franchises" note="No change announced for Season 13" badge={<InfoBadge label="EXPECTED" />} />
-          <StatCard icon={Trophy} label="Defending champions" value={s12.champion?.name} note="Won Season 12 final 31–28" />
+          <StatCard icon={Trophy} label="Defending champions" value={s12.champion && <TeamName name={s12.champion.name} slug={s12.champion.slug} size={26} />} note="Won Season 12 final 31–28" />
           <StatCard icon={History} label="Previous season" value="Season 12 (2025)" note="117 matches in 4 host cities" />
           <StatCard icon={CalendarClock} label="Expected Season 13 window" value={window?.value ?? "June–July 2027"} note="Media report, not official" badge={<InfoBadge label="REPORTED" />} />
           <StatCard icon={Gavel} label="Auction status" value={fact("auction")?.value ?? "Not announced"} note="Reported Oct 2026 window passed" />
@@ -210,7 +216,7 @@ export default async function Home() {
               </article>
             ))}
           </div>
-          <p className="mt-4 text-xs text-slate-500">Team marks are original PKL Schedule graphics in each team&apos;s colours, not official logos.</p>
+          <p className="mt-4 text-xs text-slate-500">Team logos belong to their franchises and are shown only to identify each team. PKL Schedule is not affiliated with any team or the league.</p>
         </div>
       </section>
 
@@ -221,18 +227,18 @@ export default async function Home() {
         <p className="mb-4 rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-900">These are the final Season 12 (2025) league standings, not Season 13 standings. Season 13 has not started.</p>
         <StandingsTable rows={standings} compact caption="Pro Kabaddi League Season 12 final league standings" />
         <SourceNote sources={[{ name: "Pro Kabaddi League official standings", url: "https://www.prokabaddi.com/standings" }]} />
-        <div className="mt-8 max-w-3xl"><Prose md={s.standings} /></div>
+        <div className="mt-8 gap-10 lg:columns-2 [&_p]:break-inside-avoid"><Prose md={s.standings} /></div>
       </section>
 
       {/* 7. CHAMPIONS */}
       <section className="bg-navy-900 section text-white" aria-labelledby="champions">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+        <div className="container-x grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 to-brand-700 p-8">
             <Trophy aria-hidden className="absolute -right-6 -top-6 h-40 w-40 text-white/10" />
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/80">PKL Season 12 Champions</p>
-            <p className="mt-3 font-display text-3xl font-extrabold">{s12.champion?.name}</p>
+            {s12.champion && <div className="mt-4 flex items-center gap-4"><TeamMark team={s12.champion} size={72} decorative={false} /><p className="font-display text-3xl font-extrabold">{s12.champion.name}</p></div>}
             <p className="mt-6 font-display text-6xl font-extrabold tabular">{s12.finalScore}</p>
-            <p className="mt-2 text-sm text-white/90">vs {s12.runnerUp?.name} (runner-up)</p>
+            <p className="mt-2 text-sm text-white/90">vs {s12.runnerUp && <TeamName name={s12.runnerUp.name} slug={s12.runnerUp.slug} size={20} className="font-semibold text-white" />} (runner-up)</p>
             <dl className="mt-6 space-y-1 text-sm text-white/90">
               <div><dt className="inline font-semibold">Date: </dt><dd className="inline">{fmtDate(s12.finalDate, { day: "numeric", month: "long", year: "numeric" })}</dd></div>
               <div><dt className="inline font-semibold">Venue: </dt><dd className="inline">{s12.finalVenue}</dd></div>
@@ -255,10 +261,10 @@ export default async function Home() {
       <section className="container-x section" aria-labelledby="top-players">
         <SectionHead id="top-players" eyebrow="Statistics" title="Top Players of Season 12" icon={Target} action={<Link href="/stats/" className="btn-outline">Statistics hub <ArrowRight className="h-4 w-4" /></Link>} />
         <div className="grid gap-4 md:grid-cols-2">
-          {raiders[0] && <StatCard icon={Target} label="Top raider" value={<Link className="hover:text-brand-700" href={`/players/${raiders[0].player?.slug}/`}>{raiders[0].player?.name} – {raiders[0].value} raid points</Link>} note={raiders[0].team?.name} />}
-          {defenders[0] && <StatCard icon={Shield} label="Top defender" value={<Link className="hover:text-brand-700" href={`/players/${defenders[0].player?.slug}/`}>{defenders[0].player?.name} – {defenders[0].value} tackle points</Link>} note={defenders[0].team?.name} />}
+          {raiders[0] && <StatCard icon={Target} label="Top raider" value={<Link className="hover:text-brand-700" href={`/players/${raiders[0].player?.slug}/`}>{raiders[0].player?.name} – {raiders[0].value} raid points</Link>} note={raiders[0].team && <TeamName name={raiders[0].team.name} slug={raiders[0].team.slug} size={18} />} />}
+          {defenders[0] && <StatCard icon={Shield} label="Top defender" value={<Link className="hover:text-brand-700" href={`/players/${defenders[0].player?.slug}/`}>{defenders[0].player?.name} – {defenders[0].value} tackle points</Link>} note={defenders[0].team && <TeamName name={defenders[0].team.name} slug={defenders[0].team.slug} size={18} />} />}
         </div>
-        <div className="mt-6 max-w-3xl"><Prose md={s.topplayers} /></div>
+        <div className="mt-6 gap-10 lg:columns-2 [&_p]:break-inside-avoid"><Prose md={s.topplayers} /></div>
         <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <Leaderboard title="Top five raiders" rows={raiders} unit="raid pts" href="/records/most-raid-points/" />
           <Leaderboard title="Top five defenders" rows={defenders} unit="tackle pts" href="/records/most-tackle-points/" />
@@ -277,7 +283,7 @@ export default async function Home() {
       <section className="bg-white section" aria-labelledby="history">
         <div className="container-x">
           <SectionHead id="history" eyebrow="Roll of honour" title="PKL Championship History" icon={Trophy} action={<Link href="/seasons/" className="btn-outline">Season archive <ArrowRight className="h-4 w-4" /></Link>} />
-          <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+          <div className="grid items-start gap-8 lg:grid-cols-[1.6fr_1fr]">
             <div className="card overflow-hidden">
               <div className="table-scroll">
                 <table className="data-table min-w-[620px]">
@@ -288,9 +294,9 @@ export default async function Home() {
                       <tr key={x.id}>
                         <td><Link href={`/seasons/${x.slug}/`} className="font-semibold hover:text-brand-700">Season {x.id}</Link></td>
                         <td>{x.year}</td>
-                        <td>{x.champion && <Link className="font-semibold hover:text-brand-700" href={`/teams/${x.champion.slug}/`}>{x.champion.name}</Link>}</td>
+                        <td>{x.champion && <TeamName name={x.champion.name} slug={x.champion.slug} className="font-semibold" />}</td>
                         <td className="text-center font-bold">{x.finalScore}</td>
-                        <td>{x.runnerUp && <Link className="hover:text-brand-700" href={`/teams/${x.runnerUp.slug}/`}>{x.runnerUp.name}</Link>}</td>
+                        <td>{x.runnerUp && <TeamName name={x.runnerUp.name} slug={x.runnerUp.slug} />}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -312,13 +318,13 @@ export default async function Home() {
             </div>
           </div>
           <SourceNote sources={[{ name: "Pro Kabaddi League official team profiles (titles won)", url: "https://www.prokabaddi.com/teams" }, { name: "Wikipedia – Pro Kabaddi League (finals table)", url: "https://en.wikipedia.org/wiki/Pro_Kabaddi_League" }]} />
-          <div className="mt-8 max-w-3xl"><Prose md={s.history} /></div>
+          <div className="mt-8 gap-10 lg:columns-2 [&_p]:break-inside-avoid"><Prose md={s.history} /></div>
         </div>
       </section>
 
       {/* 10 + 11. POINTS & HOW IT WORKS */}
       <section className="container-x section grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <div aria-labelledby="points-system">
+        <div aria-labelledby="points-system" className="lg:sticky lg:top-24 lg:self-start">
           <SectionHead id="points-system" eyebrow="Format" title="PKL Points System" icon={Hash} />
           <Prose md={s.points} />
         </div>
@@ -332,7 +338,17 @@ export default async function Home() {
       <section className="bg-white section" aria-labelledby="team-guide">
         <div className="container-x">
           <SectionHead id="team-guide" eyebrow="Team guide" title="All 12 Team Introductions" icon={Users} />
-          <div className="columns-1 gap-10 md:columns-2 [&_h3]:break-after-avoid"><Prose md={s.teamintros} /></div>
+          <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+            {teamIntros.map(({ team, md }) => (
+              <article key={team.id} className="flex gap-4">
+                <TeamMark team={team} size={56} decorative={false} />
+                <div className="min-w-0">
+                  <h3 className="font-display text-lg font-extrabold"><Link href={`/teams/${team.slug}/`} className="hover:text-brand-700">{team.name}</Link></h3>
+                  <Prose md={md} className="mt-1" />
+                </div>
+              </article>
+            ))}
+          </div>
           <p className="mt-6 text-sm text-slate-600">Every franchise has a dedicated page with its history, official Season 12 squad, results and head-to-head record. Start with the <Link className="link" href="/teams/">teams hub</Link>.</p>
         </div>
       </section>
@@ -340,7 +356,7 @@ export default async function Home() {
       {/* 13. SEASON HISTORY */}
       <section className="container-x section" aria-labelledby="season-history">
         <SectionHead id="season-history" eyebrow="History" title="PKL Season 1–12 History" icon={History} />
-        <div className="grid gap-x-10 md:grid-cols-2"><Prose md={s.seasons} /></div>
+        <div className="gap-10 md:columns-2 xl:columns-3 [&_h3]:break-after-avoid [&_h3:first-child]:mt-0 [&_p]:break-inside-avoid"><Prose md={s.seasons} /></div>
       </section>
 
       {/* 14 + 15. AUCTION & WATCH */}
@@ -384,7 +400,7 @@ export default async function Home() {
           <div>
             <p className="eyebrow">About</p>
             <h2 id="about" className="section-title mt-1">About PKL Schedule</h2>
-            <p className="mt-3 text-sm text-slate-500">Edited by <Link className="link" href="/author/vikas-sharma/">Vikas Sharma</Link></p>
+            <p className="mt-3 text-sm text-slate-500">Written by <Link className="link" href="/author/vikas-sharma/">Vikas Sharma</Link></p>
           </div>
           <Prose md={s.about} />
         </div>

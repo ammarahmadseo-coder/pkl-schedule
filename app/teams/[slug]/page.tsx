@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TeamName, TeamNameList } from "@/components/TeamName";
 import { notFound } from "next/navigation";
 import { CalendarClock, Crown, Shield, Target, Trophy, Users } from "lucide-react";
 import {
@@ -171,12 +172,12 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
                 <caption className="sr-only">{team.name} key facts</caption>
                 <tbody>
                   {[
-                    ["Team", team.name], ["Home city", `${team.city}, ${team.state}`], ["Home venue (official profile)", team.homeVenue],
+                    ["Team", <TeamName key="t" name={team.name} slug={team.slug} link={false} />], ["Home city", `${team.city}, ${team.state}`], ["Home venue (official profile)", team.homeVenue],
                     ["Owner (official profile)", team.owner], ["League debut", `Season ${team.debutSeason}`],
                     ["Titles", titles.length ? `${titles.length} (Season ${titles.map((t) => t.id).join(", Season ")})` : "0"],
                     ["Previous season", "Season 12 (2025)"], ["Previous league position", `${ord(st.position)} of 12`], ["Previous season wins (league)", String(st.won)],
                     ["Previous season losses (league)", String(st.lost)], ["Previous season points", String(st.points)], ["Season 12 outcome", finalFinish],
-                  ].map(([k, v]) => <tr key={k}><th scope="row" className="w-1/2 !normal-case !tracking-normal !text-sm !font-medium !text-slate-600">{k}</th><td className="font-semibold">{v}</td></tr>)}
+                  ].map(([k, v]) => <tr key={String(k)}><th scope="row" className="w-1/2 !normal-case !tracking-normal !text-sm !font-medium !text-slate-600">{k}</th><td className="font-semibold">{v}</td></tr>)}
                   <tr><th scope="row" className="!normal-case !tracking-normal !text-sm !font-medium !text-slate-600">Season 13 status</th><td className="font-semibold">Awaiting official confirmation <InfoBadge label="CONFIRMED" /></td></tr>
                 </tbody>
               </table>
@@ -344,7 +345,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
           <div className="card p-4 text-sm">
             <p className="flex items-center gap-2 font-bold"><Users className="h-4 w-4 text-brand-600" />Other teams</p>
             <ul className="mt-2 space-y-1.5">
-              {standings.filter((s) => s.teamId !== team.id).map((s) => <li key={s.id}><Link href={`/teams/${s.team.slug}/`} className="hover:text-brand-700">{s.team.name}</Link></li>)}
+              {standings.filter((s) => s.teamId !== team.id).map((s) => <li key={s.id}><TeamName name={s.team.name} slug={s.team.slug} size={20} /></li>)}
             </ul>
           </div>
           <div className="card p-4 text-sm">

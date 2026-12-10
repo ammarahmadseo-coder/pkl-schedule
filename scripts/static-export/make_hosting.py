@@ -26,7 +26,7 @@ json.dump(idx, open(root / "search-index.json", "w"), ensure_ascii=False, separa
 # 404 page: a standalone page built from the About page's header and footer, with
 # every link made root-absolute so it works at any missing address.
 s = (root / "about-us" / "index.html").read_text(encoding="utf-8")
-s = re.sub(r'<script(?![^>]*data-root)[^>]*>.*?</script>', "", s, flags=re.S)
+s = re.sub(r'<script(?![^>]*(?:data-root|data-gtm))[^>]*>.*?</script>', "", s, flags=re.S)
 s = re.sub(r'<link rel="(?:preload|modulepreload)"[^>]*>', "", s)
 s = re.sub(r'<script type="application/ld\+json">.*?</script>', "", s, flags=re.S)
 s = re.sub(r'<link rel="canonical"[^>]*>|<meta property="og:[^"]*"[^>]*>|<meta name="twitter:[^"]*"[^>]*>', "", s)

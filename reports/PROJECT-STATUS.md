@@ -54,3 +54,11 @@ Still open from the audit (needs research time or owner input): Season 1–11 ma
 3. Add admin CRUD for teams, players, matches and standings, plus a media library.
 4. Write the SEO research reports, using real tool exports if the owner provides them.
 5. Make the seed skip unchanged rows. Re-seeding currently bumps every `updatedAt`, so sitemap `lastmod` values move to the seed time even when nothing changed. Hub pages now take the latest record date instead of the request time.
+
+## Update: analytics, home desktop layout, team logos (10 Dec 2026)
+
+- Google Tag Manager container `GTM-KH974T9P` (supplied by the owner) is in the `<head>` of every page, with the `<noscript>` iframe after `<body>` on Next.js pages. All 554 HTML files in the hosting package contain it. GA4 must be added as a tag inside the GTM container; the direct `NEXT_PUBLIC_GA_ID` tag now runs only when GTM is turned off, so visits are never counted twice. No form data is pushed to the dataLayer.
+- Verified in Chromium: the page requests `googletagmanager.com/gtm.js?id=GTM-KH974T9P` and `dataLayer` contains `gtm.js`. The test sandbox blocks that host, so the container itself was not downloaded here; check it in GTM Preview / GA4 DebugView after deployment.
+- Home page at 1280 and 1920 px: hero buttons in a 2x2 grid, long text in two columns, champion card and history table no longer stretched, team introductions as a 2-column grid with logos, season history in three columns, points system column sticky.
+- Team logos now appear before team names on the home page, records, seasons, season pages, team pages (other teams, key facts), player pages (team, PKL teams, career table, top matches) and the compare table headers.
+- Lighthouse mobile, home: performance 85, accessibility 100, best practices 96 (only the sandbox-blocked GTM request), SEO 100.

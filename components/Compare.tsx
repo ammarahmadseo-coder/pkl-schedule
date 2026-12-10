@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { TeamName, TeamNameList } from "@/components/TeamName";
 import { teamLogo } from "@/lib/team-assets";
 import { GroupedBars } from "./LazyCharts";
 import { Tabs } from "./Tabs";
@@ -20,7 +21,7 @@ function Table({ a, b, rows, labels }: { a: { name: string; stats: Record<string
     <div className="card overflow-hidden"><div className="table-scroll">
       <table className="data-table min-w-[420px]">
         <caption className="sr-only">{a.name} compared with {b.name}</caption>
-        <thead><tr><th scope="col">Statistic</th><th scope="col" className="text-right" style={{ color: "#B44D0A" }}>{a.name}</th><th scope="col" className="text-right">{b.name}</th></tr></thead>
+        <thead><tr><th scope="col">Statistic</th><th scope="col" className="text-right" style={{ color: "#B44D0A" }}><TeamName name={a.name} link={false} size={20} className="justify-end" /></th><th scope="col" className="text-right"><TeamName name={b.name} link={false} size={20} className="justify-end" /></th></tr></thead>
         <tbody>{rows.map((k) => {
           const x = a.stats[k], y = b.stats[k];
           const lowerBetter = /conceded/.test(k);

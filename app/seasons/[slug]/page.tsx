@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TeamName, TeamNameList } from "@/components/TeamName";
 import { notFound } from "next/navigation";
 import { getAllTeamSeasons, getAnnouncements, getLeaders, getMatches, getSeason, getSeasonFacts, getSeasons, getStandings } from "@/lib/queries";
 import { PageHeader } from "@/components/PageHeader";
@@ -59,8 +60,8 @@ async function PastSeason({ id }: { id: number }) {
         crumbs={[{ name: "Home", path: "/" }, { name: "Seasons", path: "/seasons/" }, { name: `Season ${s.id}`, path: `/seasons/${s.slug}/` }]} intro={s.summary} />
       <div className="container-x py-10">
         <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {[["Champion", s.champion?.name], ["Runner-up", s.runnerUp?.name], ["Final score", s.finalScore], ["Final venue", s.finalVenue], ["Top raider", s.topRaider], ["Top defender", s.topDefender], ["Most total points", s.mostTotalPoints], ["Teams", String(s.teamsCount)]].map(([k, v]) => (
-            <div key={k} className="card p-4"><dt className="text-xs text-slate-500">{k}</dt><dd className="mt-1 font-bold">{v ?? "—"}</dd></div>
+          {[["Champion", s.champion ? <TeamName key="c" name={s.champion.name} slug={s.champion.slug} /> : null], ["Runner-up", s.runnerUp ? <TeamName key="r" name={s.runnerUp.name} slug={s.runnerUp.slug} /> : null], ["Final score", s.finalScore], ["Final venue", s.finalVenue], ["Top raider", s.topRaider], ["Top defender", s.topDefender], ["Most total points", s.mostTotalPoints], ["Teams", String(s.teamsCount)]].map(([k, v]) => (
+            <div key={String(k)} className="card p-4"><dt className="text-xs text-slate-500">{k}</dt><dd className="mt-1 font-bold">{v ?? "—"}</dd></div>
           ))}
         </dl>
         <div className="prose prose-slate mt-8 max-w-none"><h2>Format</h2><p>{s.format}</p></div>
