@@ -71,6 +71,54 @@
   .status-icon-open { @apply bg-brand-50 text-brand-600 ring-brand-500/20; }
   .status-icon-set { @apply bg-emerald-50 text-emerald-700 ring-emerald-600/20; }
 
+  /* Home: championship wall */
+  .final-card { @apply relative min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg; background-image: linear-gradient(160deg, color-mix(in srgb, var(--team, #f97316) 10%, transparent), transparent 55%); }
+  .final-card::before { content: ""; @apply absolute inset-x-0 top-0 h-1; background: var(--team, #f97316); }
+  .final-card-current { @apply border-amber-300 ring-2 ring-amber-300/60; }
+  .final-chip { @apply rounded-full bg-navy-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white; }
+  .final-score { @apply shrink-0 rounded-lg bg-navy-950 px-2.5 py-1 font-display text-sm font-extrabold tracking-wide text-amber-300 tabular-nums; }
+  .facts-ribbon { @apply grid grid-cols-2 overflow-hidden rounded-2xl bg-navy-900 lg:grid-cols-4; background-image: radial-gradient(circle at 100% 0%, rgba(249,115,22,0.28), transparent 45%); }
+  .facts-ribbon-item { @apply border-b border-r border-white/10 px-5 py-5; }
+  .cabinet { @apply rounded-2xl bg-navy-950 p-5 sm:p-6; background-image: radial-gradient(circle at 0% 0%, rgba(251,191,36,0.16), transparent 50%); }
+  .cabinet-row { @apply flex items-center gap-3; }
+  .editorial { @apply rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8; border-left: 4px solid var(--color-brand-500); }
+
+  /* Home: points band */
+  .points-band { @apply relative overflow-hidden bg-navy-950; background-image: radial-gradient(circle at 85% 10%, rgba(249,115,22,0.22), transparent 40%), linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.03) 60%); }
+  .point-tile { @apply flex flex-col rounded-2xl p-5 ring-1 ring-inset; }
+  .point-tile-win { @apply bg-emerald-500/15 text-emerald-200 ring-emerald-400/30; }
+  .point-tile-loss { @apply bg-white/5 text-slate-200 ring-white/15; }
+  .point-tile-tie { @apply bg-amber-400/15 text-amber-100 ring-amber-300/30; }
+
+  /* Home: rule cards */
+  .rule-card { @apply relative flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-brand-400/60 hover:shadow-md; }
+  .rule-icon { @apply flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-500/20; }
+  .rule-prose { @apply text-sm; }
+  .rule-prose p { @apply my-2 leading-6; }
+
+  /* Home: team guide */
+  .team-guide-card { @apply relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 pl-6 transition hover:shadow-md; }
+  .team-guide-card::before { content: ""; @apply absolute inset-y-0 left-0 w-1.5; background: var(--team, #f97316); }
+  .team-guide-prose { @apply text-sm; }
+  .team-guide-prose p { @apply my-2 leading-6; }
+
+  /* Home: season timeline */
+  .timeline { @apply relative space-y-5 pl-12 lg:grid lg:grid-cols-2 lg:gap-x-20 lg:gap-y-5 lg:space-y-0 lg:pl-0; }
+  .timeline::before { content: ""; @apply absolute top-2 bottom-2 left-[17px] w-0.5 bg-gradient-to-b from-brand-500 via-amber-400 to-navy-700 lg:left-1/2 lg:-ml-px; }
+  .timeline-item { @apply relative; }
+  .timeline-right { @apply lg:mt-20; }
+  .timeline-dot { @apply absolute top-3 -left-12 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 font-display text-sm font-extrabold text-white ring-4 ring-slate-50; }
+  .timeline-left .timeline-dot { @apply lg:left-auto lg:-right-[58px]; }
+  .timeline-right .timeline-dot { @apply lg:-left-[58px]; }
+  .timeline-card { @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5; }
+  .timeline-prose { @apply text-sm; }
+  .timeline-prose p { @apply my-1 leading-6; }
+
+  /* Home: auction steps + watch card */
+  .step-card { @apply flex gap-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4; }
+  .step-num { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-900 font-display text-sm font-extrabold text-amber-300; }
+  .watch-card { @apply rounded-3xl bg-navy-950 p-6 sm:p-8 lg:sticky lg:top-24; background-image: radial-gradient(circle at 100% 0%, rgba(249,115,22,0.25), transparent 45%); }
+
   .link { @apply font-medium text-brand-700 underline decoration-brand-400/40 underline-offset-2 hover:decoration-brand-600; }
 
   /* Tables: readable on phones (15px), zebra rows, sticky header, clear numbers. */

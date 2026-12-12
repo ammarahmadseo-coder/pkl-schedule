@@ -13,6 +13,7 @@ import { Logo } from "@/components/Logo";
 import { InfoBadge, LabelLegend } from "@/components/InfoBadge";
 import { StatCard } from "@/components/Stat";
 import { StatPanel } from "@/components/StatPanel";
+import { AuctionSteps, ChampionWall, FinalFacts, PointsBand, RuleCards, SeasonTimeline, TeamGuide, TrophyCabinet } from "@/components/home/HomeSections";
 import { StandingsTable } from "@/components/StandingsTable";
 import { TeamMark } from "@/components/TeamMark";
 import { TeamName } from "@/components/TeamName";
@@ -285,72 +286,42 @@ export default async function Home() {
       <section className="bg-white section" aria-labelledby="history">
         <div className="container-x">
           <SectionHead id="history" eyebrow="Roll of honour" title="PKL Championship History" icon={Trophy} action={<Link href="/seasons/" className="btn-outline">Season archive <ArrowRight className="h-4 w-4" /></Link>} />
-          <div className="grid items-start gap-8 lg:grid-cols-[1.6fr_1fr]">
-            <div className="card overflow-hidden">
-              <div className="table-scroll">
-                <table className="data-table min-w-[620px]">
-                  <caption className="sr-only">Pro Kabaddi League champions and runners-up, Seasons 1 to 12</caption>
-                  <thead><tr><th scope="col">Season</th><th scope="col">Year</th><th scope="col">Champion</th><th scope="col" className="text-center">Final</th><th scope="col">Runner-up</th></tr></thead>
-                  <tbody>
-                    {completed.map((x) => (
-                      <tr key={x.id}>
-                        <td><Link href={`/seasons/${x.slug}/`} className="font-semibold hover:text-brand-700">Season {x.id}</Link></td>
-                        <td>{x.year}</td>
-                        <td>{x.champion && <TeamName name={x.champion.name} slug={x.champion.slug} className="font-semibold" />}</td>
-                        <td className="text-center font-bold">{x.finalScore}</td>
-                        <td>{x.runnerUp && <TeamName name={x.runnerUp.name} slug={x.runnerUp.slug} />}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <div>
-              <h3 className="text-lg font-extrabold">Championship leaderboard</h3>
-              <ol className="mt-3 space-y-2">
-                {titleCount.map(({ team, seasons: won, finals }) => (
-                  <li key={team.id} className="flex items-center gap-3 rounded-xl border border-slate-100 px-3 py-2">
-                    <TeamMark team={team} size={28} />
-                    <Link href={`/teams/${team.slug}/`} className="flex-1 text-sm font-semibold hover:text-brand-700">{team.name}</Link>
-                    <span className="text-[13px] text-slate-600">{won.length ? `S${won.join(", S")}` : finals ? `${finals} final${finals > 1 ? "s" : ""}` : "—"}</span>
-                    <span className="w-6 text-right font-display text-lg font-extrabold">{won.length}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+          <FinalFacts seasons={completed} />
+          <div className="mt-8 grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+            <ChampionWall seasons={completed} />
+            <TrophyCabinet rows={titleCount} />
           </div>
           <SourceNote sources={[{ name: "Pro Kabaddi League official team profiles (titles won)", url: "https://www.prokabaddi.com/teams" }, { name: "Wikipedia – Pro Kabaddi League (finals table)", url: "https://en.wikipedia.org/wiki/Pro_Kabaddi_League" }]} />
-          <div className="mt-8 gap-10 lg:columns-2 [&_p]:break-inside-avoid"><Prose md={s.history} /></div>
+          <div className="editorial mt-8">
+            <p className="eyebrow">The story so far</p>
+            <div className="mt-3 gap-10 lg:columns-2 [&_p]:break-inside-avoid"><Prose md={s.history} /></div>
+          </div>
         </div>
       </section>
 
-      {/* 10 + 11. POINTS & HOW IT WORKS */}
-      <section className="container-x section grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <div aria-labelledby="points-system" className="lg:sticky lg:top-24 lg:self-start">
-          <SectionHead id="points-system" eyebrow="Format" title="PKL Points System" icon={Hash} />
-          <Prose md={s.points} />
+      {/* 10. POINTS */}
+      <section className="points-band" aria-labelledby="points-system">
+        <div className="container-x grid gap-8 py-14 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <div>
+            <p className="eyebrow flex items-center gap-1.5 text-brand-400"><Hash className="h-4 w-4" />Format</p>
+            <h2 id="points-system" className="mt-1 scroll-mt-24 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">PKL Points System</h2>
+            <p className="mt-3 max-w-sm text-sm text-slate-400">How league points were awarded in Season 12, and why older tables are not comparable.</p>
+          </div>
+          <div><PointsBand md={s.points} /></div>
         </div>
-        <div aria-labelledby="how-pkl-works">
-          <SectionHead id="how-pkl-works" eyebrow="For new fans" title="How Pro Kabaddi Works" icon={Activity} />
-          <Prose md={s.howitworks} />
-        </div>
+      </section>
+
+      {/* 11. HOW IT WORKS */}
+      <section className="container-x section" aria-labelledby="how-pkl-works">
+        <SectionHead id="how-pkl-works" eyebrow="For new fans" title="How Pro Kabaddi Works" icon={Activity} />
+        <RuleCards md={s.howitworks} />
       </section>
 
       {/* 12. TEAM INTRODUCTIONS */}
       <section className="bg-white section" aria-labelledby="team-guide">
         <div className="container-x">
-          <SectionHead id="team-guide" eyebrow="Team guide" title="All 12 Team Introductions" icon={Users} />
-          <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
-            {teamIntros.map(({ team, md }) => (
-              <article key={team.id} className="flex gap-4">
-                <TeamMark team={team} size={56} decorative={false} />
-                <div className="min-w-0">
-                  <h3 className="font-display text-lg font-extrabold"><Link href={`/teams/${team.slug}/`} className="hover:text-brand-700">{team.name}</Link></h3>
-                  <Prose md={md} className="mt-1" />
-                </div>
-              </article>
-            ))}
-          </div>
+          <SectionHead id="team-guide" eyebrow="Team guide" title="All 12 Team Introductions" icon={Users} action={<Link href="/teams/" className="btn-outline">Teams hub <ArrowRight className="h-4 w-4" /></Link>} />
+          <TeamGuide intros={teamIntros} titles={new Map(titleCount.map((r) => [r.team.id, r.seasons.length]))} />
           <p className="mt-6 text-sm text-slate-600">Every franchise has a dedicated page with its history, official Season 12 squad, results and head-to-head record. Start with the <Link className="link" href="/teams/">teams hub</Link>.</p>
         </div>
       </section>
@@ -358,25 +329,27 @@ export default async function Home() {
       {/* 13. SEASON HISTORY */}
       <section className="container-x section" aria-labelledby="season-history">
         <SectionHead id="season-history" eyebrow="History" title="PKL Season 1–12 History" icon={History} />
-        <div className="gap-10 md:columns-2 xl:columns-3 [&_h3]:break-after-avoid [&_h3:first-child]:mt-0 [&_p]:break-inside-avoid"><Prose md={s.seasons} /></div>
+        <SeasonTimeline md={s.seasons} seasons={completed} />
       </section>
 
       {/* 14 + 15. AUCTION & WATCH */}
       <section className="bg-white section">
-        <div className="container-x grid gap-10 lg:grid-cols-2">
+        <div className="container-x grid items-start gap-10 lg:grid-cols-[1.35fr_1fr]">
           <div aria-labelledby="auction">
             <SectionHead id="auction" eyebrow="Squad building" title="PKL Auction Information" icon={Gavel} />
-            <Prose md={s.auction} />
+            <AuctionSteps md={s.auction} />
             <Link href="/auction/" className="btn-outline mt-5">Auction guide <ArrowRight className="h-4 w-4" /></Link>
           </div>
-          <div aria-labelledby="where-to-watch">
-            <SectionHead id="where-to-watch" eyebrow="Broadcast" title="Where to Watch PKL" icon={Tv} />
-            <Prose md={s.watch} />
+          <aside aria-labelledby="where-to-watch" className="watch-card">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-lg shadow-brand-500/30"><Tv aria-hidden className="h-6 w-6" /></span>
+            <p className="eyebrow mt-5 text-brand-400">Broadcast</p>
+            <h2 id="where-to-watch" className="mt-1 scroll-mt-24 font-display text-2xl font-extrabold text-white sm:text-3xl">Where to Watch PKL</h2>
+            <Prose md={s.watch} className="prose-invert mt-3 prose-p:text-slate-300 prose-strong:text-white prose-a:text-brand-400" />
             <StatPanel text cols={2} className="mt-5" label="Broadcasters" items={[
               { label: "Season 12 (historical)", icon: <History aria-hidden />, value: "Star Sports · JioHotstar" },
               { label: "Season 13", icon: <Tv aria-hidden />, value: "Not confirmed" },
             ]} />
-          </div>
+          </aside>
         </div>
       </section>
 
