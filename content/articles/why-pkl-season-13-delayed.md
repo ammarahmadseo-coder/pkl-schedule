@@ -1,6 +1,6 @@
 ---
 title: Why Is PKL Season 13 Delayed? The Full Story Behind the Wait
-seoTitle: Why Is PKL Season 13 Delayed? Media Rights, Calendar and What's Next
+seoTitle: "Why Is PKL Season 13 Delayed? Media Rights and Calendar"
 metaDescription: PKL Season 13 has not started and reports now point to June–July 2027. The three reasons behind the delay, a timeline of every report, how this gap compares with past seasons and what must happen before a schedule is out.
 excerpt: Season 12 ended on October 31, 2025, and there is still no Season 13 date. Reports blame an unsigned broadcast deal and a busy international calendar. Here is the full picture, kept separate from what is officially confirmed.
 category: season-13-updates

@@ -1,6 +1,6 @@
 ---
 title: Cookie Policy
-seoTitle: Cookie Policy | PKL Schedule
+seoTitle: "Cookie Policy: Cookies and Ads on PKL Schedule"
 metaDescription: Which cookies PKL Schedule and its partners use, including Google Analytics through Google Tag Manager and Google AdSense advertising cookies, why they are used and how to control or delete them.
 ---
 _Last reviewed: 10 December 2026_

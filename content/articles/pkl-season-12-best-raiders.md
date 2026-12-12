@@ -1,6 +1,6 @@
 ---
 title: PKL Season 12 Best Raiders: Who Led Beyond the Raid Points Table
-seoTitle: PKL Season 12 Best Raiders: Points, Super 10s and Strike Rate
+seoTitle: "PKL Season 12 Best Raiders: Points, Super 10s, Strike Rate"
 metaDescription: Ayan Lohchab topped Season 12 with 316 raid points, but Devank Dalal averaged 16.94 a match and hit a Super 10 in 15 of 16 games. The best raiders by every official measure.
 excerpt: Raid points tell only part of the story. Using the league's official Season 12 statistics, we compare the top raiders on volume, rate, Super 10s, do-or-die raids and Super Raids.
 category: player-statistics

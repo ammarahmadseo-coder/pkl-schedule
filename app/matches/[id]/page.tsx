@@ -42,6 +42,13 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
   const all = await getMatches(m.seasonId);
   const idx = all.findIndex((x) => x.id === m.id);
   const prev = all[idx - 1], next = all[idx + 1];
+  // Context from verified data: final standings, form before this match, other meetings.
+  const standings = await prisma.standing.findMany({ where: { seasonId: m.seasonId, teamId: { in: [m.homeTeamId, m.awayTeamId] } }, orderBy: { position: "asc" } });
+  const formBefore = (teamId: number) => {
+    const played = all.slice(0, idx).filter((x) => x.status === "COMPLETED" && (x.homeTeamId === teamId || x.awayTeamId === teamId));
+    return { played: played.length, won: played.filter((x) => x.winnerId === teamId).length };
+  };
+  const meetings = all.filter((x) => x.id !== m.id && ((x.homeTeamId === m.homeTeamId && x.awayTeamId === m.awayTeamId) || (x.homeTeamId === m.awayTeamId && x.awayTeamId === m.homeTeamId)));
   const done = m.status === "COMPLETED";
   const winner = m.winner, loser = winner?.id === m.homeTeamId ? m.awayTeam : m.homeTeam;
   const perfFor = (slug: string) => m.performances.filter((p) => p.teamSlug === slug);
@@ -58,6 +65,8 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
     homeTeam: { "@type": "SportsTeam", name: m.homeTeam.name, url: abs(`/teams/${m.homeTeam.slug}/`) },
     awayTeam: { "@type": "SportsTeam", name: m.awayTeam.name, url: abs(`/teams/${m.awayTeam.slug}/`) },
     superEvent: { "@type": "SportsEvent", name: `Pro Kabaddi League Season ${m.seasonId}` },
+    description: desc, image: abs(`/images/og/generated/matches/${m.id}.jpg`),
+    organizer: { "@type": "SportsOrganization", name: "Pro Kabaddi League" },
   };
 
   return (
@@ -66,11 +75,11 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
         crumbs={[{ name: "Home", path: "/" }, { name: "Results", path: "/results/" }, { name: `${m.homeTeam.shortName} vs ${m.awayTeam.shortName}`, path: `/matches/${m.id}/` }]} />
       <div className="container-x py-10">
         <section className="card p-6" aria-label="Score">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
             {[m.homeTeam, null, m.awayTeam].map((t, i) => t ? (
               <Link key={t.id} href={`/teams/${t.slug}/`} className={`flex flex-col items-center gap-2 text-center ${m.winnerId === t.id ? "" : "opacity-80"}`}>
-                <TeamMark team={t} size={64} />
-                <span className="font-bold">{t.name}</span>
+                <TeamMark team={t} size={64} priority />
+                <span className="break-words font-bold [overflow-wrap:anywhere]">{t.name}</span>
                 {m.winnerId === t.id && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700"><Trophy className="h-3 w-3" />Won</span>}
               </Link>
             ) : (
@@ -89,6 +98,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
         <div className="prose prose-slate mt-8 max-w-none">
           <h2>Match summary</h2>
           <p>{desc} This was {m.name} of <Link href={`/seasons/season-${m.seasonId}/`}>PKL Season {m.seasonId}</Link>{m.stage !== "League" ? `, part of the ${m.stage.toLowerCase()} stage` : ""}.</p>
+          {[m.homeTeam, m.awayTeam].map((t) => { const f = formBefore(t.id); return f.played > 0 ? <p key={t.id}>Before this match, <Link href={`/teams/${t.slug}/`}>{t.name}</Link> had won {f.won} of their {f.played} Season {m.seasonId} matches.</p> : <p key={t.id}>This was <Link href={`/teams/${t.slug}/`}>{t.name}</Link>&apos;s first match of Season {m.seasonId}.</p>; })}
           {m.tieBreaker && <p>Since Season 12, league and playoff matches that finish level go to a tie-breaker instead of ending as a tie. See <Link href="/kabaddi-scoring-system/">how kabaddi scoring works</Link>.</p>}
         </div>
 
@@ -112,6 +122,29 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
               ))}
             </div>
             <p className="mt-2 text-[13px] text-slate-600">The official match centre lists the leading performers for each team, not the full box score.</p>
+          </section>
+        )}
+        {standings.length === 2 && (
+          <section className="mt-8" aria-labelledby="standing">
+            <h2 id="standing" className="section-title">Where both teams finished in Season {m.seasonId}</h2>
+            <div className="card mt-4 overflow-x-auto">
+              <table className="data-table">
+                <caption className="sr-only">Final Season {m.seasonId} league standing of both teams</caption>
+                <thead><tr><th scope="col">Team</th><th scope="col" className="text-right">Pos</th><th scope="col" className="text-right">P</th><th scope="col" className="text-right">W</th><th scope="col" className="text-right">L</th><th scope="col" className="text-right">T</th><th scope="col" className="text-right">Pts</th></tr></thead>
+                <tbody>
+                  {standings.map((st) => { const t = st.teamId === m.homeTeamId ? m.homeTeam : m.awayTeam; return (
+                    <tr key={st.id}><td><Link href={`/teams/${t.slug}/`} className="flex items-center gap-2 font-semibold hover:text-brand-700"><TeamMark team={t} size={24} />{t.name}</Link></td><td className="text-right tabular">{st.position}</td><td className="text-right tabular">{st.played}</td><td className="text-right tabular">{st.won}</td><td className="text-right tabular">{st.lost}</td><td className="text-right tabular">{st.tied}</td><td className="text-right font-bold tabular">{st.points}</td></tr>
+                  ); })}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-sm text-slate-600">Final league table, before the playoffs. See the full <Link className="link" href="/points-table/">PKL points table</Link>.</p>
+          </section>
+        )}
+        {meetings.length > 0 && (
+          <section className="mt-8" aria-labelledby="meetings">
+            <h2 id="meetings" className="section-title">Other {m.homeTeam.shortName} v {m.awayTeam.shortName} matches in Season {m.seasonId}</h2>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">{meetings.map((x) => <MatchCard key={x.id} m={x} />)}</div>
           </section>
         )}
         <SourceNote sources={[{ name: m.source.name, url: m.source.url }]} />

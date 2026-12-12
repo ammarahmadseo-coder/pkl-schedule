@@ -1,0 +1,378 @@
+{
+ "reviewed": "2026-12-12",
+ "use": {
+  "batch-01/01-homepage.webp": {
+   "path": "/",
+   "kind": "pages",
+   "slug": "home",
+   "alt": "Illustrated kabaddi raider diving for the line under stadium lights, with the PKL Schedule logo and a Season 13 headline"
+  },
+  "batch-01/06-teams.webp": {
+   "path": "/teams/",
+   "kind": "pages",
+   "slug": "teams",
+   "alt": "Twelve plain kabaddi jerseys in different team colours hung above an illustrated kabaddi court"
+  },
+  "batch-01/07-players.webp": {
+   "path": "/players/",
+   "kind": "pages",
+   "slug": "players",
+   "alt": "Group of illustrated kabaddi players in purple and orange kits, one pointing forward, beside a player directory headline"
+  },
+  "batch-01/10-auction.webp": {
+   "path": "/auction/",
+   "kind": "pages",
+   "slug": "auction",
+   "alt": "Illustrated auction scene with a gavel on a PKL Auction stand, a raised bid paddle and a retentions checklist"
+  },
+  "batch-02/01-seasons.webp": {
+   "path": "/seasons/",
+   "kind": "pages",
+   "slug": "seasons",
+   "alt": "Golden champions trophy beside a timeline of season markers from S1 to S13, with an illustrated raider on the mat"
+  },
+  "batch-02/02-news.webp": {
+   "path": "/news/",
+   "kind": "pages",
+   "slug": "news",
+   "alt": "Illustrated sports newsroom with a breaking news screen, a microphone and panels for team, player and Season 13 updates"
+  },
+  "batch-02/03-blog.webp": {
+   "path": "/blog/",
+   "kind": "pages",
+   "slug": "blog",
+   "alt": "Laptop showing a kabaddi blog, stacked books labelled seasons, teams and players, and a trophy, in an illustrated arena"
+  },
+  "batch-02/04-how-to-play-kabaddi.webp": {
+   "path": "/how-to-play-kabaddi/",
+   "kind": "pages",
+   "slug": "how-to-play-kabaddi",
+   "alt": "Beginner's diagram of a kabaddi raid in four steps, with a simple court showing the baulk, mid and bonus lines"
+  },
+  "batch-02/05-kabaddi-rules.webp": {
+   "path": "/kabaddi-rules/",
+   "kind": "pages",
+   "slug": "kabaddi-rules",
+   "alt": "Referee's whistle and a kabaddi rulebook clipboard, with icons for raiding, tackling, scoring, fouls and match format"
+  },
+  "batch-02/06-kabaddi-positions.webp": {
+   "path": "/kabaddi-positions/",
+   "kind": "pages",
+   "slug": "kabaddi-positions",
+   "alt": "Illustrated kabaddi court with labels marking the raider, two corners, two covers and an all-rounder"
+  },
+  "batch-02/07-kabaddi-scoring-system.webp": {
+   "path": "/kabaddi-scoring-system/",
+   "kind": "pages",
+   "slug": "kabaddi-scoring-system",
+   "alt": "Kabaddi scoring guide: one point for a raid or tackle touch, two for an all out, one for a bonus, with a sample Team A v Team B scoreboard"
+  },
+  "batch-02/08-kabaddi-match-duration.webp": {
+   "path": "/kabaddi-match-duration/",
+   "kind": "pages",
+   "slug": "kabaddi-match-duration",
+   "alt": "Stopwatch reading 40:00 beside panels for a 20-minute first half, a 5-minute interval and a 20-minute second half"
+  },
+  "batch-02/09-kabaddi-terms.webp": {
+   "path": "/kabaddi-terms/",
+   "kind": "pages",
+   "slug": "kabaddi-terms",
+   "alt": "Glossary graphic defining raid, tackle, all out, bonus and do-or-die around an open dictionary icon"
+  },
+  "batch-02/10-about-us.webp": {
+   "path": "/about-us/",
+   "kind": "pages",
+   "slug": "about-us",
+   "alt": "Illustrated desk with a laptop showing PKL Schedule, a microphone and fans, under an independent kabaddi coverage headline"
+  },
+  "batch-03/03-do-or-die-raid-explained.webp": {
+   "path": "/blog/do-or-die-raid-explained/",
+   "kind": "blog",
+   "slug": "do-or-die-raid-explained",
+   "alt": "Raider in orange reaching past the raid line towards four defenders, with a do-or-die situation label"
+  },
+  "batch-03/05-most-successful-pkl-teams.webp": {
+   "path": "/blog/most-successful-pkl-teams/",
+   "kind": "blog",
+   "slug": "most-successful-pkl-teams",
+   "alt": "Row of golden trophies in front of silhouetted players celebrating with raised arms"
+  },
+  "batch-03/07-pkl-season-12-best-defenders.webp": {
+   "path": "/blog/pkl-season-12-best-defenders/",
+   "kind": "blog",
+   "slug": "pkl-season-12-best-defenders",
+   "alt": "Illustrated defenders in purple pinning a raider to the mat, beside a Season 12 best defenders shield"
+  },
+  "batch-03/09-pkl-season-12-tie-breakers-explained.webp": {
+   "path": "/blog/pkl-season-12-tie-breakers-explained/",
+   "kind": "blog",
+   "slug": "pkl-season-12-tie-breakers-explained",
+   "alt": "Tie-breaker explainer showing a level 30–30 Team A v Team B scoreboard, five raids per side and a golden raid"
+  },
+  "batch-03/13-top-10-raiders-pkl-history.webp": {
+   "path": "/blog/top-10-raiders-pkl-history/",
+   "kind": "blog",
+   "slug": "top-10-raiders-pkl-history",
+   "alt": "Unnamed illustrated raiders behind a podium numbered one to ten, with hall of fame banners"
+  },
+  "batch-04/04-pkl-13-auction-date-status.webp": {
+   "path": "/news/pkl-13-auction-date-status/",
+   "kind": "news",
+   "slug": "pkl-13-auction-date-status",
+   "alt": "Gavel on a PKL Auction stand next to a desk calendar marked with a question mark"
+  },
+  "batch-04/05-pkl-media-rights-season-13-explained.webp": {
+   "path": "/news/pkl-media-rights-season-13-explained/",
+   "kind": "news",
+   "slug": "pkl-media-rights-season-13-explained",
+   "alt": "Broadcast control room with a TV camera, mixing desk and screens showing a kabaddi match"
+  },
+  "batch-04/06-pkl-season-12-playoffs-recap.webp": {
+   "path": "/news/pkl-season-12-playoffs-recap/",
+   "kind": "news",
+   "slug": "pkl-season-12-playoffs-recap",
+   "alt": "Illustrated raider diving on the mat beside an empty playoff bracket and a trophy"
+  },
+  "batch-04/07-pkl-season-13-start-date-latest.webp": {
+   "path": "/news/pkl-season-13-start-date-latest/",
+   "kind": "news",
+   "slug": "pkl-season-13-start-date-latest",
+   "alt": "Large calendar icon with a check mark beside illustrated players in a tackle, under a Season 13 start date headline"
+  },
+  "batch-06/07-season-7.webp": {
+   "path": "/seasons/season-7/",
+   "kind": "seasons",
+   "slug": "season-7",
+   "alt": "Season 7 (2019) title card with a champion's trophy, a film strip of history panels and illustrated raiders"
+  },
+  "batch-06/08-season-8.webp": {
+   "path": "/seasons/season-8/",
+   "kind": "seasons",
+   "slug": "season-8",
+   "alt": "Season 8 (2021–22) title card with a trophy and illustrated players in a chain tackle"
+  },
+  "batch-06/09-season-9.webp": {
+   "path": "/seasons/season-9/",
+   "kind": "seasons",
+   "slug": "season-9",
+   "alt": "Season 9 (2022) recap card with a raider in orange stretching through three defenders"
+  },
+  "batch-06/10-season-10.webp": {
+   "path": "/seasons/season-10/",
+   "kind": "seasons",
+   "slug": "season-10",
+   "alt": "Season 10 (2023–24) title card with a champion's trophy and an illustrated raid"
+  },
+  "batch-06/11-season-11.webp": {
+   "path": "/seasons/season-11/",
+   "kind": "seasons",
+   "slug": "season-11",
+   "alt": "Season 11 (2024) title card with a trophy, fireworks and defenders tackling a raider"
+  },
+  "batch-06/12-season-12.webp": {
+   "path": "/seasons/season-12/",
+   "kind": "seasons",
+   "slug": "season-12",
+   "alt": "Season 12 (2025) title card with a trophy, an illustrated player portrait and a raid in progress"
+  },
+  "batch-06/13-season-13.webp": {
+   "path": "/seasons/season-13/",
+   "kind": "seasons",
+   "slug": "season-13",
+   "alt": "Season 13 card with icons for start date, auction and transfer market updates, and a gavel"
+  },
+  "batch-07/01-compare.webp": {
+   "path": "/stats/compare/",
+   "kind": "stats",
+   "slug": "compare",
+   "alt": "Comparison tool graphic with team v team and player v player radar charts"
+  },
+  "batch-07/02-high-5s.webp": {
+   "path": "/stats/high-5s/",
+   "kind": "stats",
+   "slug": "high-5s",
+   "alt": "Illustrated defenders completing a tackle beneath a raised-hand shield, for Season 12 High 5 leaders"
+  },
+  "batch-07/03-player-avg-raid-points.webp": {
+   "path": "/stats/player-avg-raid-points/",
+   "kind": "stats",
+   "slug": "player-avg-raid-points",
+   "alt": "Raider stretching for the line beside a rising bar chart, for raid points per match"
+  },
+  "batch-07/04-player-avg-tackle-points.webp": {
+   "path": "/stats/player-avg-tackle-points/",
+   "kind": "stats",
+   "slug": "player-avg-tackle-points",
+   "alt": "Defenders holding a raider down on the mat, for tackle points per match"
+  },
+  "batch-07/05-player-dod-raid-points.webp": {
+   "path": "/stats/player-dod-raid-points/",
+   "kind": "stats",
+   "slug": "player-dod-raid-points",
+   "alt": "Raider diving past defenders beside a glowing do-or-die raid timer"
+  },
+  "batch-07/06-player-raid-points.webp": {
+   "path": "/stats/player-raid-points/",
+   "kind": "stats",
+   "slug": "player-raid-points",
+   "alt": "Raider in a purple kit sliding forward beside a rising bar chart topped with a crown"
+  },
+  "batch-07/07-player-successful-raid-percent.webp": {
+   "path": "/stats/player-successful-raid-percent/",
+   "kind": "stats",
+   "slug": "player-successful-raid-percent",
+   "alt": "Raider touching a target on the mat beside a success-rate dial and bar chart"
+  },
+  "batch-07/08-player-successful-raids.webp": {
+   "path": "/stats/player-successful-raids/",
+   "kind": "stats",
+   "slug": "player-successful-raids",
+   "alt": "Motion sequence of a raider reaching to touch a defender, for successful raids"
+  },
+  "batch-07/09-player-successful-tackle-percent.webp": {
+   "path": "/stats/player-successful-tackle-percent/",
+   "kind": "stats",
+   "slug": "player-successful-tackle-percent",
+   "alt": "Defenders stopping a raider beside a shield and three check marks, for tackle success rate"
+  },
+  "batch-07/10-player-successful-tackles.webp": {
+   "path": "/stats/player-successful-tackles/",
+   "kind": "stats",
+   "slug": "player-successful-tackles",
+   "alt": "Defenders piling on a raider beside an unfilled one-to-five tackle leaderboard"
+  },
+  "batch-07/11-player-super-raids.webp": {
+   "path": "/stats/player-super-raids/",
+   "kind": "stats",
+   "slug": "player-super-raids",
+   "alt": "Raider breaking past several defenders beside an unfilled super raid leaderboard"
+  },
+  "batch-07/12-player-super-tackles.webp": {
+   "path": "/stats/player-super-tackles/",
+   "kind": "stats",
+   "slug": "player-super-tackles",
+   "alt": "Three defenders tackling a raider together beside a shield, for super tackles"
+  },
+  "batch-07/15-super-10s.webp": {
+   "path": "/stats/super-10s/",
+   "kind": "stats",
+   "slug": "super-10s",
+   "alt": "Raider celebrating on one knee beside a golden number 10 trophy, for Super 10s"
+  },
+  "batch-08/05-most-super-raids.webp": {
+   "path": "/records/most-super-raids/",
+   "kind": "records",
+   "slug": "most-super-raids",
+   "alt": "Raider in purple diving low past defenders, for the all-time super raids record"
+  },
+  "batch-08/07-most-tackle-points.webp": {
+   "path": "/records/most-tackle-points/",
+   "kind": "records",
+   "slug": "most-tackle-points",
+   "alt": "Close-up of a defender wrapping up a raider on the mat, for all-time tackle points"
+  },
+  "batch-10/01-auction-news.webp": {
+   "path": "/category/auction-news/",
+   "kind": "categories",
+   "slug": "auction-news",
+   "alt": "Illustrated auction hall with a bid paddle, an auctioneer's podium, team strategy boards and a live news screen"
+  },
+  "batch-10/03-historical-kabaddi.webp": {
+   "path": "/category/historical-kabaddi/",
+   "kind": "categories",
+   "slug": "historical-kabaddi",
+   "alt": "Sepia village kabaddi scene blending into a modern indoor league match, with a timeline from ancient roots to the league era"
+  },
+  "batch-10/04-kabaddi-explained.webp": {
+   "path": "/category/kabaddi-explained/",
+   "kind": "categories",
+   "slug": "kabaddi-explained",
+   "alt": "Beginner's court diagram showing a raider, defenders, the mid line and baulk line, with notes on how a raid works"
+  },
+  "batch-10/05-kabaddi-rules.webp": {
+   "path": "/category/kabaddi-rules/",
+   "kind": "categories",
+   "slug": "kabaddi-rules",
+   "alt": "Referee signalling beside a rulebook and whistle, with court markings and a list of rule topics"
+  },
+  "batch-10/06-match-analysis.webp": {
+   "path": "/category/match-analysis/",
+   "kind": "categories",
+   "slug": "match-analysis",
+   "alt": "Analyst at a tactics board with raid-zone heatmaps and match clips on screens"
+  },
+  "batch-10/07-match-reports.webp": {
+   "path": "/category/match-reports/",
+   "kind": "categories",
+   "slug": "match-reports",
+   "alt": "Reporter with a microphone at courtside while illustrated players celebrate, with a match report checklist"
+  },
+  "batch-10/08-pkl-news.webp": {
+   "path": "/category/pkl-news/",
+   "kind": "categories",
+   "slug": "pkl-news",
+   "alt": "Illustrated player shouting in front of a news studio with a breaking news banner and update panels"
+  },
+  "batch-10/09-pkl-records.webp": {
+   "path": "/category/pkl-records/",
+   "kind": "categories",
+   "slug": "pkl-records",
+   "alt": "Hall of fame scene with a trophy on a plinth, an open record book and leather-bound volumes"
+  },
+  "batch-10/10-player-news.webp": {
+   "path": "/category/player-news/",
+   "kind": "categories",
+   "slug": "player-news",
+   "alt": "Illustrated raider reaching forward beside microphones, a newspaper and a transfer update card"
+  }
+ },
+ "quarantine": {
+  "batch-01/02-schedule.webp": "Shows invented fixture times (7:30 PM to 9:00 PM) for a season with no published fixtures",
+  "batch-01/03-live-scores.webp": "Shows a fake live score (Team A 28 – Team B 24, 2nd half 08:37) on the live scores page",
+  "batch-01/04-points-table.webp": "Labelled 'Season 12 Final Standings' but the table rows are invented (Team A–F, 34/30/28 points)",
+  "batch-01/05-results.webp": "Shows an invented 38–33 match result",
+  "batch-01/08-stats.webp": "Shows invented figures presented as real PKL data (A. Kumar 226, 6,842 raid points, 72% win rate)",
+  "batch-01/09-records.webp": "Claims 2,300+ matches played; the site's verified all-time data gives about 1,318 matches",
+  "batch-03/01-ayan-lohchab-season-12-record-season.webp": "AI likeness presented as a real named player (Ayan Lohchab), in a kit that is not Patna Pirates'",
+  "batch-03/02-dabang-delhi-season-12-analysis.webp": "Invented team crest and an AI depiction of a real trophy presentation",
+  "batch-03/04-how-pkl-season-12-playoff-format-works.webp": "Bracket shows semi-finals; Season 12 used Play-ins, a Mini-Qualifier, Eliminators and Qualifiers (no semi-finals)",
+  "batch-03/06-pardeep-narwal-pkl-records.webp": "AI likeness presented as a real named player (Pardeep Narwal)",
+  "batch-03/08-pkl-season-12-best-raiders.webp": "Invented raider ranking (284/261/238 RP); the real Season 12 top three were 316, 271 and 230",
+  "batch-03/10-pkl-winners-list-all-seasons.webp": "Year timeline implies a 2020 season and one champion per year; there was no 2020 season and 2016 had two",
+  "batch-03/11-puneri-paltan-season-12-analysis.webp": "Invented imitation of the Puneri Paltan crest",
+  "batch-03/12-top-10-defenders-pkl-history.webp": "AI faces in real team kits beside a 'Top 10 defenders' headline imply they are real, identified players",
+  "batch-04/01-dabang-delhi-win-pkl-season-12-final-report.webp": "Invented team crest and an AI depiction of the real Season 12 final celebration",
+  "batch-04/02-gujarat-giants-randhir-singh-sehrawat-head-coach.webp": "AI likeness presented as a real named coach, with an imitation Gujarat Giants crest",
+  "batch-04/03-pawan-sehrawat-tamil-thalaivas-dispute-resolved.webp": "AI likeness presented as a real named player (Pawan Sehrawat), imitation Tamil Thalaivas crest",
+  "batch-04/08-telugu-titans-tamil-thalaivas-new-young-players-season-13.webp": "Imitation team crests and an AI depiction of a real signing event with unidentified people",
+  "batch-05/01-bengal-warriorz.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/02-bengaluru-bulls.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/03-dabang-delhi.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/04-gujarat-giants.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/05-haryana-steelers.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/06-jaipur-pink-panthers.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/07-patna-pirates.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/08-puneri-paltan.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/09-tamil-thalaivas.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/10-telugu-titans.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/11-u-mumba.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-05/12-up-yoddhas.webp": "AI imitation of the franchise crest (not the verified logo) and the league logo on kits; team pages use the supplied verified logos instead",
+  "batch-06/01-season-1.webp": "Uses the official Pro Kabaddi League logo (and a sponsor logo) as the main branding, which suggests an official league graphic",
+  "batch-06/02-season-2.webp": "Uses the official Pro Kabaddi League logo (and a sponsor logo) as the main branding, which suggests an official league graphic",
+  "batch-06/03-season-3.webp": "Uses the official Pro Kabaddi League logo (and a sponsor logo) as the main branding, which suggests an official league graphic",
+  "batch-06/04-season-4.webp": "Uses the official Pro Kabaddi League logo (and a sponsor logo) as the main branding, which suggests an official league graphic",
+  "batch-06/05-season-5.webp": "Uses the official Pro Kabaddi League logo (and a sponsor logo) as the main branding, which suggests an official league graphic",
+  "batch-06/06-season-6.webp": "Uses the official Pro Kabaddi League logo (and a sponsor logo) as the main branding, which suggests an official league graphic",
+  "batch-07/13-player-tackle-points.webp": "Shows invented figures presented as real PKL data (Player A 48 pts, 128 tackles, 59.4%)",
+  "batch-07/14-player-total-points.webp": "Shows invented figures presented as real PKL data (275 total points, 188 raid and 87 tackle points)",
+  "batch-07/16-top-allrounder.webp": "Shows invented figures presented as real PKL data (ratings 8.7, 6.5, 9.1, 90%)",
+  "batch-08/04-most-super-10s.webp": "Official Pro Kabaddi League logo is the main branding",
+  "batch-08/06-most-super-tackles.webp": "Imitation 'PKL Pro Kabaddi League' logo is the main branding",
+  "batch-10/02-fantasy-kabaddi.webp": "Invented fantasy points (431, 398, projected 1,946); the category has no articles and is not indexed",
+  "batch-10/11-player-statistics.webp": "Imitation league logo as main branding and shows invented figures presented as real pkl data (312 raid points, 58%)",
+  "batch-10/12-schedule-updates.webp": "Imitation 'PKL Pro Kabaddi League' logo is the main branding",
+  "batch-10/13-season-13-updates.webp": "Imitation 'PKL Pro Kabaddi League' logo is the main branding",
+  "batch-10/14-team-analysis.webp": "Imitation league logo as main branding and an invented team table (75%, 56 points)",
+  "batch-10/15-team-news.webp": "Imitation 'PKL Pro Kabaddi League' logo is the main branding"
+ }
+}

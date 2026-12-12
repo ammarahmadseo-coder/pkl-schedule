@@ -5,9 +5,9 @@ import { asFaq } from "@/lib/content";
 import { abs, fmtDate, SITE } from "@/lib/site";
 import { breadcrumbLd, faqLd, graph } from "@/lib/seo";
 import { Breadcrumbs } from "./Breadcrumbs";
-import { suppliedArticleAlt } from "@/lib/banners";
 import { ArticleThumb } from "./ArticleThumb";
 import { featuredImage } from "@/lib/media";
+import { translationsFor } from "@/lib/i18n";
 import { ArticleCard, articleHref } from "./ArticleCard";
 import { Faq } from "./Faq";
 import { JsonLd } from "./JsonLd";
@@ -24,12 +24,14 @@ export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lit
   const path = articleHref(a);
   const sectionName = a.section === "NEWS" ? "News" : "Blog";
   const crumbs = [{ name: "Home", path: "/" }, { name: sectionName, path: a.section === "NEWS" ? "/news/" : "/blog/" }, { name: a.title, path }];
+  const hero = featuredImage(a);
+  const tr = translationsFor(path);
   const modified = a.updatedAt > (a.publishedAt ?? a.updatedAt) ? a.updatedAt : a.publishedAt;
   const ld = {
     "@type": a.section === "NEWS" ? "NewsArticle" : "Article", "@id": `${abs(path)}#article`, headline: a.title, description: a.metaDescription,
     datePublished: a.publishedAt?.toISOString(), dateModified: modified?.toISOString(), mainEntityOfPage: abs(path),
     author: { "@type": "Person", name: a.author.name, url: abs(`/author/${a.author.slug}/`) },
-    publisher: { "@id": `${SITE.url}/#organization` }, image: { "@type": "ImageObject", url: featuredImage(a).social, width: 1200, height: 628 },
+    publisher: { "@id": `${SITE.url}/#organization` }, image: { "@type": "ImageObject", url: hero.social, width: 1200, height: 628, caption: hero.alt ?? a.heroAlt },
     articleSection: a.category.name, inLanguage: hindi ? "hi-IN" : "en-IN",
   };
   return (
@@ -40,6 +42,9 @@ export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lit
           <p className="mt-6"><Link href={`/category/${a.category.slug}/`} className="rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-slate-950 hover:bg-brand-400">{a.category.name}</Link></p>
           <h1 className="mt-4 max-w-4xl font-display text-3xl font-extrabold leading-tight text-slate-950 sm:text-4xl">{a.title}</h1>
           <p className="mt-4 max-w-3xl text-lg text-slate-700">{a.excerpt}</p>
+          {tr && (hindi
+            ? <p className="mt-3 text-sm"><Link href={tr.en} hrefLang="en" lang="en" className="link">Read this in English</Link></p>
+            : <p className="mt-3 text-sm"><Link href={tr.hi} hrefLang="hi" lang="hi" className="link">यह लेख हिंदी में पढ़ें</Link></p>)}
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
             <span className="flex items-center gap-1.5"><UserRound className="h-4 w-4" />Written by <Link href={`/author/${a.author.slug}/`} className="font-semibold text-slate-950 underline-offset-2 hover:underline">{a.author.name}</Link></span>
             <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" />Published <time dateTime={a.publishedAt?.toISOString()}>{fmtDate(a.publishedAt, { day: "numeric", month: "long", year: "numeric" })}</time></span>
@@ -51,8 +56,8 @@ export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lit
       <div className="container-x grid gap-10 py-10 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0" lang={hindi ? "hi" : undefined}>
           <figure>
-            <div className="overflow-hidden rounded-2xl"><ArticleThumb slug={a.slug} title={a.title} alt={a.heroAlt} priority /></div>
-            {suppliedArticleAlt(a.slug) && <figcaption className="mt-2 text-[13px] text-slate-600">Illustration, not a match photograph.</figcaption>}
+            <div className="overflow-hidden rounded-2xl"><ArticleThumb slug={a.slug} title={a.title} alt={a.heroAlt} section={a.section} priority variant="hero" /></div>
+            {hero.illustration && <figcaption className="mt-2 text-[13px] text-slate-600">{hindi ? "चित्रण, यह किसी मैच की असली तस्वीर नहीं है।" : "Illustration, not a match photograph."}</figcaption>}
           </figure>
           <div className="prose prose-slate prose-lg mt-8 max-w-none prose-headings:font-display prose-headings:font-extrabold prose-headings:text-slate-950 prose-p:text-slate-800 prose-li:text-slate-800 prose-a:text-brand-700 prose-pkl" dangerouslySetInnerHTML={{ __html: html }} />
           {faq.length > 0 && <section className="mt-10" aria-labelledby="faq"><h2 id="faq" className="section-title">{hindi ? "अक्सर पूछे जाने वाले सवाल" : "Frequently asked questions"}</h2><div className="mt-4"><Faq items={faq} /></div></section>}

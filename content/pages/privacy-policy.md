@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-seoTitle: Privacy Policy | PKL Schedule
+seoTitle: "Privacy Policy: How PKL Schedule Handles Your Data"
 metaDescription: What personal data PKL Schedule collects, why, how long we keep it and your choices. Covers the contact form, Google Analytics through Google Tag Manager, Google AdSense advertising cookies, server logs and your rights.
 ---
 _Last reviewed: 10 December 2026_

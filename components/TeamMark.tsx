@@ -9,7 +9,7 @@ type T = { slug: string; name: string; shortName: string; primaryColor: string; 
  * on light and dark sections. Falls back to an initials badge only where
  * no logo file has been supplied.
  */
-export function TeamMark({ team, size = 40, decorative = true, fluid = false }: { team: T; size?: number; decorative?: boolean; fluid?: boolean }) {
+export function TeamMark({ team, size = 40, decorative = true, fluid = false, priority = false }: { team: T; size?: number; decorative?: boolean; fluid?: boolean; priority?: boolean }) {
   const src = teamLogo(team.slug, size);
   const radius = Math.max(6, Math.round(size * 0.22));
   if (src) {
@@ -24,7 +24,7 @@ export function TeamMark({ team, size = 40, decorative = true, fluid = false }: 
           width={size}
           height={size}
           alt={decorative ? "" : `${team.name} logo`}
-          loading={size >= 96 ? "eager" : "lazy"}
+          loading={priority || size >= 96 ? "eager" : "lazy"}
           decoding="async"
           className="h-full w-full object-contain"
         />

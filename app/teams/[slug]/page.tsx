@@ -152,7 +152,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
       <PageHeader title={`${team.name}: Squad, Results, History & Stats`} crumbs={crumbs} eyebrow={`${team.city}, ${team.state}`}
         intro={team.summary}>
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          <TeamMark team={team} size={72} />
+          <TeamMark team={team} size={72} priority />
           <div className="flex flex-wrap gap-2 text-sm">
             <span className="rounded-full bg-white/10 px-3 py-1"><Trophy className="mr-1 inline h-4 w-4" />{plural(team.titles, "title")}</span>
             <span className="rounded-full bg-white/10 px-3 py-1">Season 12: {ord(st.position)} in league</span>

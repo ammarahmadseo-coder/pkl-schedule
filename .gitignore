@@ -7,3 +7,6 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+
+# Owner master images (lossless, ~225 MB): kept outside git, see docs/IMAGE-MASTERS.md
+assets-source/masters/

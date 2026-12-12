@@ -1,0 +1,10 @@
+{
+  "note": "English and Hindi articles that cover the same topic for the same search intent. Each pair gets reciprocal hreflang (en, hi, x-default = English) and a visible language link. Add a pair only when both pages answer the same question.",
+  "pairs": [
+    { "en": "/blog/top-10-raiders-pkl-history/", "hi": "/blog/pkl-top-10-raiders-hindi/" },
+    { "en": "/blog/top-10-defenders-pkl-history/", "hi": "/blog/pkl-top-10-defenders-hindi/" },
+    { "en": "/blog/pkl-winners-list-all-seasons/", "hi": "/blog/pro-kabaddi-vijeta-list/" },
+    { "en": "/news/dabang-delhi-win-pkl-season-12-final-report/", "hi": "/blog/pkl-12-final-dabang-delhi-champion-hindi/" },
+    { "en": "/news/pkl-season-13-start-date-latest/", "hi": "/news/pkl-13-kab-shuru-hoga/" }
+  ]
+}

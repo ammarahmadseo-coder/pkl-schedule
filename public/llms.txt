@@ -1,0 +1,28 @@
+# PKL Schedule
+
+> Independent, fan-run guide to the Pro Kabaddi League (PKL): fixtures, results, points tables, teams, players, statistics, records, auction coverage and plain-English rules guides, in English with some Hindi articles. Not affiliated with the Pro Kabaddi League or Mashal Sports.
+
+Data is checked against the league's official statistics (prokabaddi.com) and is complete to the end of Season 12 (2025). As of December 2026 the league has not announced the Season 13 schedule or auction date; pages label reported information as reported, never as confirmed.
+
+## Main pages
+- [PKL schedule](https://pklschedule.org/schedule/): Season 13 status and the full Season 12 fixture list
+- [Points table](https://pklschedule.org/points-table/): Season 12 final standings
+- [Results](https://pklschedule.org/results/): every Season 12 result, playoffs included
+- [Teams](https://pklschedule.org/teams/): all 12 franchises with squads, results and history
+- [Players](https://pklschedule.org/players/): player profiles with season-by-season statistics
+- [Stats](https://pklschedule.org/stats/): Season 12 leaderboards
+- [Records](https://pklschedule.org/records/): all-time records, Seasons 1 to 12
+- [Seasons](https://pklschedule.org/seasons/): champions and finals of every season
+- [Auction](https://pklschedule.org/auction/): auction rules, team purse, retentions and Season 12 buys
+
+## Guides
+- [Kabaddi rules](https://pklschedule.org/kabaddi-rules/)
+- [Kabaddi scoring system](https://pklschedule.org/kabaddi-scoring-system/)
+- [Kabaddi positions](https://pklschedule.org/kabaddi-positions/)
+- [Kabaddi terms](https://pklschedule.org/kabaddi-terms/)
+
+## About
+- [About PKL Schedule](https://pklschedule.org/about-us/)
+- [Editorial policy](https://pklschedule.org/editorial-policy/)
+- [Fact-checking policy](https://pklschedule.org/fact-checking-policy/)
+- [Corrections policy](https://pklschedule.org/corrections-policy/)

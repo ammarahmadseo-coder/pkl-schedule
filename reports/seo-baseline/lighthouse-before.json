@@ -1,0 +1,122 @@
+{
+ "desktop_": {
+  "scores": {
+   "performance": 100,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "LCP": "0.8\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "FCP": "0.3\u00a0s"
+ },
+ "desktop_blog_pkl-top-10-raiders-hindi_": {
+  "scores": {
+   "performance": 100,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "LCP": "0.6\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "FCP": "0.3\u00a0s"
+ },
+ "desktop_blog_pkl-winners-list-all-seasons_": {
+  "scores": {
+   "performance": 100,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "LCP": "0.7\u00a0s",
+  "CLS": "0",
+  "TBT": "10\u00a0ms",
+  "FCP": "0.2\u00a0s"
+ },
+ "desktop_stats_player-raid-points_": {
+  "scores": {
+   "performance": 100,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "LCP": "0.6\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "FCP": "0.2\u00a0s"
+ },
+ "desktop_teams_patna-pirates_": {
+  "scores": {
+   "performance": 100,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "LCP": "0.6\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "FCP": "0.2\u00a0s"
+ },
+ "mobile_": {
+  "scores": {
+   "performance": 91,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "LCP": "3.0\u00a0s",
+  "CLS": "0",
+  "TBT": "220\u00a0ms",
+  "FCP": "1.2\u00a0s"
+ },
+ "mobile_blog_pkl-top-10-raiders-hindi_": {
+  "scores": {
+   "performance": 93,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "LCP": "2.9\u00a0s",
+  "CLS": "0",
+  "TBT": "170\u00a0ms",
+  "FCP": "1.5\u00a0s"
+ },
+ "mobile_blog_pkl-winners-list-all-seasons_": {
+  "scores": {
+   "performance": 95,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "LCP": "2.9\u00a0s",
+  "CLS": "0",
+  "TBT": "90\u00a0ms",
+  "FCP": "0.9\u00a0s"
+ },
+ "mobile_stats_player-raid-points_": {
+  "scores": {
+   "performance": 96,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "LCP": "2.7\u00a0s",
+  "CLS": "0",
+  "TBT": "70\u00a0ms",
+  "FCP": "0.8\u00a0s"
+ },
+ "mobile_teams_patna-pirates_": {
+  "scores": {
+   "performance": 95,
+   "accessibility": 100,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "LCP": "2.8\u00a0s",
+  "CLS": "0",
+  "TBT": "120\u00a0ms",
+  "FCP": "0.9\u00a0s"
+ }
+}

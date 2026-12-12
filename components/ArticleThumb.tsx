@@ -1,24 +1,27 @@
 import { featuredImage } from "@/lib/media";
-import { suppliedArticleAlt } from "@/lib/banners";
 
 /**
- * Article featured image: an original 1200x628 graphic generated per article
- * by scripts/assets/build_featured.py (public/images/articles/<slug>.webp),
- * or the owner-supplied illustration with its own alt text (build_supplied.py).
+ * Article featured image (see lib/media.ts for where it comes from). Width and
+ * height are always set so the card keeps its 1200x628 box while loading.
+ * `sizes` matches the layout: full content column on the article page, grid
+ * card elsewhere.
  */
-export function ArticleThumb({ slug, title, alt, priority = false }: { slug: string; title: string; alt: string; priority?: boolean }) {
-  const { src } = featuredImage({ slug, title });
+export function ArticleThumb({ slug, title, alt, section, priority = false, variant = "card" }: { slug: string; title: string; alt: string; section?: string | null; priority?: boolean; variant?: "card" | "hero" }) {
+  const f = featuredImage({ slug, title, section });
+  const sizes = variant === "hero" ? "(min-width: 1024px) 760px, calc(100vw - 2rem)" : "(min-width: 1024px) 380px, (min-width: 640px) 46vw, calc(100vw - 2rem)";
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={src}
-      width={1200}
-      height={628}
-      alt={suppliedArticleAlt(slug) ?? alt}
+      src={f.src}
+      srcSet={f.srcSet}
+      sizes={f.srcSet ? sizes : undefined}
+      width={f.width}
+      height={f.height}
+      alt={f.alt ?? alt}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
-      className="aspect-[1200/628] h-auto w-full bg-navy-900 object-cover"
+      className="aspect-[1734/907] h-auto w-full bg-navy-900 object-cover"
     />
   );
 }

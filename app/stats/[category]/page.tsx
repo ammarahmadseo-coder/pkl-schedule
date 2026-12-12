@@ -6,7 +6,7 @@ import { TeamMark } from "@/components/TeamMark";
 import { SourceNote } from "@/components/SourceNote";
 import { JsonLd } from "@/components/JsonLd";
 import { graph, pageMeta, webPageLd } from "@/lib/seo";
-import { STAT, STAT_PAGES, fmtVal, rankTies } from "@/lib/stats";
+import { RECORDS, STAT, STAT_PAGES, fmtVal, rankTies } from "@/lib/stats";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -25,6 +25,12 @@ export default async function StatCategoryPage({ params }: { params: Promise<{ c
   if (!s || !(STAT_PAGES as readonly string[]).includes(category)) notFound();
   const rows = rankTies(await getLeaders(12, category, 20));
   const lead = rows[0];
+  // Plain-language summary computed from the leaderboard itself.
+  const second = rows.find((r) => r.value < (lead?.value ?? 0));
+  const teamCount = new Map<string, { name: string; slug: string; n: number }>();
+  for (const r of rows) if (r.team) { const t = teamCount.get(r.team.slug) ?? { name: r.team.name, slug: r.team.slug, n: 0 }; t.n++; teamCount.set(r.team.slug, t); }
+  const topTeam = [...teamCount.values()].sort((a, b) => b.n - a.n)[0];
+  const record = Object.entries(RECORDS).find(([, v]) => v.cat === category);
   return (
     <>
       <PageHeader title={`PKL Season 12 ${s.label}`} eyebrow="Season 12 leaderboard"
@@ -50,6 +56,18 @@ export default async function StatCategoryPage({ params }: { params: Promise<{ c
             </table>
           </div>
         </div>
+        {lead && (
+          <section className="mt-8 max-w-3xl" aria-labelledby="summary">
+            <h2 id="summary" className="section-title">What the Season 12 numbers show</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-800">
+              <li>{lead.player?.name}{lead.team ? ` (${lead.team.name})` : ""} finished first with {fmtVal(lead.value)} {s.unit}{lead.matches ? ` from ${lead.matches} matches` : ""}.</li>
+              {second && <li>The next best total was {fmtVal(second.value)}, by {rows.filter((r) => r.value === second.value).map((r) => r.player?.name).join(" and ")}: a gap of {fmtVal(Number((lead.value - second.value).toFixed(2)))}.</li>}
+              {topTeam && topTeam.n > 1 && <li><Link className="link" href={`/teams/${topTeam.slug}/`}>{topTeam.name}</Link> had the most players in this top 20 ({topTeam.n}).</li>}
+              <li>{s.desc} The terms are explained in our <Link className="link" href="/kabaddi-scoring-system/">kabaddi scoring guide</Link> and <Link className="link" href="/kabaddi-terms/">kabaddi glossary</Link>.</li>
+              {record && <li>For the league&apos;s all-time leaders across Seasons 1–12, see <Link className="link" href={`/records/${record[0]}/`}>{record[1].title.toLowerCase().replace("pkl", "PKL")}</Link>.</li>}
+            </ul>
+          </section>
+        )}
         <SourceNote sources={[{ name: "PKL official statistics", url: "https://www.prokabaddi.com/stats" }]} />
         <nav aria-label="Other leaderboards" className="mt-10">
           <h2 className="text-lg font-extrabold">Other Season 12 leaderboards</h2>

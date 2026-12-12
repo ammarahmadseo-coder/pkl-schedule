@@ -7,7 +7,7 @@ import { graph, pageMeta, webPageLd } from "@/lib/seo";
 import { ContactForm } from "./ContactForm";
 
 export const metadata = pageMeta({
-  title: "Contact PKL Schedule",
+  title: "Contact PKL Schedule: Corrections, Questions, Tips",
   description: "Contact the PKL Schedule team to report an error, suggest a correction, ask about the site or discuss partnerships. We reply within three working days.",
   path: "/contact-us/",
 });

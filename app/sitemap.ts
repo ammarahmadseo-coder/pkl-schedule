@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
 import { abs } from "@/lib/site";
 import { RECORDS, STAT_PAGES } from "@/lib/stats";
+import { bannerFor } from "@/lib/banners";
+import { featuredImage } from "@/lib/media";
 
 export const revalidate = 3600;
 
@@ -22,7 +24,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const tNews = latest(articles.filter((a) => a.section === "NEWS").map((a) => a.updatedAt)), tBlog = latest(articles.filter((a) => a.section !== "NEWS").map((a) => a.updatedAt));
   const page = (slug: string) => pages.find((p) => p.slug === slug)?.updatedAt;
   const now = latest([tM, tT, tP, tS, tA, page("home") ?? new Date(0)]);
-  const u = (path: string, lastModified: Date = now, priority = 0.6): MetadataRoute.Sitemap[number] => ({ url: abs(path), lastModified, priority });
+  // Image sitemap entries: the page's reviewed illustration (1200px delivery copy).
+  const u = (path: string, lastModified: Date = now, priority = 0.6, image?: string): MetadataRoute.Sitemap[number] => {
+    const img = image ?? bannerFor(path)?.src;
+    return { url: abs(path), lastModified, priority, ...(img ? { images: [abs(img)] } : {}) };
+  };
   return [
     u("/", now, 1), u("/schedule/", tM, 0.9), u("/points-table/", tS, 0.9), u("/results/", tM, 0.8), u("/live-scores/", tM, 0.5),
     u("/teams/", tT, 0.9), u("/players/", tP, 0.8), u("/stats/", tP, 0.8), u("/stats/compare/", tP, 0.6), u("/records/", tP, 0.8),
@@ -33,7 +39,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...players.filter((p) => p._count.statLeaders + p._count.performances + p._count.allTime + p._count.seasonStats > 0).map((p) => u(`/players/${p.slug}/`, p.updatedAt, 0.5)),
     ...seasons.map((s) => u(`/seasons/${s.slug}/`, s.updatedAt, s.slug === "season-13" ? 0.9 : 0.6)),
     ...matches.map((m) => u(`/matches/${m.id}/`, m.updatedAt, 0.4)),
-    ...articles.map((a) => u(`/${a.section === "NEWS" ? "news" : "blog"}/${a.slug}/`, a.updatedAt, 0.7)),
+    ...articles.map((a) => {
+      const img = featuredImage({ slug: a.slug, title: "", section: a.section }).src;
+      return u(`/${a.section === "NEWS" ? "news" : "blog"}/${a.slug}/`, a.updatedAt, 0.7, img.startsWith("/images/") ? img : undefined);
+    }),
     ...pages.filter((p) => p.slug !== "home").map((p) => u(`/${p.slug}/`, p.updatedAt, p.slug.startsWith("auction") || p.slug.startsWith("kabaddi") ? 0.7 : 0.3)),
     ...cats.filter((c) => c._count.articles > 0).map((c) => u(`/category/${c.slug}/`, tA, 0.4)),
   ].filter((x, i, arr) => arr.findIndex((y) => y.url === x.url) === i);

@@ -19,6 +19,9 @@ for f in glob.glob(str(root / "**/*.html"), recursive=True):
     s, k = SHIM.subn(lambda m: m.group(1) + JS + "</script>", s, count=1)
     assert k == 1, f
     s = pat.sub(lambda m: f'{m.group(1)}{(m.group(2) + m.group(3)) or "./"}{m.group(4) or ""}"', s).replace("search/index.html#", "search/#")
+    # Hindi articles: the whole document is Hindi, so the root element says so too
+    # (the Next server marks the article; the root layout is shared by all pages).
+    if re.search(r'<article[^>]*\blang="hi"', s): s = s.replace('<html lang="en-IN"', '<html lang="hi-IN"', 1)
     open(f, "w", encoding="utf-8").write(s)
 idx = json.load(open(root / "search-index.json"))
 for x in idx: x["u"] = re.sub(r"index\.html$", "", x["u"])

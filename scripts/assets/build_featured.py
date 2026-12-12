@@ -12,6 +12,10 @@ Outputs
   public/images/og/players/<slug>.jpg     (needs the database: DATABASE_URL)
   public/images/og/pages/<section>.jpg
   public/images/og/default.jpg
+  public/images/og/generated/<section>/<slug>.jpg   social cards for pages that have no
+      reviewed owner illustration (records, auction guides, early seasons, match pages)
+Pages and articles that have a reviewed owner illustration (content/image-mapping.json)
+are skipped: that illustration is their image.
 Run: python3 scripts/assets/build_featured.py
 """
 import json, sys, re, hashlib, subprocess
@@ -194,12 +198,54 @@ def players():
         title = f"{name}: {role} (Season {season} squad)" if role and season else f"{name}: Pro Kabaddi player profile"
         yield slug, title, "Player profile", team
 
+MAPPED = {e["path"] for e in json.loads((ROOT / "content" / "image-mapping.json").read_text())["images"]} if (ROOT / "content" / "image-mapping.json").exists() else set()
+
+# Pages that have no reviewed illustration: title and label for an original social card.
+GENERATED = {
+    "records/most-raid-points": ("Most raid points in PKL history", "All-time record"),
+    "records/most-super-10s": ("Most Super 10s in PKL history", "All-time record"),
+    "records/most-high-5s": ("Most High 5s in PKL history", "All-time record"),
+    "records/most-super-tackles": ("Most super tackles in PKL history", "All-time record"),
+    "records/most-titles": ("Most PKL titles: every Pro Kabaddi champion", "All-time record"),
+    "records/best-team-performance": ("Best team performances in PKL history", "All-time record"),
+    "auction/bidding-history": ("PKL auction history: record bids and bidding wars", "Auction guide"),
+    "auction/player-retentions": ("PKL player retentions: how they work", "Auction guide"),
+    "auction/released-players": ("PKL released players: Season 13 status", "Auction guide"),
+    "auction/season-12": ("PKL Season 12 auction: the top buys", "Auction"),
+    "auction/season-13": ("PKL Season 13 auction: what is confirmed", "Auction"),
+    "auction/team-purse": ("PKL team purse: how the salary cap works", "Auction guide"),
+    "stats/player-tackle-points": ("PKL Season 12: most tackle points", "Season 12 leaderboard"),
+    "stats/player-total-points": ("PKL Season 12: most total points", "Season 12 leaderboard"),
+    "stats/top-allrounder": ("PKL Season 12: top all-rounders", "Season 12 leaderboard"),
+}
+
+def db_rows(sql):
+    import os
+    url = os.environ.get("DATABASE_URL", "postgresql://pkl:pkl@localhost:5432/pkl").split("?")[0]
+    out = subprocess.run(["psql", url, "-At", "-F", "|", "-c", sql], check=True, capture_output=True, text=True).stdout.strip()
+    return [r.split("|") for r in out.splitlines() if r]
+
+def generated():
+    """Original cards for pages without a reviewed illustration. Facts come from the database."""
+    yield from ((k, t, l, ()) for k, (t, l) in GENERATED.items())
+    for c in json.loads((ROOT / "content" / "categories.json").read_text()):
+        yield f"category/{c['slug']}", c["name"], "Category", ()
+    for sid, year, champ, champ_name in db_rows('select s.id, s.year, coalesce(t.slug,\'\'), coalesce(t.name,\'\') from "Season" s left join "Team" t on t.id = s."championId" order by s.id'):
+        title = f"PKL Season {sid} ({year}): {champ_name}, champions" if champ_name else f"PKL Season {sid} ({year})"
+        yield f"seasons/season-{sid}", title, "Season guide", (champ,) if champ else ()
+    sql = ('select m.id, m."seasonId", m.stage, h.slug, h.name, a.slug, a.name, coalesce(m."homeScore"::text,\'\'), coalesce(m."awayScore"::text,\'\') '
+           'from "Match" m join "Team" h on h.id = m."homeTeamId" join "Team" a on a.id = m."awayTeamId" order by m.id')
+    for mid, season, stage, hs, hn, as_, an, hsc, asc in db_rows(sql):
+        score = f" {hsc}–{asc} " if hsc and asc else " v "
+        yield f"matches/{mid}", f"{hn}{score}{an}", f"Season {season} · {stage}", (hs, as_)
+
 def main():
     n = 0
     only = sys.argv[sys.argv.index("--articles") + 1:] if "--articles" in sys.argv else None
     for f in sorted((ROOT / "content" / "articles").glob("*.md")):
         if only is not None and f.stem not in only: continue
         fm = frontmatter(f.read_text())
+        if f"/{'news' if fm.get('section') == 'NEWS' else 'blog'}/{f.stem}/" in MAPPED: continue
         try: teams = json.loads(fm.get("teams", "[]"))
         except Exception: teams = []
         img = render(fm["title"], CATS.get(fm.get("category", ""), ""), teams, f.stem)
@@ -209,9 +255,14 @@ def main():
     for slug, name in TEAM_NAMES.items():
         save(render(f"{name}: squad, schedule, results and history", "Team guide", [slug], slug), PUB / "og" / "teams" / f"{slug}.jpg"); n += 1
     for key, (title, label) in SECTIONS.items():
+        if f"/{key}/" in MAPPED or (key == "home" and "/" in MAPPED): continue
         save(render(title, label, (), key), PUB / "og" / "pages" / f"{key}.jpg"); n += 1
     for slug, title, label, team in players():
         save(render(title, label, [team] if team else [], slug), PUB / "og" / "players" / f"{slug}.jpg"); n += 1
+    for key, title, label, teams in generated():
+        if f"/{key}/" in MAPPED: continue
+        out = PUB / "og" / "generated" / f"{key}.jpg"; out.parent.mkdir(parents=True, exist_ok=True)
+        save(render(title, label, teams, key), out); n += 1
     save(render("PKL Schedule 2027: fixtures, results, points table and teams", "", (), "home", big_logo=True), PUB / "og" / "default.jpg"); n += 1
     print("images", n)
 

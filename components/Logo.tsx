@@ -1,6 +1,6 @@
 /** The supplied PKLSchedule logo (public/images/brand/). */
 export function Logo({ height = 44, priority = true }: { height?: number; light?: boolean; priority?: boolean }) {
-  const width = Math.round((height * 1987) / 639);
+  const width = Math.round((height * 2158) / 693);
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img

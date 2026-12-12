@@ -73,7 +73,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
     <>
       <PageHeader title={`${p.name}: PKL Stats and Profile`} eyebrow={e ? `${ROLE[e.group]} · ${e.team.name}` : "Player"}
         crumbs={[{ name: "Home", path: "/" }, { name: "Players", path: "/players/" }, { name: p.name, path: `/players/${p.slug}/` }]}>
-        {e && <div className="mt-5 flex items-center gap-3"><TeamMark team={e.team} size={48} />{e.isCaptain && <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-sm"><Crown className="h-4 w-4" />Season {e.seasonId} captain</span>}</div>}
+        {e && <div className="mt-5 flex items-center gap-3"><TeamMark team={e.team} size={48} priority />{e.isCaptain && <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-sm"><Crown className="h-4 w-4" />Season {e.seasonId} captain</span>}</div>}
       </PageHeader>
       <div className="container-x grid gap-10 py-10 lg:grid-cols-[1fr_300px]">
         <article className="min-w-0">

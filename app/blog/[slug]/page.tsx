@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const a = await getArticle((await params).slug);
   if (!a || a.section !== "BLOG") return {};
-  return pageMeta({ title: a.seoTitle, description: a.metaDescription, path: articleHref(a), type: "article", publishedTime: a.publishedAt?.toISOString(), modifiedTime: a.updatedAt.toISOString(), image: featuredImage(a).social });
+  return pageMeta({ title: a.seoTitle, description: a.metaDescription, path: articleHref(a), type: "article", publishedTime: a.publishedAt?.toISOString(), modifiedTime: a.updatedAt.toISOString(), image: featuredImage(a).social, imageAlt: featuredImage(a).alt ?? a.heroAlt });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

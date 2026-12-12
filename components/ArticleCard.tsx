@@ -9,7 +9,7 @@ export const articleHref = (a: { section: string; slug: string }) => `/${a.secti
 export function ArticleCard({ a }: { a: A }) {
   return (
     <article className="card card-hover flex flex-col overflow-hidden">
-      <ArticleThumb slug={a.slug} title={a.title} alt={a.heroAlt} />
+      <ArticleThumb slug={a.slug} title={a.title} alt={a.heroAlt} section={a.section} />
       <div className="flex flex-1 flex-col p-5">
         <p className="text-[13px] text-slate-600">
           <Link href={`/category/${a.category.slug}/`} className="font-semibold text-brand-700 hover:underline">{a.category.name}</Link> · <time dateTime={a.publishedAt?.toISOString()}>{fmtDate(a.publishedAt)}</time> · {a.author.name}

@@ -2,17 +2,27 @@ import type { Metadata } from "next";
 import fs from "node:fs";
 import path from "node:path";
 import { SITE, abs } from "./site";
+import { bannerFor } from "./banners";
+import { hreflang } from "./i18n";
 
 /** Pre-generated social images (scripts/assets/build_featured.py), so OG images work on any host. */
 const OG_DIR = path.join(process.cwd(), "public", "images", "og");
 const ogExists = (rel: string) => { try { return fs.existsSync(path.join(OG_DIR, rel)); } catch { return false; } };
 export function ogImageFor(p: string): string {
+  const mapped = bannerFor(p);
+  if (mapped) return mapped.og;
   const seg = p.split("/").filter(Boolean);
   const candidates: string[] = [];
   if (seg.length === 0) candidates.push("pages/home.jpg");
   if ((seg[0] === "news" || seg[0] === "blog") && seg[1]) candidates.push(`articles/${seg[1]}.jpg`);
   if (seg[0] === "teams" && seg[1]) candidates.push(`teams/${seg[1]}.jpg`);
   if (seg[0] === "players" && seg[1]) candidates.push(`players/${seg[1]}.jpg`);
+  if (seg.length === 2) candidates.push(`generated/${seg[0]}/${seg[1]}.jpg`);
+  const hit0 = candidates.find(ogExists);
+  if (hit0) return `${SITE.url}/images/og/${hit0}`;
+  // Pages below a section share the section's reviewed banner, else its generated card.
+  const section = seg[0] ? bannerFor(`/${seg[0]}/`) : undefined;
+  if (section) return section.og;
   if (seg[0]) candidates.push(`pages/${seg[0]}.jpg`);
   const hit = candidates.find(ogExists);
   return `${SITE.url}/images/og/${hit ?? "default.jpg"}`;
@@ -39,16 +49,19 @@ export function pageMeta(opts: {
   publishedTime?: string;
   modifiedTime?: string;
   image?: string;
+  imageAlt?: string;
+  locale?: "en_IN" | "hi_IN";
 }): Metadata {
   const url = abs(opts.path);
   const description = clampDescription(opts.description);
   // Add the " | PKL Schedule" suffix only when the full title still fits in about 60 characters.
   const title: Metadata["title"] = opts.title.length + BRAND_SUFFIX.length <= 60 && !opts.title.includes("PKL Schedule") ? opts.title : { absolute: opts.title };
   const og = opts.image ?? ogImageFor(opts.path);
+  const ogAlt = opts.imageAlt ?? bannerFor(opts.path)?.alt ?? opts.title;
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(hreflang(opts.path) ? { languages: hreflang(opts.path) } : {}) },
     robots: opts.noindex ? { index: false, follow: true } : { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
       title: opts.title,
@@ -56,12 +69,12 @@ export function pageMeta(opts: {
       url,
       siteName: SITE.name,
       type: opts.type ?? "website",
-      locale: "en_IN",
-      images: [{ url: og, width: 1200, height: 628, alt: opts.title }],
+      locale: opts.locale ?? (/[\u0900-\u097F]/.test(opts.title) ? "hi_IN" : "en_IN"),
+      images: [{ url: og, width: 1200, height: 628, alt: ogAlt }],
       ...(opts.publishedTime ? { publishedTime: opts.publishedTime } : {}),
       ...(opts.modifiedTime ? { modifiedTime: opts.modifiedTime } : {}),
     },
-    twitter: { card: "summary_large_image", title: opts.title, description, images: [og] },
+    twitter: { card: "summary_large_image", title: opts.title, description, images: [{ url: og, alt: ogAlt }] },
   };
 }
 
@@ -70,7 +83,7 @@ export const orgLd = () => ({
   "@id": `${SITE.url}/#organization`,
   name: SITE.name,
   url: SITE.url,
-  logo: { "@type": "ImageObject", url: `${SITE.url}/images/brand/logo.png`, width: 720, height: 232 },
+  logo: { "@type": "ImageObject", url: `${SITE.url}/images/brand/logo.png`, width: 720, height: 231 },
 });
 
 export const websiteLd = () => ({

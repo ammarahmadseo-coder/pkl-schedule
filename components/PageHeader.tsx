@@ -6,7 +6,10 @@ import { BannerImage } from "./BannerImage";
 
 export function PageHeader({ title, intro, crumbs, eyebrow, children }: { title: string; intro?: React.ReactNode; crumbs: Crumb[]; eyebrow?: string; children?: React.ReactNode }) {
   // Section pages with a supplied banner illustration show it beside the heading.
-  const banner = bannerFor(crumbs[crumbs.length - 1]?.path ?? "");
+  const path = crumbs[crumbs.length - 1]?.path ?? "";
+  const banner = bannerFor(path);
+  // On leaderboard and record pages the table is the reason for the visit: phones skip the banner.
+  const dataPage = /^\/(stats|records)\/./.test(path);
   const text = (
     <>
       <Breadcrumbs items={crumbs} />
@@ -23,7 +26,7 @@ export function PageHeader({ title, intro, crumbs, eyebrow, children }: { title:
       {banner ? (
         <div className="container-x relative grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[1fr_minmax(0,560px)]">
           <div className="min-w-0">{text}</div>
-          <BannerImage banner={banner} priority />
+          <div className={dataPage ? "hidden lg:block" : undefined}><BannerImage banner={banner} priority desktopOnly={dataPage} /></div>
         </div>
       ) : (
         <div className="container-x relative py-10 sm:py-14">{text}</div>
