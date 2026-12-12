@@ -31,6 +31,51 @@ Full list on the [Season 12 auction page](/auction/season-12/).
 4. **Bidding.** Teams bid within a fixed salary purse. See [team purse](/auction/team-purse/).
 5. **Final Bid Match.** A team that released a player can match the winning bid to keep them, for one or two seasons.
 
+## The Season 12 rules at a glance
+
+These are the rules the league published for the Season 12 auction. They are the latest official rules. The league may change them for Season 13.
+
+| Rule | Season 12 figure |
+|---|---|
+| Purse per team | ₹5 crore, minus the cost of retained players |
+| Squad size | 18 to 25 players |
+| Overseas players per squad | 2 to 4 |
+| Maximum retentions per team | 6, of which at most 3 can be Elite Retained Players |
+| Players retained across all teams | 83 (25 ERP, 23 RYP, 35 NYP) |
+| Players who went under the hammer | 529 |
+| Players sold | 121 |
+
+### Player categories and base prices
+
+Every player in the pool is placed in one of four categories. Each category is split again into raiders, defenders and all-rounders. The base price is the lowest bid a team can open with.
+
+| Category | Base price | Players sold in Season 12 |
+|---|---|---|
+| A | ₹30 lakh | 12 |
+| B | ₹20 lakh | 14 |
+| C | ₹13 lakh | 67 |
+| D | ₹9 lakh | 28 |
+
+Most squads are filled from Categories C and D. Only 26 of the 121 players sold came from the two top categories, which is why a team's success often depends on its cheaper picks as much as its stars.
+
+### Retention types explained
+
+- **ERP (Elite Retained Player):** an established player the team keeps from its previous squad.
+- **RYP (Retained Young Player):** a young player kept from the previous season's squad.
+- **NYP (New Young Player):** a young player signed from the team's own development programme, outside the auction.
+
+### How many FBM cards a team gets
+
+The number of Final Bid Match cards depends on how many Elite Retained Players a team keeps. A team with 6 ERPs gets 1 FBM card, a team with 5 gets 2, and a team with 4 or fewer gets 3. Teams used FBM 14 times in Season 12: 5 deals for two seasons and 9 for one season.
+
+## Reading auction news without getting misled
+
+Auction season brings a lot of speculation. Three simple checks help:
+
+1. **Is it a date or a window?** "Likely in October" is a report, not an announcement. We label these as reported.
+2. **Who is the source?** Prices and squads should come from the league or the team. Figures quoted without a source are often estimates.
+3. **Retained or bought?** A player kept through FBM is bought at auction price, not retained before it. The difference matters for the team's remaining purse.
+
 ## Auction pages
 
 Choose a page below for details.

@@ -6,6 +6,30 @@ faq: [{"q":"Who was the costliest buy at the PKL 12 auction?","a":"Mohammadreza 
 ---
 The Season 12 auction took place on **31 May and 1 June 2025** in Mumbai. It set a record for the number of players sold for ₹1 crore or more and introduced the **Final Bid Match (FBM)** rule. All prices below are from the league's official auction reports.
 
+## Season 12 auction by numbers
+
+| Figure | Season 12 |
+|---|---|
+| Dates | 31 May and 1 June 2025 |
+| Venue | Mumbai |
+| Players registered in the pool | 500+ |
+| Players who went under the hammer | 529 |
+| Players sold | 121 |
+| Players retained before the auction | 83 |
+| Players sold for ₹1 crore or more | 10 (a PKL record) |
+| Final Bid Match uses | 14 |
+
+Every player who had won a PKL title in Seasons 1 to 11 was in the pool. Naveen Kumar entered an auction for the first time after scoring 1,102 raid points for Dabang Delhi K.C.
+
+### Players sold by category
+
+| Category | Base price | Sold |
+|---|---|---|
+| A | ₹30 lakh | 12 |
+| B | ₹20 lakh | 14 |
+| C | ₹13 lakh | 67 |
+| D | ₹9 lakh | 28 |
+
 ## The 10 crorepatis
 
 | Player | Role | Team | Price | Note |
@@ -49,6 +73,35 @@ Pardeep Narwal and Sahil Gulia were among the players who went unsold on Day 1.
 | Mohd Amaan | Puneri Paltan | ₹35 lakh (FBM, two seasons) |
 | Neeraj Narwal | Dabang Delhi K.C. | ₹32.60 lakh |
 
+## Every Final Bid Match decision we could verify
+
+| Player | Team | Price | Length |
+|---|---|---|---|
+| Ashu Malik | Dabang Delhi K.C. | ₹1.90 crore | Two seasons |
+| Ankit Jaglan | Patna Pirates | ₹1.573 crore | One season |
+| Deepak Singh | Patna Pirates | ₹86 lakh | Two seasons |
+| Vijay Malik | Telugu Titans | ₹51.50 lakh | One season |
+| Mohd Amaan | Puneri Paltan | ₹35 lakh | Two seasons |
+| Parvesh Bhainswal | U Mumba | ₹25.10 lakh | One season |
+| Ghanshyam Roka Magar | Haryana Steelers | ₹13 lakh | Two seasons |
+| Hardeep | Haryana Steelers | ₹13 lakh | Two seasons |
+
+The league reported 14 FBM uses in total. The table lists the ones named in its reports; we have not filled the gap with guesses.
+
 ## How the auction picks worked out
 
 Auction price did not decide the title. Dabang Delhi K.C., who used FBM to keep Ashu Malik, went on to [win Season 12](/news/dabang-delhi-win-pkl-season-12-final-report/). Patna Pirates' Ayan Lohchab, who was not one of the auction's crorepatis, led the league with 316 raid points. Compare the numbers on the [Season 12 stats hub](/stats/).
+
+### Auction price against Season 12 output
+
+The table below sets some of the biggest buys against what they produced in Season 12. Points are from our [Season 12 player statistics](/stats/).
+
+| Player | Team | Price | Season 12 output |
+|---|---|---|---|
+| Devank Dalal | Bengal Warriorz | ₹2.205 crore | 271 raid points, 16.94 per match (best average of the season) |
+| Ashu Malik | Dabang Delhi K.C. | ₹1.90 crore | 7 super raids, second in the league; won the title |
+| Bharat Hooda | Telugu Titans | ₹81 lakh | 230 raid points and 247 total points, the top all-rounder |
+| Vijay Malik | Telugu Titans | ₹51.50 lakh | 174 total points, third among all-rounders |
+| Ayan Lohchab | Patna Pirates | Not a crorepati | 316 raid points, 16 Super 10s, 9 super raids – all season highs |
+
+The lesson is not that expensive players fail. Devank Dalal repaid his price with the best raid average of the season. It is that value in the PKL auction often sits in the middle of the price list.

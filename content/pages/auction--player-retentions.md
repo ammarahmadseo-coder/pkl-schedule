@@ -12,6 +12,22 @@ Before each auction, teams choose which players to keep. Retained players stay o
 
 Since Season 12, teams also have the **Final Bid Match (FBM)** option at the auction itself: if a released player is bought by another team, the old team can match the final bid and keep the player, for one or two seasons.
 
+## The Season 12 retention numbers
+
+Before the Season 12 auction, the 12 teams retained **83 players** in total:
+
+| Type | Players |
+|---|---|
+| Elite Retained Players (ERP) | 25 |
+| Retained Young Players (RYP) | 23 |
+| New Young Players (NYP) | 35 |
+
+A team could retain at most 6 players, and no more than 3 of them could be ERPs. Squads had to finish with 18 to 25 players, so the auction had to fill the rest.
+
+### Why fewer ERPs means more FBM cards
+
+The league linked the two choices. A team that kept 6 ERPs received only 1 FBM card. A team with 5 ERPs received 2, and a team with 4 or fewer received 3. This made retention a strategic choice: keep a player now at a known cost, or release him and try to win him back at the auction price.
+
 ## Season 12 FBM buybacks
 
 These deals were confirmed by the league during the Season 12 auction. Two-season deals cover Seasons 12 and 13.

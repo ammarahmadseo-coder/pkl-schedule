@@ -6,6 +6,16 @@ faq: [{"q":"Who has sold for over ₹2 crore at three PKL auctions?","a":"Mohamm
 ---
 The PKL auction is often decided by a handful of bidding wars. This page records the ones the league documented at the Season 12 auction. It will be updated with Season 13 when the auction happens.
 
+## How a PKL bid works
+
+1. The auctioneer announces a player, his category and base price.
+2. Teams raise paddles to bid. Each bid must be higher than the last.
+3. When no team goes higher, the player is sold to the highest bidder.
+4. If the player's previous team holds an FBM card, it is asked whether it wants to match the final bid. If it does, the player returns to his old team at that price.
+5. If no team bids at the base price, the player goes unsold.
+
+The base price depends on the category: ₹30 lakh for A, ₹20 lakh for B, ₹13 lakh for C and ₹9 lakh for D in Season 12.
+
 ## Season 12: key bidding wars
 
 ### Mohammadreza Shadloui – ₹2.23 crore
@@ -35,6 +45,17 @@ Tamil Thalaivas won a late bidding war for the former India captain.
 | Highest Day 2 price | Aanil Mohan | ₹78 lakh |
 
 Full lists are on the [Season 12 auction page](/auction/season-12/).
+
+## Price against performance in Season 12
+
+| Player | Price | What followed in Season 12 |
+|---|---|---|
+| Devank Dalal | ₹2.205 crore | 271 raid points and the season's best raid average (16.94) |
+| Ashu Malik | ₹1.90 crore (FBM) | Title with Dabang Delhi K.C.; 7 super raids |
+| Arjun Deshwal | ₹1.405 crore | 11.61 raid points per match, third-best average |
+| Bharat Hooda | ₹81 lakh | Top all-rounder with 247 points |
+
+Statistics are from our [Season 12 stats pages](/stats/).
 
 ## What the bidding tells us
 

@@ -19,6 +19,27 @@ These are moves confirmed in the league's Season 12 auction reports:
 
 Tamil Thalaivas signed Pawan Sehrawat for ₹59.50 lakh and named him captain, then released him during Season 12 for what the team called disciplinary reasons. Sehrawat denied the allegations. On 31 October 2026, the team, the player and the league posted statements saying the differences had been resolved amicably. _Reported by Khel Now._
 
+## How release decisions are made
+
+A team usually releases a player for one of four reasons:
+
+1. **Cost.** A player on a high salary takes a large share of the purse.
+2. **Form or fitness.** Teams protect their budget from players coming back from injury or a poor season.
+3. **FBM strategy.** Since Season 12, a team can release a player and still match the final bid at the auction. Releasing is no longer the end of the relationship.
+4. **Squad balance.** Squads need 18 to 25 players and 2 to 4 overseas players, so teams release to make room.
+
+## Season 12 status of big names
+
+| Player | Season 12 outcome |
+|---|---|
+| Pardeep Narwal | Unsold on Day 1. He remains PKL's all-time leader with 1,801 raid points. |
+| Maninder Singh | Joined Patna Pirates for ₹20 lakh. Second all-time with 1,568 raid points. |
+| Fazel Atrachali | Joined Dabang Delhi K.C. for ₹30 lakh. All-time leader with 597 tackle points. |
+| Pawan Sehrawat | Joined Tamil Thalaivas for ₹59.50 lakh, later released mid-season. |
+| Arjun Deshwal | Moved to Tamil Thalaivas for ₹1.405 crore. |
+
+All-time figures are to the end of Season 12. See the [all-time records](/records/).
+
 ## When the Season 13 list appears
 
 We will publish the full list of released players, team by team, as soon as it is official. Follow the [Season 13 tracker](/seasons/season-13/).

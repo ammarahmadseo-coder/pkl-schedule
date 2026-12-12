@@ -24,6 +24,9 @@ export default async function RecordsPage() {
   const titleCount = teams.map((t) => ({ t, n: seasons.filter((s) => s.championId === t.id).length })).filter((x) => x.n).sort((a, b) => b.n - a.n);
   const bestWin = [...allTime].sort((a, b) => b.wins / b.matches - a.wins / a.matches)[0];
   const bestTeam = teams.find((t) => t.slug === bestWin.teamSlug)!;
+  const appear = new Map<string, string[]>();
+  tops.forEach((list, i) => list.forEach((r) => appear.set(r.playerName, [...(appear.get(r.playerName) ?? []), RECORDS[slugs[i]].short.toLowerCase()])));
+  const multi = [...appear.entries()].filter(([, v]) => v.length > 1).sort((a, b) => b[1].length - a[1].length);
   const asOf = "Season 12 (official statistics updated 31 October 2025)";
   const faq = [
     { q: "Who has the most raid points in PKL history?", a: `${tops[0][0].playerName}, with ${fmtVal(tops[0][0].value)} raid points in ${tops[0][0].matches} matches, according to official all-time statistics up to the end of Season 12.` },
@@ -70,6 +73,19 @@ export default async function RecordsPage() {
         <div className="prose prose-slate mt-10 max-w-none">
           <h2>About these records</h2>
           <p>Player records come from the league&apos;s official all-time statistics. The team shown next to each player is the team the official listing gives, which is usually their most recent team, not every club they played for. Records cover Seasons 1–12; nothing from Season 13 is included because it has not started.</p>
+          {multi.length > 0 && (
+            <>
+              <h3>Players on more than one record list</h3>
+              <p>Some names appear in the top three of several categories, which shows how dominant they have been:</p>
+              <ul>{multi.map(([n, v]) => <li key={n}><strong>{n}</strong>: {v.join(", ")}</li>)}</ul>
+            </>
+          )}
+          <h3>How to use these records</h3>
+          <ul>
+            <li><strong>Totals reward longevity.</strong> A player with many seasons has had more chances to add points. Each record page also ranks players by rate per match, among those with at least 50 matches.</li>
+            <li><strong>Raiders and defenders are not comparable on totals.</strong> A raid can earn several points; a tackle earns 1 or 2. Compare raiders with raiders and defenders with defenders.</li>
+            <li><strong>Team records count playoffs.</strong> The best team performances page uses every match a team played in a season, including playoffs.</li>
+          </ul>
           <p>For single-season numbers, see the <Link href="/stats/">Season 12 statistics hub</Link>. <Trophy className="inline h-4 w-4" aria-hidden /> For champions by season, see the <Link href="/seasons/">season archive</Link>.</p>
         </div>
         <section className="mt-10" aria-labelledby="faq"><h2 id="faq" className="section-title">Records FAQ</h2><div className="mt-4"><Faq items={faq} /></div></section>

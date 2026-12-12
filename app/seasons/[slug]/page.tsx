@@ -50,6 +50,19 @@ async function PastSeason({ id }: { id: number }) {
     : [[], [], [], []];
   const playoffs = matches.filter((m) => m.stage !== "League");
   const title = `PKL Season ${s.id} (${s.year}): Champion, Final and Top Players`;
+  // Season story, computed from stored team records and final scores.
+  const champRow = rows.find((r) => r.teamId === s.championId), ruRow = rows.find((r) => r.teamId === s.runnerUpId);
+  const bestRec = rows[0], worst = rows.at(-1);
+  const bestSd = [...rows].sort((a, b) => b.scoreDiff - a.scoreDiff)[0];
+  const topR = [...rows].sort((a, b) => (b.topRaiderPoints ?? 0) - (a.topRaiderPoints ?? 0))[0];
+  const topD = [...rows].sort((a, b) => (b.topDefenderPoints ?? 0) - (a.topDefenderPoints ?? 0))[0];
+  const margin = (x: { finalScore: string | null }) => { const m = /(\d+)\D+(\d+)/.exec(x.finalScore ?? ""); return m ? Math.abs(+m[1] - +m[2]) : null; };
+  const finals = seasons.filter((x) => x.championId && margin(x) != null);
+  const myMargin = margin(s);
+  const closerThan = myMargin == null ? 0 : finals.filter((x) => margin(x)! < myMargin).length;
+  const titleNo = seasons.filter((x) => x.id <= s.id && x.championId === s.championId).length;
+  const ord = (n: number) => ["first", "second", "third", "fourth", "fifth"][n - 1] ?? `${n}th`;
+  const winningRecords = rows.filter((r) => r.wins > r.losses).length;
   const faq = [
     { q: `Who won PKL Season ${s.id}?`, a: `${s.champion?.name} won Season ${s.id}, beating ${s.runnerUp?.name} ${s.finalScore} in the final${s.finalVenue ? ` at ${s.finalVenue}` : ""}${s.finalDate ? ` on ${fmtDate(s.finalDate, { day: "numeric", month: "long", year: "numeric" })}` : ""}.` },
     { q: `Who was the top raider in PKL Season ${s.id}?`, a: `${s.topRaider} finished as the season's leading raider.` },
@@ -103,6 +116,35 @@ async function PastSeason({ id }: { id: number }) {
           </table>
         </div></div>
         <p className="mt-2 text-[13px] text-slate-600">Includes playoff matches. Sorted by wins, then score difference; this is not the official league table order.</p>
+
+        {rows.length > 0 && (
+          <section className="prose prose-slate mt-10 max-w-3xl" aria-labelledby="story">
+            <h2 id="story">Season {s.id} in numbers</h2>
+            <p>
+              {s.champion?.name} won {s.champion?.name?.endsWith("s") ? "their" : "its"} {ord(titleNo)} PKL title in Season {s.id}.
+              {champRow && <> Across the season they won {champRow.wins} of {champRow.matches} matches{champRow.draws ? `, drew ${champRow.draws}` : ""} and finished with a score difference of {signed(champRow.scoreDiff)}.</>}
+              {ruRow && <> Runners-up {s.runnerUp?.name} won {ruRow.wins} of {ruRow.matches}.</>}
+            </p>
+            <p>
+              {bestRec && bestRec.teamId !== s.championId
+                ? <>The most wins belonged to {bestRec.team.name} ({bestRec.wins} from {bestRec.matches}), a reminder that the team with the most wins does not always lift the trophy.</>
+                : <>The champions also had the most wins of any team that season.</>}
+              {" "}{bestSd.team.name} had the best score difference ({signed(bestSd.scoreDiff)}){worst ? `, while ${worst.team.name} won the fewest matches (${worst.wins} from ${worst.matches})` : ""}.
+              {" "}{winningRecords} of the {rows.length} teams finished with more wins than losses.
+            </p>
+            {myMargin != null && (
+              <p>
+                The final was decided by {myMargin} {myMargin === 1 ? "point" : "points"} ({s.finalScore}).
+                {closerThan === 0 ? " No PKL final from Seasons 1–12 had a smaller margin." : closerThan === finals.length - 1 ? " It is the widest winning margin in any PKL final from Seasons 1–12." : ` ${closerThan} of the ${finals.length} PKL finals from Seasons 1–12 had a smaller margin.`}
+              </p>
+            )}
+            <p>
+              The highest raid points total by a team&apos;s top raider was {topR.topRaiderPoints} by {topR.topRaider} ({topR.team.name}).
+              In defence, {topD.topDefender} led {topD.team.name} with {topD.topDefenderPoints} tackle points.
+              These figures come from each team&apos;s official season record. For career totals, see the <Link href="/records/">all-time records</Link>.
+            </p>
+          </section>
+        )}
         <SourceNote sources={[{ name: "PKL official team profiles", url: "https://www.prokabaddi.com/teams" }, { name: "Wikipedia: Pro Kabaddi League", url: "https://en.wikipedia.org/wiki/Pro_Kabaddi_League" }]} />
 
         <nav aria-label="Other seasons" className="mt-10 flex flex-wrap justify-between gap-3">

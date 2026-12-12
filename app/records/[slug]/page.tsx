@@ -10,6 +10,12 @@ import { Faq } from "@/components/Faq";
 import { faqLd, graph, pageMeta, webPageLd } from "@/lib/seo";
 import { RECORDS, STAT, fmtVal } from "@/lib/stats";
 import { signed } from "@/lib/site";
+import { STAT_GUIDES } from "@/lib/stat-guides";
+
+const MILESTONES: Record<string, number[]> = {
+  "player-raid-points": [1000, 500], "player-tackle-points": [300, 200], "super-10s": [50, 25],
+  "high-5s": [20, 10], "player-super-raids": [25, 10], "player-super-tackles": [25, 15],
+};
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -47,6 +53,12 @@ async function PlayerRecord({ slug }: { slug: keyof typeof RECORDS }) {
   const joint = rows.filter((x) => x.value === a.value);
   const holder = joint.length > 1 ? `${joint.map((x) => x.playerName).join(" and ")} share the record` : `${a.playerName} holds the record`;
   const qualified = rows.filter((x) => (x.matches ?? 0) >= 50).sort((x, y) => y.value / (y.matches ?? 1) - x.value / (x.matches ?? 1))[0];
+  const guide = STAT_GUIDES[r.cat];
+  const marks = (MILESTONES[r.cat] ?? []).map((m) => ({ m, n: rows.filter((x) => x.value >= m).length }));
+  const rate = rows.filter((x) => (x.matches ?? 0) >= 50).map((x) => ({ x, pm: x.value / (x.matches ?? 1) })).sort((p, q) => q.pm - p.pm).slice(0, 5);
+  const s12lead = s12[0];
+  const s12share = s12lead ? (s12lead.value / a.value) * 100 : 0;
+  const s12InList = s12.filter((x) => x.player && rows.some((y) => y.playerId === x.player!.id)).length;
   const faq = [
     { q: `Who has the ${r.short.toLowerCase()} in PKL history?`, a: joint.length > 1 ? `${holder} with ${fmtVal(a.value)} each (official all-time statistics to the end of Season 12).` : `${a.playerName}, with ${fmtVal(a.value)} in ${a.matches} matches (official all-time statistics to the end of Season 12).` },
     ...(joint.length > 1 ? [] : [{ q: `Who is second on the list?`, a: `${b.playerName}, with ${fmtVal(b.value)} in ${b.matches} matches, ${fmtVal(a.value - b.value)} behind ${a.playerName}.` }]),
@@ -76,6 +88,57 @@ async function PlayerRecord({ slug }: { slug: keyof typeof RECORDS }) {
             <p className="mt-2 text-sm"><Link className="link" href={`/stats/${r.cat}/`}>Full Season 12 leaderboard</Link></p>
           </section>
         )}
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
+          {marks.length > 0 && (
+            <section aria-labelledby="milestones">
+              <h2 id="milestones" className="section-title">Milestone club</h2>
+              <ul className="mt-4 space-y-2">
+                {marks.map(({ m, n }) => (
+                  <li key={m} className="card flex items-center justify-between gap-3 px-4 py-3 text-sm">
+                    <span>Players with {fmtVal(m)}+ {s.unit}</span><span className="font-display text-xl font-extrabold tabular-nums">{n}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-[13px] text-slate-600">Counted from the official all-time top 50 to the end of Season 12.</p>
+            </section>
+          )}
+          {rate.length > 0 && (
+            <section aria-labelledby="rate">
+              <h2 id="rate" className="section-title">Best rate per match</h2>
+              <ol className="card mt-4 divide-y divide-slate-100">
+                {rate.map(({ x, pm }, i) => (
+                  <li key={x.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+                    <span>{i + 1}. {x.player ? <Link className="font-semibold hover:text-brand-700" href={`/players/${x.player.slug}/`}>{x.playerName}</Link> : x.playerName} <span className="text-slate-500">· {x.matches} matches</span></span>
+                    <span className="font-bold tabular-nums">{pm.toFixed(2)}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-2 text-[13px] text-slate-600">Players in the top 50 with at least 50 matches, ranked by {s.unit} per match.</p>
+            </section>
+          )}
+        </div>
+        {guide && (
+          <section className="prose prose-slate mt-10 max-w-3xl" aria-labelledby="explained">
+            <h2 id="explained">{r.short} explained</h2>
+            <h3>What counts</h3><p>{guide.what}</p>
+            <h3>How it is recorded</h3><p>{guide.how}</p>
+            <h3>Why the record matters</h3><p>{guide.why}</p>
+            <h3>Totals against rates</h3>
+            <p>
+              A career total rewards long careers as well as quality. {a.playerName} has played {a.matches} matches; the per-match list above shows who scored fastest among players with at least 50 matches.
+              Read both lists together before calling one player the best.
+            </p>
+            {s12lead && (
+              <>
+                <h3>How Season 12 compares</h3>
+                <p>
+                  {s12lead.player?.name} led Season 12 with {fmtVal(s12lead.value)}, equal to {s12share.toFixed(1)}% of {a.playerName}&apos;s career record.
+                  {" "}{s12InList} of the top {s12.length} Season 12 performers already appear in the all-time top 50.
+                </p>
+              </>
+            )}
+          </section>
+        )}
         <RecordNav current={slug} />
         <section className="mt-10"><h2 className="section-title">FAQ</h2><div className="mt-4"><Faq items={faq} /></div></section>
       </div>
@@ -90,6 +153,12 @@ async function Titles() {
   const tally = teams.map((t) => ({ t, w: done.filter((s) => s.championId === t.id).map((s) => s.id), f: done.filter((s) => s.runnerUpId === t.id).map((s) => s.id) }))
     .sort((a, b) => b.w.length - a.w.length || b.f.length - a.f.length || a.t.name.localeCompare(b.t.name));
   const none = tally.filter((x) => !x.w.length);
+  const winners = tally.filter((x) => x.w.length);
+  const multi = winners.filter((x) => x.w.length > 1);
+  const margins = done.map((s) => { const m = /(\d+)\D+(\d+)/.exec(s.finalScore ?? ""); return m ? { s, d: Math.abs(+m[1] - +m[2]) } : null; }).filter(Boolean) as { s: (typeof done)[number]; d: number }[];
+  const closest = [...margins].sort((p, q) => p.d - q.d)[0], widest = [...margins].sort((p, q) => q.d - p.d)[0];
+  const maxF = Math.max(...tally.map((x) => x.f.length));
+  const heartbreak = tally.filter((x) => x.f.length === maxF);
   const faq = [
     { q: "Which team has won the most PKL titles?", a: `${tally[0].t.name} have won ${tally[0].w.length} titles (Seasons ${tally[0].w.join(", ")}).` },
     { q: "Which teams have never won the PKL?", a: `${none.map((x) => x.t.name).join(", ")}.` },
@@ -106,6 +175,21 @@ async function Titles() {
             <tbody>{tally.map((x) => <tr key={x.t.id}><td><TeamLink team={x.t} /></td><td className="text-right font-extrabold">{x.w.length}</td><td>{x.w.map((n) => `S${n}`).join(", ") || "—"}</td><td className="text-right">{x.f.length}</td></tr>)}</tbody>
           </table>
         </div></div>
+        <div className="prose prose-slate mt-10 max-w-3xl">
+          <h2>What the title list tells us</h2>
+          <p>
+            {done.length} seasons have produced {winners.length} different champions. {multi.length > 0 && <>{multi.map((x) => `${x.t.name} (${x.w.length})`).join(", ")} {multi.length === 1 ? "is the only team" : "are the only teams"} to win the title more than once.</>}
+            {" "}{none.length} of the {teams.length} current franchises are still waiting for a first title.
+          </p>
+          {closest && widest && (
+            <p>
+              The closest final was Season {closest.s.id} ({closest.s.year}), when {closest.s.champion?.name} beat {closest.s.runnerUp?.name} {closest.s.finalScore}, a margin of {closest.d} {closest.d === 1 ? "point" : "points"}.
+              The most one-sided was Season {widest.s.id} ({widest.s.year}): {widest.s.champion?.name} won {widest.s.finalScore}, a {widest.d}-point margin.
+            </p>
+          )}
+          {maxF > 1 && <p>Most finals lost: {heartbreak.map((x) => `${x.t.name} (Seasons ${x.f.join(" and ")})`).join(", ")}{heartbreak.length > 1 ? `, with ${maxF} each` : ""}.</p>}
+          <p>Each season page has the full story of that campaign. See the <Link href="/seasons/">season-by-season guide</Link>, or compare teams on the <Link href="/records/best-team-performance/">best team performances</Link> page.</p>
+        </div>
         <h2 className="section-title mt-12">Every PKL final</h2>
         <div className="card mt-4 overflow-hidden"><div className="table-scroll">
           <table className="data-table min-w-[640px]">
@@ -140,6 +224,18 @@ async function BestTeams() {
     <>
       <PageHeader title={EXTRA["best-team-performance"].title} eyebrow="Records" crumbs={crumbs("Best team performance", "best-team-performance")} intro={EXTRA["best-team-performance"].desc} />
       <div className="container-x py-10">
+        <div className="prose prose-slate mb-10 max-w-3xl">
+          <h2>How we rank team seasons</h2>
+          <p>
+            We use two measures from the official team records. <strong>Win rate</strong> is wins divided by all matches played that season, including playoffs. <strong>Score difference</strong> (SD) is
+            points scored minus points conceded. Win rate shows how often a team won; SD shows by how much.
+          </p>
+          <p>
+            By win rate, the best season belongs to {t.team.name} in Season {t.seasonId}, with {t.wins} wins from {t.matches} matches. {outcome(t.teamId, t.seasonId) ? `That season ended with the team as ${outcome(t.teamId, t.seasonId).toLowerCase()}.` : "That season did not end in a final appearance."}
+            {" "}By score difference, {bySd[0].team.name} in Season {bySd[0].seasonId} lead with {signed(bySd[0].scoreDiff)}.
+            {" "}Across all seasons, {at[0].team.name} have the best franchise win rate at {(at[0].pct * 100).toFixed(1)}%.
+          </p>
+        </div>
         <h2 className="section-title">Best seasons by win rate</h2>
         <div className="card mt-4 overflow-hidden"><div className="table-scroll">
           <table className="data-table min-w-[620px]">
