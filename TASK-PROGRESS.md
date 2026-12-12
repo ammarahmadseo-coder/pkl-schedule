@@ -18,11 +18,16 @@ Nothing is deployed to the live site from this work; deployment needs the owner'
 - [x] Title length fixes (contact, privacy, cookie, 3 articles); hero team logos load eagerly.
 - [x] `public/llms.txt`; `npm run images:validate` passes.
 
-## Pending
-- [ ] Competitor/content-gap research (live search) -> CONTENT-GAP-ANALYSIS.md
-- [ ] Rebuild, after-crawl, schema validation, Lighthouse after, viewport QA rerun
-- [ ] 17 reports in `reports/round-images-seo/`
-- [ ] Commit, push, 3 zips
+- [x] Competitor/content-gap research (live web search + 5 competitor pages parsed) -> CONTENT-GAP-ANALYSIS.md
+- [x] Rebuild (574/574), after-crawl (545 URLs), schema validation (0 issues after fixing 462), Lighthouse after (6 templates), viewport QA (0 issues), Apache tests (pass)
+- [x] Fixes found during QA: "IST IST" on match pages; data-URI blank image replaced by /images/blank.gif; team schema url; nested team sport; live-scores orphan; compare tool linking; rules-cluster links
+- [x] 17 reports in `reports/round-images-seo/` (+ `data/` with machine-readable results); QA scripts in `scripts/qa/`
+- [x] Commit, push, 3 zips (source, hosting, reports)
+
+## Waiting on the owner
+- [ ] Approval to deploy the hosting package to pklschedule.org
+- [ ] Approval to merge `claude/pklschedule-org-build` into `main`
+- [ ] Corrected artwork for any of the 47 quarantined banners (optional)
 
 ## Blockers / limits
 - Claude SEO `/plugin` and `/seo` slash commands are typed by the user in Claude Code; this session cannot run them. The repo was cloned and its scripts/skills used directly (page_checks.py etc.). URL-fetching scripts refuse localhost by design, so pages were checked from saved HTML.

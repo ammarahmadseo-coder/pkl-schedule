@@ -1,0 +1,39 @@
+{
+ "pages_checked": 545,
+ "type_counts": {
+  "BreadcrumbList": 544,
+  "ListItem": 1601,
+  "WebPage": 495,
+  "Person": 330,
+  "SportsEvent": 117,
+  "Place (name-only reference)": 117,
+  "SportsTeam": 462,
+  "SportsEvent (name-only reference)": 117,
+  "SportsOrganization (name-only reference)": 129,
+  "Place": 12,
+  "PostalAddress": 12,
+  "Person (name-only reference)": 7,
+  "FAQPage": 83,
+  "Question": 369,
+  "Answer": 369,
+  "CollectionPage": 15,
+  "Article": 22,
+  "ImageObject": 33,
+  "AboutPage": 1,
+  "NewsArticle": 10,
+  "ProfilePage": 1,
+  "Organization": 1,
+  "WebSite": 1,
+  "SearchAction": 1,
+  "EntryPoint": 1,
+  "ContactPage": 1
+ },
+ "issues": {},
+ "examples": {},
+ "faq_questions_not_visible": 0,
+ "unresolved_id_refs": 0,
+ "unresolved_examples": [],
+ "sportsevent_status": {
+  "https://schema.org/EventScheduled": 117
+ }
+}

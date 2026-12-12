@@ -1,0 +1,249 @@
+{
+ "sitemap_urls": 545,
+ "orphans_any": [],
+ "no_body_links": [
+  "/live-scores/",
+  "/about-us/"
+ ],
+ "weak_body_1to2": [
+  "/players/abhishek-ks/",
+  "/players/amir-ejlali/",
+  "/players/amir-hossein-bastami/",
+  "/players/anil-gurjar/",
+  "/players/arkam-shaikh/",
+  "/players/deep-kumar/",
+  "/players/deepak-kundu/",
+  "/players/dong-geon-lee/",
+  "/players/ganesh-parki/",
+  "/players/harander/",
+  "/players/himanshu-yadav/",
+  "/players/lucky-kumar/",
+  "/players/m-dhanasekar/",
+  "/players/milad-jabbari/",
+  "/players/mohammad-nabibakhsh/",
+  "/players/mohit-khaler/",
+  "/players/mohit-narwal/",
+  "/players/n-manikandan/",
+  "/players/nitin-rawal-8328/",
+  "/players/omid-mohammadshah/",
+  "/players/rahul-dagar/",
+  "/players/ritik-sharma/",
+  "/players/sachin-krishan/",
+  "/players/sachin-narwal/",
+  "/players/sanjay-enania/",
+  "/players/tarun/",
+  "/players/vikas-jadhav/",
+  "/players/yash-malik/",
+  "/players/shrikant-tewthia/",
+  "/players/vikas-jasbir-jaglan/",
+  "/players/wazir-singh/",
+  "/players/mahendra-ganesh-rajput/",
+  "/players/c-arun/",
+  "/players/ajinkya-rohidas-kapre/",
+  "/players/sachin-kumar/",
+  "/players/manoj-gowda/",
+  "/players/adarsh-t/",
+  "/players/sonu-jaglan/",
+  "/players/sandeep-kandola/",
+  "/players/hadi-oshtorak/",
+  "/players/kuldeep-singh/",
+  "/players/sajin-chandrasekar/",
+  "/players/nilesh-salunke/",
+  "/players/sagar-b-krishna/",
+  "/players/bhupender-singh/",
+  "/players/s-sanjeevi-shanmugam/",
+  "/players/farhad-rahimi-milaghardan/",
+  "/players/jasmer-singh-gulia/",
+  "/players/jasvir-singh/",
+  "/players/jitesh-joshi/",
+  "/players/mohsen-maghsoudloujafari/",
+  "/players/baldev-singh/",
+  "/players/santhapanaselvam/",
+  "/players/mahipal-narwal/",
+  "/players/sombir-goswami/",
+  "/players/d-pradap/",
+  "/players/nilesh-shinde/",
+  "/players/vinod-kumar/",
+  "/players/more-gb/",
+  "/players/monu/",
+  "/players/rajesh-narwal/",
+  "/players/rakesh-kumar/",
+  "/disclaimer/",
+  "/how-to-play-kabaddi/",
+  "/kabaddi-match-duration/",
+  "/terms-and-conditions/"
+ ],
+ "median_inbound_body": 11,
+ "by_section": {
+  "/": {
+   "pages": 1,
+   "min": 567,
+   "median": 567
+  },
+  "/schedule": {
+   "pages": 1,
+   "min": 10,
+   "median": 10
+  },
+  "/points-table": {
+   "pages": 1,
+   "min": 138,
+   "median": 138
+  },
+  "/results": {
+   "pages": 1,
+   "min": 126,
+   "median": 126
+  },
+  "/live-scores": {
+   "pages": 1,
+   "min": 0,
+   "median": 0
+  },
+  "/teams": {
+   "pages": 13,
+   "min": 18,
+   "median": 204
+  },
+  "/players": {
+   "pages": 298,
+   "min": 1,
+   "median": 5
+  },
+  "/stats": {
+   "pages": 17,
+   "min": 35,
+   "median": 36
+  },
+  "/records": {
+   "pages": 9,
+   "min": 9,
+   "median": 12
+  },
+  "/seasons": {
+   "pages": 14,
+   "min": 21,
+   "median": 101
+  },
+  "/news": {
+   "pages": 11,
+   "min": 4,
+   "median": 6
+  },
+  "/blog": {
+   "pages": 23,
+   "min": 5,
+   "median": 8
+  },
+  "/author": {
+   "pages": 1,
+   "min": 57,
+   "median": 57
+  },
+  "/contact-us": {
+   "pages": 1,
+   "min": 12,
+   "median": 12
+  },
+  "/matches": {
+   "pages": 117,
+   "min": 14,
+   "median": 18
+  },
+  "/auction": {
+   "pages": 7,
+   "min": 6,
+   "median": 8
+  },
+  "/privacy-policy": {
+   "pages": 1,
+   "min": 5,
+   "median": 5
+  },
+  "/editorial-policy": {
+   "pages": 1,
+   "min": 36,
+   "median": 36
+  },
+  "/corrections-policy": {
+   "pages": 1,
+   "min": 39,
+   "median": 39
+  },
+  "/disclaimer": {
+   "pages": 1,
+   "min": 1,
+   "median": 1
+  },
+  "/how-to-play-kabaddi": {
+   "pages": 1,
+   "min": 2,
+   "median": 2
+  },
+  "/kabaddi-match-duration": {
+   "pages": 1,
+   "min": 2,
+   "median": 2
+  },
+  "/kabaddi-positions": {
+   "pages": 1,
+   "min": 6,
+   "median": 6
+  },
+  "/kabaddi-rules": {
+   "pages": 1,
+   "min": 8,
+   "median": 8
+  },
+  "/kabaddi-scoring-system": {
+   "pages": 1,
+   "min": 38,
+   "median": 38
+  },
+  "/kabaddi-terms": {
+   "pages": 1,
+   "min": 21,
+   "median": 21
+  },
+  "/about-us": {
+   "pages": 1,
+   "min": 0,
+   "median": 0
+  },
+  "/advertise": {
+   "pages": 1,
+   "min": 7,
+   "median": 7
+  },
+  "/cookie-policy": {
+   "pages": 1,
+   "min": 3,
+   "median": 3
+  },
+  "/dmca": {
+   "pages": 1,
+   "min": 3,
+   "median": 3
+  },
+  "/fact-checking-policy": {
+   "pages": 1,
+   "min": 4,
+   "median": 4
+  },
+  "/terms-and-conditions": {
+   "pages": 1,
+   "min": 1,
+   "median": 1
+  },
+  "/affiliate-disclosure": {
+   "pages": 1,
+   "min": 4,
+   "median": 4
+  },
+  "/category": {
+   "pages": 12,
+   "min": 18,
+   "median": 24
+  }
+ }
+}

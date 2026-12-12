@@ -37,7 +37,8 @@ SEO parts included
 - Caching: hashed JS/CSS in /nx/static/ for 1 year; images and icons for
   7 days (so a replaced logo or image shows within a week; rename the
   file if it must change at once); HTML re-checked on every visit
-- sitemap.xml (530 indexable URLs) and robots.txt pointing to it
+- sitemap.xml (545 indexable URLs, 76 with image entries), robots.txt
+  pointing to it, and llms.txt (a short factual summary for AI answer engines)
 - Unique title, meta description, canonical, Open Graph and X card on
   every page; social images in images/og/ (1200x628), including one per
   player, team and article

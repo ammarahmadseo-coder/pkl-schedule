@@ -10,3 +10,4 @@ next-env.d.ts
 
 # Owner master images (lossless, ~225 MB): kept outside git, see docs/IMAGE-MASTERS.md
 assets-source/masters/
+__pycache__/

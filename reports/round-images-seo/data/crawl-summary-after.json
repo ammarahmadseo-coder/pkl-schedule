@@ -1,0 +1,35 @@
+{
+ "pages": 545,
+ "non200": [],
+ "dup_titles": {},
+ "dup_desc": {},
+ "canonical_mismatch": [],
+ "h1_not_1": [],
+ "img_no_alt": 0,
+ "img_no_dims": 0,
+ "jsonld_invalid": 0,
+ "og_default": [
+  "/contact-us/",
+  "/privacy-policy/",
+  "/editorial-policy/",
+  "/corrections-policy/",
+  "/disclaimer/",
+  "/advertise/",
+  "/cookie-policy/",
+  "/dmca/",
+  "/fact-checking-policy/",
+  "/terms-and-conditions/",
+  "/affiliate-disclosure/"
+ ],
+ "og_missing": [],
+ "hindi": [],
+ "framework_severity": {
+  "Medium": 135,
+  "Low": 19
+ },
+ "framework_findings": {
+  "first-image-lazy-loaded": 103,
+  "thin-content": 32,
+  "wide-dom-node": 19
+ }
+}

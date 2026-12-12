@@ -71,3 +71,11 @@ Matches are controlled by a referee and umpires, supported by a third umpire who
 | Scores level at full time (Season 12) | Five-raid tie-breaker, then Golden Raid |
 
 Rules can change between seasons. We will update this page once the league publishes the Season 13 rules.
+
+## Related kabaddi guides
+
+- [How to play kabaddi](/how-to-play-kabaddi/): a beginner's walk-through of a raid and a tackle.
+- [Kabaddi match duration](/kabaddi-match-duration/): halves, time-outs and how long a PKL match lasts.
+- [Kabaddi positions](/kabaddi-positions/): what raiders, corners and covers do.
+- [Kabaddi scoring system](/kabaddi-scoring-system/): every way to score a point.
+- [Kabaddi terms](/kabaddi-terms/): super raid, super tackle, all out and more.

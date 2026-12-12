@@ -62,8 +62,8 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
     "@type": "SportsEvent", "@id": `${abs(`/matches/${m.id}/`)}#event`, name: `${m.homeTeam.name} vs ${m.awayTeam.name} – ${m.name}`,
     sport: "Kabaddi", startDate: m.startsAt.toISOString(), eventStatus: m.status === "ABANDONED" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     location: { "@type": "Place", name: m.venue?.name ?? "TBA" },
-    homeTeam: { "@type": "SportsTeam", name: m.homeTeam.name, url: abs(`/teams/${m.homeTeam.slug}/`) },
-    awayTeam: { "@type": "SportsTeam", name: m.awayTeam.name, url: abs(`/teams/${m.awayTeam.slug}/`) },
+    homeTeam: { "@type": "SportsTeam", sport: "Kabaddi", name: m.homeTeam.name, url: abs(`/teams/${m.homeTeam.slug}/`) },
+    awayTeam: { "@type": "SportsTeam", sport: "Kabaddi", name: m.awayTeam.name, url: abs(`/teams/${m.awayTeam.slug}/`) },
     superEvent: { "@type": "SportsEvent", name: `Pro Kabaddi League Season ${m.seasonId}` },
     description: desc, image: abs(`/images/og/generated/matches/${m.id}.jpg`),
     organizer: { "@type": "SportsOrganization", name: "Pro Kabaddi League" },
@@ -90,7 +90,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
             ))}
           </div>
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-slate-100 pt-4 text-sm text-slate-600">
-            <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" />{fmtDate(m.startsAt, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}, {fmtTime(m.startsAt)} IST</span>
+            <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" />{fmtDate(m.startsAt, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}, {fmtTime(m.startsAt)}</span>
             <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4" />{m.venue?.name}</span>
           </div>
         </section>

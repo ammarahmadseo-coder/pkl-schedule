@@ -62,6 +62,7 @@ export const FOOTER_LINKS = {
   "PKL coverage": [
     ["/schedule/", "PKL schedule"], ["/results/", "Results"], ["/points-table/", "Points table"], ["/teams/", "Teams"],
     ["/players/", "Players"], ["/stats/", "Statistics"], ["/records/", "Records"], ["/seasons/", "Season archive"],
+    ["/stats/compare/", "Compare players"], ["/live-scores/", "Live scores"],
   ],
   "Guides": [
     ["/seasons/season-13/", "Season 13 tracker"], ["/auction/", "PKL auction"], ["/kabaddi-rules/", "Kabaddi rules"],

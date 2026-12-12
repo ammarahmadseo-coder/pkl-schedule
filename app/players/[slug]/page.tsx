@@ -66,7 +66,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
     "@type": "Person", "@id": `${abs(`/players/${p.slug}/`)}#person`, name: p.name,
     ...(p.nationality ? { nationality: p.nationality } : {}),
     ...(p.dateOfBirth ? { birthDate: p.dateOfBirth.toISOString().slice(0, 10) } : {}),
-    ...(e ? { memberOf: { "@type": "SportsTeam", name: e.team.name, url: abs(`/teams/${e.team.slug}/`) } } : {}),
+    ...(e ? { memberOf: { "@type": "SportsTeam", sport: "Kabaddi", name: e.team.name, url: abs(`/teams/${e.team.slug}/`) } } : {}),
   };
 
   return (
@@ -175,6 +175,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
             </table>
           </div>
           {e && <Link href={`/teams/${e.team.slug}/#squad`} className="btn-outline w-full justify-center">Full {e.team.name} squad</Link>}
+          <Link href="/stats/compare/" className="btn-outline w-full justify-center">Compare players side by side</Link>
         </aside>
       </div>
       <JsonLd data={graph(webPageLd({ path: `/players/${p.slug}/`, title: `${p.name} PKL profile`, description: summary[0] }), person)} />

@@ -107,7 +107,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
   const crumbs = [{ name: "Home", path: "/" }, { name: "Teams", path: "/teams/" }, { name: team.name, path: `/teams/${slug}/` }];
   const desc = `${team.name} squad, results, history and statistics.`;
   const sportsTeam = {
-    "@type": "SportsTeam", "@id": `${abs(`/teams/${slug}/`)}#team`, name: team.name, sport: "Kabaddi",
+    "@type": "SportsTeam", "@id": `${abs(`/teams/${slug}/`)}#team`, name: team.name, url: abs(`/teams/${slug}/`), sport: "Kabaddi",
     memberOf: { "@type": "SportsOrganization", name: "Pro Kabaddi League" },
     location: { "@type": "Place", name: team.homeVenue, address: { "@type": "PostalAddress", addressLocality: team.city, addressRegion: team.state, addressCountry: "IN" } },
     ...(coach[0] ? { coach: { "@type": "Person", name: coach[0].name } } : {}),

@@ -1,6 +1,6 @@
 import type { Banner } from "@/lib/banners";
 
-const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const BLANK = "/images/blank.gif"; // 1×1 transparent GIF served to phones instead of the desktop-only banner
 
 /**
  * A reviewed owner-supplied illustration, responsive (320px to master width),
