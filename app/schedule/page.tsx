@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { CalendarClock } from "lucide-react";
+import { CalendarClock, CalendarDays, CalendarRange, CircleDot, Gavel, ListChecks, MapPin, Ticket, Trophy, Tv } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+const FACT_ICON: Record<string, LucideIcon> = {
+  season: Trophy, window: CalendarRange, start_date: CalendarDays, schedule: ListChecks,
+  auction: Gavel, venues: MapPin, broadcast: Tv, tickets: Ticket,
+};
 import { getMatches, getSeasonFacts, getTeams } from "@/lib/queries";
 import { PageHeader } from "@/components/PageHeader";
 import { MatchList } from "@/components/MatchList";
@@ -39,14 +45,24 @@ export default async function SchedulePage() {
             <div className="min-w-0 flex-1">
               <h2 id="s13" className="text-xl font-extrabold">Season 13 Schedule: Awaiting Official Announcement</h2>
               <p className="mt-1 text-slate-600">No fixtures, venues or start date have been confirmed. We do not publish projected fixtures.</p>
-              <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                {facts.slice(0, 8).map((f) => (
-                  <div key={f.key} className="rounded-xl bg-slate-50 p-3">
-                    <dt className="flex items-center justify-between gap-2 text-[13px] text-slate-600">{f.label}<InfoBadge label={f.infoLabel} /></dt>
-                    <dd className="mt-1 font-semibold">{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <ul className="status-board mt-5" aria-label="Season 13 status">
+                {facts.slice(0, 8).map((f) => {
+                  const Icon = FACT_ICON[f.key] ?? CircleDot;
+                  const open = /^not |awaiting/i.test(f.value);
+                  return (
+                    <li key={f.key} className="status-row">
+                      <span aria-hidden className={`status-icon ${open ? "status-icon-open" : "status-icon-set"}`}><Icon className="h-4 w-4" /></span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                          <p className="text-[13px] font-medium text-slate-600">{f.label}</p>
+                          <InfoBadge label={f.infoLabel} />
+                        </div>
+                        <p className="mt-0.5 font-display font-extrabold leading-snug text-slate-950">{f.value}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
               <div className="mt-4 flex flex-wrap items-center gap-4"><LabelLegend /><Link className="link text-sm" href="/seasons/season-13/">Full Season 13 tracker</Link></div>
             </div>
           </div>

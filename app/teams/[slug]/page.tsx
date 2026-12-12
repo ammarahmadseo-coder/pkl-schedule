@@ -7,6 +7,7 @@ import {
   getTeamSeasons, getTeamStatLines, getTeams,
 } from "@/lib/queries";
 import { PageHeader } from "@/components/PageHeader";
+import { StatPanel } from "@/components/StatPanel";
 import { TeamMark, TeamLink } from "@/components/TeamMark";
 import { Prose } from "@/components/Prose";
 import { Tabs } from "@/components/Tabs";
@@ -222,16 +223,13 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
           <section aria-labelledby="stats" className="mt-12">
             <h2 id="stats" className="section-title">{team.name} statistics</h2>
             <h3 className="mt-6 text-lg font-extrabold">Season 12 team numbers</h3>
-            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {[
+            <StatPanel className="mt-3" cols={4} label={`${team.name} Season 12 team numbers`}
+              items={([
                 ["Matches played", s12?.matches], ["Wins", s12?.wins], ["Losses", s12?.losses], ["Total points", stat("team-total-points")?.value],
                 ["Raid points", stat("team-raid-points")?.value], ["Tackle points", stat("team-tackle-points")?.value], ["Successful raids", stat("team-successful-raids")?.value],
                 ["Successful tackles", stat("team-successful-tackles")?.value], ["All-outs inflicted", stat("team-all-outs-inflicted")?.value], ["All-outs conceded", stat("team-all-outs-conceded")?.value],
                 ["Super Tackles", stat("team-super-tackles")?.value], ["League position", ord(st.position)],
-              ].map(([k, v]) => (
-                <div key={k as string} className="card p-3"><p className="text-[13px] text-slate-600">{k}</p><p className="font-display text-xl font-extrabold tabular">{v ?? "—"}</p></div>
-              ))}
-            </div>
+              ] as [string, unknown][]).map(([k, v]) => ({ label: k, value: v == null ? "—" : String(v), highlight: k === "Wins" }))} />
             <p className="mt-2 text-[13px] text-slate-600">Includes playoff matches, as published in the official team statistics.</p>
 
             <h3 className="mt-8 text-lg font-extrabold">Season-by-season record</h3>

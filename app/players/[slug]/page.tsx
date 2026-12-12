@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { getPlayer } from "@/lib/queries";
 import { PageHeader } from "@/components/PageHeader";
 import { TeamMark } from "@/components/TeamMark";
+import { StatPanel } from "@/components/StatPanel";
 import { SourceNote } from "@/components/SourceNote";
 import { JsonLd } from "@/components/JsonLd";
 import { graph, pageMeta, webPageLd } from "@/lib/seo";
@@ -82,15 +83,14 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
           {uniq.length > 0 && (
             <section className="mt-8" aria-labelledby="s12">
               <h2 id="s12" className="section-title">Season 12 statistics</h2>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {uniq.map((l) => (
-                  <Link key={l.id} href={`/stats/${l.category}/`} className="card card-hover p-3">
-                    <p className="text-[13px] text-slate-600 first-letter:uppercase">{STAT[l.category].label.replace(/^(Most|Best|Top) /, "")}</p>
-                    <p className="font-display text-2xl font-extrabold tabular">{fmtVal(l.value)}</p>
-                    <p className="text-xs text-brand-700">Rank {l.rank} in Season 12</p>
-                  </Link>
-                ))}
-              </div>
+              <StatPanel className="mt-4" cols={3} label={`${p.name} Season 12 statistics`}
+                items={uniq.map((l, i) => ({
+                  label: <span className="first-letter:uppercase">{STAT[l.category].label.replace(/^(Most|Best|Top) /, "")}</span>,
+                  value: fmtVal(l.value),
+                  note: `Rank ${l.rank} in Season 12`,
+                  href: `/stats/${l.category}/`,
+                  highlight: i === 0,
+                }))} />
               <p className="mt-2 text-[13px] text-slate-600">Shown only where the player is in the official top 20 for that statistic.</p>
             </section>
           )}

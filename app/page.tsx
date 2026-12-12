@@ -12,6 +12,7 @@ import { Prose } from "@/components/Prose";
 import { Logo } from "@/components/Logo";
 import { InfoBadge, LabelLegend } from "@/components/InfoBadge";
 import { StatCard } from "@/components/Stat";
+import { StatPanel } from "@/components/StatPanel";
 import { StandingsTable } from "@/components/StandingsTable";
 import { TeamMark } from "@/components/TeamMark";
 import { TeamName } from "@/components/TeamName";
@@ -91,16 +92,10 @@ export default async function Home() {
             </p>
             <h1 id="page-title" className="mt-5 text-3xl font-extrabold leading-[1.1] text-slate-950 sm:text-4xl lg:text-5xl">{page.title}</h1>
             <div className="mt-5 max-w-2xl text-base leading-7 text-slate-800 sm:text-lg"><Prose md={s.hero} className="prose-p:text-slate-800" /></div>
-            <dl className="mt-6 grid max-w-xl grid-cols-2 gap-3 text-sm">
-              <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-                <dt className="text-[13px] text-slate-700">Reported window</dt>
-                <dd className="mt-1 flex items-center gap-2 font-bold">{window?.value ?? "June–July 2027"} <InfoBadge label="REPORTED" /></dd>
-              </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-                <dt className="text-[13px] text-slate-700">Defending champions</dt>
-                <dd className="mt-1 font-bold">{s12.champion && <TeamName name={s12.champion.name} slug={s12.champion.slug} size={22} />}</dd>
-              </div>
-            </dl>
+            <StatPanel text cols={2} className="mt-6 max-w-xl" label="Season 13 at a glance" items={[
+              { label: "Reported window", icon: <CalendarClock aria-hidden />, value: <span className="flex flex-wrap items-center gap-2">{window?.value ?? "June–July 2027"} <InfoBadge label="REPORTED" /></span> },
+              { label: "Defending champions", icon: <Trophy aria-hidden />, value: s12.champion ? <TeamName name={s12.champion.name} slug={s12.champion.slug} size={22} /> : "—" },
+            ]} />
             <div className="mt-7 grid max-w-xl grid-cols-2 gap-3 [&>a]:justify-center">
               <Link href="/schedule/" className="btn-primary"><CalendarDays className="h-4 w-4" />View Schedule</Link>
               <Link href="/teams/" className="btn-ghost"><Users className="h-4 w-4" />View Teams</Link>
@@ -208,9 +203,15 @@ export default async function Home() {
                     <p className="text-[13px] text-slate-600">{t.city}{t.state && t.state !== t.city ? `, ${t.state}` : ""}</p>
                   </div>
                 </div>
-                <dl className="mt-4 grid grid-cols-2 gap-2 text-xs">
-                  <div className="rounded-lg bg-slate-50 p-2"><dt className="text-slate-500">PKL titles</dt><dd className="text-base font-extrabold">{t.titles}</dd></div>
-                  <div className="rounded-lg bg-slate-50 p-2"><dt className="text-slate-500">Season 12 league</dt><dd className="text-base font-extrabold">{posByTeam.get(t.id) ? `#${posByTeam.get(t.id)}` : "—"}</dd></div>
+                <dl className="mt-4 flex items-stretch overflow-hidden rounded-xl border border-slate-200 text-xs">
+                  <div className={`flex flex-1 items-center gap-2 px-3 py-2 ${t.titles ? "bg-[linear-gradient(135deg,#fef3c7,#fff)]" : "bg-slate-50"}`}>
+                    <Trophy aria-hidden className={`h-4 w-4 shrink-0 ${t.titles ? "text-amber-600" : "text-slate-400"}`} />
+                    <div><dt className="font-semibold uppercase tracking-wide text-[10px] text-slate-600">PKL titles</dt><dd className="font-display text-lg font-extrabold leading-none tabular">{t.titles}</dd></div>
+                  </div>
+                  <div className="flex flex-1 items-center gap-2 border-l border-slate-200 px-3 py-2">
+                    <ListOrdered aria-hidden className="h-4 w-4 shrink-0 text-brand-600" />
+                    <div><dt className="font-semibold uppercase tracking-wide text-[10px] text-slate-600">S12 league</dt><dd className="font-display text-lg font-extrabold leading-none tabular">{posByTeam.get(t.id) ? `#${posByTeam.get(t.id)}` : "—"}</dd></div>
+                  </div>
                 </dl>
                 <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{t.summary}</p>
                 <Link href={`/teams/${t.slug}/`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline" aria-label={`View Team Details: ${t.name}`}>View Team Details <ArrowRight className="h-4 w-4" /></Link>
@@ -371,10 +372,10 @@ export default async function Home() {
           <div aria-labelledby="where-to-watch">
             <SectionHead id="where-to-watch" eyebrow="Broadcast" title="Where to Watch PKL" icon={Tv} />
             <Prose md={s.watch} />
-            <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-xl border border-slate-200 p-3"><p className="text-[13px] text-slate-600">Season 12 (historical)</p><p className="font-bold">Star Sports · JioHotstar</p></div>
-              <div className="rounded-xl border border-slate-200 p-3"><p className="text-[13px] text-slate-600">Season 13</p><p className="font-bold">Not confirmed</p></div>
-            </div>
+            <StatPanel text cols={2} className="mt-5" label="Broadcasters" items={[
+              { label: "Season 12 (historical)", icon: <History aria-hidden />, value: "Star Sports · JioHotstar" },
+              { label: "Season 13", icon: <Tv aria-hidden />, value: "Not confirmed" },
+            ]} />
           </div>
         </div>
       </section>

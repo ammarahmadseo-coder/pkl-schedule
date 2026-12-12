@@ -1,3 +1,5 @@
+import { Hash, Medal, MapPin, Shield, Swords, Target, Trophy, Users } from "lucide-react";
+import { StatPanel } from "@/components/StatPanel";
 import Link from "next/link";
 import { TeamName, TeamNameList } from "@/components/TeamName";
 import { notFound } from "next/navigation";
@@ -59,11 +61,16 @@ async function PastSeason({ id }: { id: number }) {
       <PageHeader title={title} eyebrow={`Season ${s.id} · ${s.year}`}
         crumbs={[{ name: "Home", path: "/" }, { name: "Seasons", path: "/seasons/" }, { name: `Season ${s.id}`, path: `/seasons/${s.slug}/` }]} intro={s.summary} />
       <div className="container-x py-10">
-        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {[["Champion", s.champion ? <TeamName key="c" name={s.champion.name} slug={s.champion.slug} /> : null], ["Runner-up", s.runnerUp ? <TeamName key="r" name={s.runnerUp.name} slug={s.runnerUp.slug} /> : null], ["Final score", s.finalScore], ["Final venue", s.finalVenue], ["Top raider", s.topRaider], ["Top defender", s.topDefender], ["Most total points", s.mostTotalPoints], ["Teams", String(s.teamsCount)]].map(([k, v]) => (
-            <div key={String(k)} className="card p-4"><dt className="text-[13px] text-slate-600">{k}</dt><dd className="mt-1 font-bold">{v ?? "—"}</dd></div>
-          ))}
-        </dl>
+        <StatPanel text cols={4} label={`Season ${s.id} summary`} items={[
+          { label: "Champion", icon: <Trophy aria-hidden />, highlight: true, value: s.champion ? <TeamName name={s.champion.name} slug={s.champion.slug} /> : "—" },
+          { label: "Runner-up", icon: <Medal aria-hidden />, value: s.runnerUp ? <TeamName name={s.runnerUp.name} slug={s.runnerUp.slug} /> : "—" },
+          { label: "Final score", icon: <Hash aria-hidden />, value: <span className="tabular">{s.finalScore ?? "—"}</span> },
+          { label: "Final venue", icon: <MapPin aria-hidden />, value: s.finalVenue ?? "—" },
+          { label: "Top raider", icon: <Swords aria-hidden />, value: s.topRaider ?? "—" },
+          { label: "Top defender", icon: <Shield aria-hidden />, value: s.topDefender ?? "—" },
+          { label: "Most total points", icon: <Target aria-hidden />, value: s.mostTotalPoints ?? "—" },
+          { label: "Teams", icon: <Users aria-hidden />, value: String(s.teamsCount) },
+        ]} />
         <div className="prose prose-slate mt-8 max-w-none"><h2>Format</h2><p>{s.format}</p></div>
 
         {full ? (
