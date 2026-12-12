@@ -25,7 +25,7 @@ export function PageView({ page, crumbs, intro, children, schemaType }: { page: 
           <p className="mt-10 border-t border-slate-200 pt-4 text-sm text-slate-600">Written by <Link className="link" href="/author/vikas-sharma/">Vikas Sharma</Link> · Last updated <time dateTime={page.updatedAt.toISOString()}>{fmtDate(page.updatedAt, { day: "numeric", month: "long", year: "numeric" })}</time></p>
         </article>
         {h2.length > 2 && (
-          <nav aria-label="On this page" className="card h-fit p-4 text-sm lg:sticky lg:top-24">
+          <nav aria-label="On this page" className="card h-fit p-4 text-sm lg:sticky lg:top-6">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">On this page</p>
             <ol className="mt-2 space-y-1.5">{h2.map((t) => <li key={t.id}><a href={`#${t.id}`} className="hover:text-brand-700">{t.text}</a></li>)}</ol>
           </nav>

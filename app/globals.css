@@ -117,7 +117,7 @@
   /* Home: auction steps + watch card */
   .step-card { @apply flex gap-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4; }
   .step-num { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-900 font-display text-sm font-extrabold text-amber-300; }
-  .watch-card { @apply rounded-3xl bg-navy-950 p-6 sm:p-8 lg:sticky lg:top-24; background-image: radial-gradient(circle at 100% 0%, rgba(249,115,22,0.25), transparent 45%); }
+  .watch-card { @apply rounded-3xl bg-navy-950 p-6 sm:p-8 lg:sticky lg:top-6; background-image: radial-gradient(circle at 100% 0%, rgba(249,115,22,0.25), transparent 45%); }
 
   .link { @apply font-medium text-brand-700 underline decoration-brand-400/40 underline-offset-2 hover:decoration-brand-600; }
 

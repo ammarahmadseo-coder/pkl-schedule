@@ -70,7 +70,7 @@ export function ArticleView({ a, related }: { a: NonNullable<Full>; related: Lit
             </div>
           </div>
         </article>
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
           {toc.filter((t) => t.level === 2).length > 2 && (
             <nav aria-label="Contents" className="card p-4 text-sm">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Contents</p>

@@ -331,7 +331,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
           </section>
         </article>
 
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
           <nav aria-label="On this page" className="card p-4 text-sm">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">On this page</p>
             <ul className="mt-2 space-y-1.5">

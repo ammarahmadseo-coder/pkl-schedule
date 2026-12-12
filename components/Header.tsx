@@ -32,7 +32,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 text-slate-950 backdrop-blur">
+    <header className="relative z-50 border-b border-slate-200 bg-white/95 text-slate-950 backdrop-blur">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-brand-500 focus:px-3 focus:py-2">Skip to content</a>
       <div className="container-x flex h-16 items-center gap-4">
         <Link href="/" aria-label="PKL Schedule home" className="flex shrink-0 items-center"><Logo height={46} /></Link>
